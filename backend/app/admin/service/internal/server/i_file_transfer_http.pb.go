@@ -86,6 +86,11 @@ func serveUploadFile(ctx http.Context, svc *service.FileTransferService) error {
 			// service 侧取出后直接喂给 minio-go PutObject（内部按 size 自动
 			// 分片），避免整文件载入 []byte 导致 OOM。
 			mctx = oss.WithUploadReader(mctx, file, header.Size)
+
+			// 显式设置 oneof 的 file 分支：UploadFile 按 Source 分派 direct/presign，
+			// 不设则落入 default 报 "unknown upload source"（内容本体经 context
+			// 流式注入，proto 字段不携带字节，空切片仅作分派标记）。
+			aReq.Source = &storageV1.UploadFileRequest_File{File: []byte{}}
 		}
 
 		resp, err := svc.UploadFile(mctx, aReq)
