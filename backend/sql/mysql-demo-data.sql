@@ -18,6 +18,10 @@ TRUNCATE TABLE sys_users AUTO_INCREMENT = 1;
 TRUNCATE TABLE sys_user_credentials AUTO_INCREMENT = 1;
 TRUNCATE TABLE sys_memberships AUTO_INCREMENT = 1;
 TRUNCATE TABLE sys_membership_roles AUTO_INCREMENT = 1;
+TRUNCATE TABLE sys_roles AUTO_INCREMENT = 1;
+TRUNCATE TABLE sys_permissions AUTO_INCREMENT = 1;
+TRUNCATE TABLE sys_role_permissions AUTO_INCREMENT = 1;
+TRUNCATE TABLE sys_user_roles AUTO_INCREMENT = 1;
 
 -- 测试租户
 INSERT INTO sys_tenants(id, name, code, type, audit_status, status, admin_user_id, created_at)
@@ -25,15 +29,20 @@ VALUES (1, '测试租户', 'super', 'PAID', 'APPROVED', 'ON', 2, NOW());
 -- 重置自增，后续新增从MAX(id)+1开始（COALESCE处理空表情况）
 ALTER TABLE sys_tenants AUTO_INCREMENT = (SELECT COALESCE(MAX(id) + 1, 1) FROM sys_tenants);
 
--- 插入租户管理员用户
+-- 插入平台超管与租户管理员用户
 INSERT INTO sys_users (id, tenant_id, username, nickname, realname, email, gender, created_at)
-VALUES (2, 1, 'tenant_admin', '租户管理', '张管理员', 'tenant@company.com', 'MALE', NOW());
+VALUES
+    (1, 0, 'admin', '平台超管', '平台超管', 'admin@go-wind.local', 'MALE', NOW()),
+    (2, 1, 'tenant_admin', '租户管理', '张管理员', 'tenant@company.com', 'MALE', NOW());
 ALTER TABLE sys_users AUTO_INCREMENT = (SELECT COALESCE(MAX(id) + 1, 1) FROM sys_users);
 
 -- 插入租户管理员的登录凭证（密码：admin，与平台管理员哈希值一致）
 INSERT INTO sys_user_credentials (tenant_id, user_id, identity_type, identifier, credential_type, credential, status,
                                   is_primary, created_at)
 VALUES
+    -- 平台超管（对应users表id=1，tenant_id=0，账号 admin/admin）
+    (0, 1, 'USERNAME', 'admin', 'PASSWORD_HASH', '$2a$10$yajZDX20Y40FkG0Bu4N19eXNqRizez/S9fK63.JxGkfLq.RoNKR/a',
+     'ENABLED', true, NOW()),
     -- 租户管理员（对应users表id=2，tenant_id=1）
     (1, 2, 'USERNAME', 'tenant_admin', 'PASSWORD_HASH', '$2a$10$yajZDX20Y40FkG0Bu4N19eXNqRizez/S9fK63.JxGkfLq.RoNKR/a',
      'ENABLED', true, NOW()),
@@ -95,6 +104,34 @@ ALTER TABLE sys_memberships AUTO_INCREMENT = (SELECT COALESCE(MAX(id) + 1, 1) FR
 INSERT INTO sys_membership_roles (id, membership_id, tenant_id, role_id, is_primary, status)
 VALUES (2, 2, 1, 2, true, 'ACTIVE');
 ALTER TABLE sys_membership_roles AUTO_INCREMENT = (SELECT COALESCE(MAX(id) + 1, 1) FROM sys_membership_roles);
+
+-- ----------------------------
+-- 登录权限链种子：登录闸门要求 角色→角色权限→权限码 sys:access_backend
+-- （平台超管 tid=0/uid=1 与租户 1 全员各自贯通；缺这段则全部账号无法登录）
+-- ----------------------------
+INSERT INTO sys_roles (id, tenant_id, name, code, type, status, sort_order, is_protected, created_at, updated_at)
+VALUES
+    (1, 0, '平台管理员', 'PLATFORM_ADMIN', 'SYSTEM', 'ON', 1, true, NOW(), NOW()),
+    (2, 1, '租户管理员', 'TENANT_ADMIN', 'TENANT', 'ON', 1, false, NOW(), NOW());
+ALTER TABLE sys_roles AUTO_INCREMENT = (SELECT COALESCE(MAX(id) + 1, 1) FROM sys_roles);
+
+-- sys_permissions.code 全局唯一（uix_perm_code），权限单行（tenant_id=0），各租户角色经 role_permissions 引用。
+INSERT INTO sys_permissions (id, tenant_id, name, code, status, created_at, updated_at)
+VALUES
+    (1, 0, '后台访问', 'sys:access_backend', 'ON', NOW(), NOW());
+ALTER TABLE sys_permissions AUTO_INCREMENT = (SELECT COALESCE(MAX(id) + 1, 1) FROM sys_permissions);
+
+INSERT INTO sys_role_permissions (id, tenant_id, role_id, permission_id, effect, status, created_at, updated_at)
+VALUES
+    (1, 0, 1, 1, 'ALLOW', 'ON', NOW(), NOW()),
+    (2, 1, 2, 1, 'ALLOW', 'ON', NOW(), NOW());
+ALTER TABLE sys_role_permissions AUTO_INCREMENT = (SELECT COALESCE(MAX(id) + 1, 1) FROM sys_role_permissions);
+
+INSERT INTO sys_user_roles (id, tenant_id, user_id, role_id, is_primary, status, assigned_at, created_at, updated_at)
+VALUES
+    (1, 0, 1, 1, true, 'ACTIVE', NOW(), NOW(), NOW()),
+    (2, 1, 2, 2, true, 'ACTIVE', NOW(), NOW(), NOW());
+ALTER TABLE sys_user_roles AUTO_INCREMENT = (SELECT COALESCE(MAX(id) + 1, 1) FROM sys_user_roles);
 
 -- 调度任务（JSON字段直接保留字符串，MySQL5.7+支持）
 INSERT INTO sys_tasks(type, type_name, task_payload, cron_spec, enable, created_at)

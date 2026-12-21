@@ -10,6 +10,10 @@ TRUNCATE TABLE public.sys_tenants,
                public.sys_positions,
                public.sys_memberships,
                public.sys_membership_roles,
+               public.sys_roles,
+               public.sys_permissions,
+               public.sys_role_permissions,
+               public.sys_user_roles,
                public.sys_tasks,
                public.sys_login_policies,
                public.sys_dict_types,
@@ -58,6 +62,8 @@ SELECT setval('sys_tenants_id_seq', (SELECT MAX(id) FROM sys_tenants));
 -- ----------------------------
 INSERT INTO public.sys_users (id, tenant_id, username, nickname, realname, email, gender, created_at)
 VALUES
+    -- 1. 平台超级管理员（tenant_id=0；密码同 admin）
+    (1, 0, 'admin', '平台超管', '平台超管', 'admin@go-wind.local', 'MALE', now()),
     -- 2. 租户管理员（TENANT_ADMIN）
     (2, 1, 'tenant_admin', '租户管理', '张管理员', 'tenant@company.com', 'MALE', now()),
     -- 3. 普通员工（无管理角色，研发一部后端开发专员；审批委托 demo 的被委托人）
@@ -71,6 +77,9 @@ SELECT setval('sys_users_id_seq', (SELECT MAX(id) FROM sys_users));
 INSERT INTO public.sys_user_credentials (tenant_id, user_id, identity_type, identifier, credential_type, credential, status,
                                          is_primary, created_at)
 VALUES
+    -- 平台超管（对应users表id=1，tenant_id=0，账号 admin/admin）
+    (0, 1, 'USERNAME', 'admin', 'PASSWORD_HASH', '$2a$10$yajZDX20Y40FkG0Bu4N19eXNqRizez/S9fK63.JxGkfLq.RoNKR/a', 'ENABLED', true, now()),
+    (0, 1, 'EMAIL', 'admin@go-wind.local', 'PASSWORD_HASH', '$2a$10$yajZDX20Y40FkG0Bu4N19eXNqRizez/S9fK63.JxGkfLq.RoNKR/a', 'ENABLED', false, now()),
     -- 租户管理员（对应users表id=2，tenant_id=1）
     (1, 2, 'USERNAME', 'tenant_admin', 'PASSWORD_HASH', '$2a$10$yajZDX20Y40FkG0Bu4N19eXNqRizez/S9fK63.JxGkfLq.RoNKR/a', 'ENABLED', true, now()),
     (1, 2, 'EMAIL', 'tenant@company.com', 'PASSWORD_HASH', '$2a$10$yajZDX20Y40FkG0Bu4N19eXNqRizez/S9fK63.JxGkfLq.RoNKR/a', 'ENABLED', false, now()),
@@ -145,6 +154,40 @@ SELECT setval('sys_memberships_id_seq', (SELECT COALESCE(MAX(id), 1) FROM sys_me
 INSERT INTO public.sys_membership_roles (id, membership_id, tenant_id, role_id, is_primary, status)
 VALUES (2, 2, 1, 2, true, 'ACTIVE');
 SELECT setval('sys_membership_roles_id_seq', (SELECT COALESCE(MAX(id), 1) FROM sys_membership_roles));
+
+-- ----------------------------
+-- 登录权限链种子：登录闸门要求 角色→角色权限→权限码 sys:access_backend
+-- （平台超管 tid=0/uid=1 与租户 1 全员 uid=2/3 各自贯通；表数据此前仅由
+--   smokeseed 运行时创建，导入 demo SQL 的全新库缺这段会导致全部账号无法登录）
+-- ----------------------------
+INSERT INTO public.sys_roles (id, tenant_id, name, code, type, status, sort_order, is_protected, created_at, updated_at)
+VALUES
+    (1, 0, '平台管理员', 'PLATFORM_ADMIN', 'SYSTEM', 'ON', 1, true, now(), now()),
+    (2, 1, '租户管理员', 'TENANT_ADMIN', 'TENANT', 'ON', 1, false, now(), now())
+;
+SELECT setval('sys_roles_id_seq', (SELECT COALESCE(MAX(id), 1) FROM sys_roles));
+
+-- sys_permissions.code 全局唯一（uix_perm_code），权限单行（tenant_id=0），各租户角色经 role_permissions 引用。
+INSERT INTO public.sys_permissions (id, tenant_id, name, code, status, created_at, updated_at)
+VALUES
+    (1, 0, '后台访问', 'sys:access_backend', 'ON', now(), now())
+;
+SELECT setval('sys_permissions_id_seq', (SELECT COALESCE(MAX(id), 1) FROM sys_permissions));
+
+INSERT INTO public.sys_role_permissions (id, tenant_id, role_id, permission_id, effect, status, created_at, updated_at)
+VALUES
+    (1, 0, 1, 1, 'ALLOW', 'ON', now(), now()),
+    (2, 1, 2, 1, 'ALLOW', 'ON', now(), now())
+;
+SELECT setval('sys_role_permissions_id_seq', (SELECT COALESCE(MAX(id), 1) FROM sys_role_permissions));
+
+INSERT INTO public.sys_user_roles (id, tenant_id, user_id, role_id, is_primary, status, assigned_at, created_at, updated_at)
+VALUES
+    (1, 0, 1, 1, true, 'ACTIVE', now(), now(), now()),
+    (2, 1, 2, 2, true, 'ACTIVE', now(), now(), now()),
+    (3, 1, 3, 2, true, 'ACTIVE', now(), now(), now())
+;
+SELECT setval('sys_user_roles_id_seq', (SELECT COALESCE(MAX(id), 1) FROM sys_user_roles));
 
 -- ----------------------------
 -- 插入 sys_tasks 调度任务
@@ -353,7 +396,7 @@ SELECT setval('oa_holiday_id_seq', (SELECT COALESCE(MAX(id), 1) FROM oa_holiday)
 -- ----------------------------
 INSERT INTO public.oa_workflow_definition (tenant_id, code, version, node_config, form_schema, definition_status, remark, created_at, updated_at, created_by, updated_by) VALUES
     (1, 'LEAVE', 1, '{"version":2,"nodes":[{"id":"start","type":"START"},{"id":"node_0","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"end","type":"END"}],"edges":[{"from":"start","to":"node_0"},{"from":"node_0","to":"end"}]}', NULL, 'ENABLED', '请假流程（单级会签）', now(), now(), 2, 2),
-    (1, 'EXPENSE', 1, '{"version":2,"nodes":[{"id":"start","type":"START"},{"id":"node_0","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"gw_0","type":"EXCLUSIVE_GATEWAY"},{"id":"node_1","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ANY"},{"id":"end","type":"END"}],"edges":[{"from":"start","to":"node_0"},{"from":"node_0","to":"gw_0"},{"from":"gw_0","to":"node_1","condition":"amount > 1000"},{"from":"gw_0","to":"end","condition":"default"},{"from":"node_1","to":"end"}]}', NULL, 'ENABLED', '报销流程（>1000 加签一级或签）', now(), now(), 2, 2),
+    (1, 'EXPENSE', 1, '{"version":2,"nodes":[{"id":"start","type":"START"},{"id":"node_0","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"gw_0","type":"EXCLUSIVE_GATEWAY"},{"id":"node_1","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ANY"},{"id":"end","type":"END"}],"edges":[{"from":"start","to":"node_0"},{"from":"node_0","to":"gw_0"},{"from":"gw_0","to":"node_1","condition":"totalAmount > 1000"},{"from":"gw_0","to":"end","condition":"default"},{"from":"node_1","to":"end"}]}', NULL, 'ENABLED', '报销流程（>1000 加签一级或签）', now(), now(), 2, 2),
     (1, 'BUSINESS_TRIP', 1, '{"version":2,"nodes":[{"id":"start","type":"START"},{"id":"node_0","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"node_1","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ANY"},{"id":"end","type":"END"}],"edges":[{"from":"start","to":"node_0"},{"from":"node_0","to":"node_1"},{"from":"node_1","to":"end"}]}', NULL, 'ENABLED', '出差流程（两级串行）', now(), now(), 2, 2),
     (1, 'OUTING', 1, '{"version":2,"nodes":[{"id":"start","type":"START"},{"id":"node_0","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"end","type":"END"}],"edges":[{"from":"start","to":"node_0"},{"from":"node_0","to":"end"}]}', NULL, 'ENABLED', '外出流程（单级会签）', now(), now(), 2, 2),
     (1, 'OVERTIME', 1, '{"version":2,"nodes":[{"id":"start","type":"START"},{"id":"fork_0","type":"PARALLEL_GATEWAY_FORK"},{"id":"node_0","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"node_1","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"join_0","type":"PARALLEL_GATEWAY_JOIN"},{"id":"end","type":"END"}],"edges":[{"from":"start","to":"fork_0"},{"from":"fork_0","to":"node_0"},{"from":"fork_0","to":"node_1"},{"from":"node_0","to":"join_0"},{"from":"node_1","to":"join_0"},{"from":"join_0","to":"end"}]}', NULL, 'ENABLED', '加班流程（并行会签）', now(), now(), 2, 2),
@@ -529,7 +572,7 @@ SELECT setval('oa_holiday_id_seq', (SELECT COALESCE(MAX(id), 1) FROM oa_holiday)
 -- ----------------------------
 INSERT INTO public.oa_workflow_definition (tenant_id, code, version, node_config, form_schema, definition_status, remark, created_at, updated_at, created_by, updated_by) VALUES
     (0, 'LEAVE', 1, '{"version":2,"nodes":[{"id":"start","type":"START"},{"id":"node_0","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"end","type":"END"}],"edges":[{"from":"start","to":"node_0"},{"from":"node_0","to":"end"}]}', NULL, 'ENABLED', '请假流程（单级会签）', now(), now(), 1, 1),
-    (0, 'EXPENSE', 1, '{"version":2,"nodes":[{"id":"start","type":"START"},{"id":"node_0","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"gw_0","type":"EXCLUSIVE_GATEWAY"},{"id":"node_1","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ANY"},{"id":"end","type":"END"}],"edges":[{"from":"start","to":"node_0"},{"from":"node_0","to":"gw_0"},{"from":"gw_0","to":"node_1","condition":"amount > 1000"},{"from":"gw_0","to":"end","condition":"default"},{"from":"node_1","to":"end"}]}', NULL, 'ENABLED', '报销流程（>1000 加签一级或签）', now(), now(), 1, 1),
+    (0, 'EXPENSE', 1, '{"version":2,"nodes":[{"id":"start","type":"START"},{"id":"node_0","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"gw_0","type":"EXCLUSIVE_GATEWAY"},{"id":"node_1","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ANY"},{"id":"end","type":"END"}],"edges":[{"from":"start","to":"node_0"},{"from":"node_0","to":"gw_0"},{"from":"gw_0","to":"node_1","condition":"totalAmount > 1000"},{"from":"gw_0","to":"end","condition":"default"},{"from":"node_1","to":"end"}]}', NULL, 'ENABLED', '报销流程（>1000 加签一级或签）', now(), now(), 1, 1),
     (0, 'BUSINESS_TRIP', 1, '{"version":2,"nodes":[{"id":"start","type":"START"},{"id":"node_0","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"node_1","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ANY"},{"id":"end","type":"END"}],"edges":[{"from":"start","to":"node_0"},{"from":"node_0","to":"node_1"},{"from":"node_1","to":"end"}]}', NULL, 'ENABLED', '出差流程（两级串行）', now(), now(), 1, 1),
     (0, 'OUTING', 1, '{"version":2,"nodes":[{"id":"start","type":"START"},{"id":"node_0","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"end","type":"END"}],"edges":[{"from":"start","to":"node_0"},{"from":"node_0","to":"end"}]}', NULL, 'ENABLED', '外出流程（单级会签）', now(), now(), 1, 1),
     (0, 'OVERTIME', 1, '{"version":2,"nodes":[{"id":"start","type":"START"},{"id":"fork_0","type":"PARALLEL_GATEWAY_FORK"},{"id":"node_0","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"node_1","type":"TASK","approvers":[{"type":"LEADER"}],"strategy":"ALL"},{"id":"join_0","type":"PARALLEL_GATEWAY_JOIN"},{"id":"end","type":"END"}],"edges":[{"from":"start","to":"fork_0"},{"from":"fork_0","to":"node_0"},{"from":"fork_0","to":"node_1"},{"from":"node_0","to":"join_0"},{"from":"node_1","to":"join_0"},{"from":"join_0","to":"end"}]}', NULL, 'ENABLED', '加班流程（并行会签）', now(), now(), 1, 1),
