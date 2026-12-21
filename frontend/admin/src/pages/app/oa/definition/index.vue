@@ -71,8 +71,8 @@ import {
   definitionStatusLabel,
   definitionStatusColor,
   fetchListWorkflowDefinitions,
-  fetchWorkflowDefinition,
-  useCreateWorkflowDefinition,
+  exportWorkflowDefinition,
+  useImportWorkflowDefinition,
   useUpdateWorkflowDefinitionStatus,
 } from "@/api/composables";
 import { queryClient } from "@/plugins/vue-query";
@@ -87,7 +87,7 @@ const drawerRef = ref();
 const detailDrawerRef = ref();
 const importInputRef = ref<HTMLInputElement>();
 
-const importMutation = useCreateWorkflowDefinition({
+const importMutation = useImportWorkflowDefinition({
   onSuccess: () => {
     ElMessage.success($t("pages.oa.definition.importSuccess"));
     pageRef.value?.refresh();
@@ -190,7 +190,7 @@ function handleAdd() {
 }
 
 function handleView(row: oaservicev1_WorkflowDefinition) {
-  detailDrawerRef.value?.open(row.id as number);
+  detailDrawerRef.value?.open(row.id as string);
 }
 
 function handleToggleStatus(
@@ -210,7 +210,7 @@ function handleToggleStatus(
     type: isEnable ? "warning" : "error",
   })
     .then(() => {
-      toggleStatusMutation.mutate({ id: row.id as number, status: target });
+      toggleStatusMutation.mutate({ id: row.id as string, status: target });
     })
     .catch(() => {});
 }
@@ -231,21 +231,14 @@ function handleExport(row: oaservicev1_WorkflowDefinition) {
   )
     .then(async () => {
       try {
-        const def = await fetchWorkflowDefinition(row.id as number);
-        const exportData = {
-          code: def.code,
-          version: def.version,
-          remark: def.remark,
-          nodeConfig: def.nodeConfig,
-          formSchema: def.formSchema,
-        };
-        const blob = new Blob([JSON.stringify(exportData, null, 2)], {
+        const resp = await exportWorkflowDefinition(row.id ?? "");
+        const blob = new Blob([JSON.stringify(JSON.parse(resp.content ?? "{}"), null, 2)], {
           type: "application/json",
         });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `workflow-${def.code}-v${def.version}.json`;
+        a.download = `workflow-${row.code}-v${row.version}.json`;
         a.click();
         URL.revokeObjectURL(url);
         ElMessage.success($t("pages.oa.definition.exported"));
@@ -284,15 +277,7 @@ function handleImportFile(e: Event) {
         }
       )
         .then(() => {
-          importMutation.mutate({
-            data: {
-              code: parsed.code,
-              version: parsed.version,
-              remark: parsed.remark || undefined,
-              nodeConfig: parsed.nodeConfig,
-              formSchema: parsed.formSchema || undefined,
-            },
-          });
+          importMutation.mutate({ content: reader.result as string });
         })
         .catch(() => {});
     } catch {

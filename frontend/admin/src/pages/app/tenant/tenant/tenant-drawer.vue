@@ -84,7 +84,7 @@
             v-for="item in planOptions"
             :key="item.id"
             :label="item.name"
-            :value="item.id as number"
+            :value="item.id as string"
           />
         </ElSelect>
       </ElFormItem>
@@ -122,7 +122,7 @@
               {{ q.quotaValue ?? 0 }}
             </div>
             <ElProgress
-              :percentage="getQuotaPercent(q.quotaType, q.quotaValue ?? 0)"
+              :percentage="getQuotaPercent(q.quotaType, Number(q.quotaValue ?? 0))"
               :stroke-width="6"
             />
           </div>
@@ -250,7 +250,7 @@ const { mutateAsync: userExists } = useUserExists();
 // 编辑模式下加载租户用量数据（usageData）和清理 mutation。
 // usageQuery 为依赖查询：enabled/queryKey 随 tenantIdForUsage 响应式变化，
 // 租户 id 就绪后自动发起请求，无需手动 refetch。
-const tenantIdForUsage = computed(() => data.value.row?.id ?? 0);
+const tenantIdForUsage = computed(() => data.value.row?.id ?? "");
 const usageQuery = useGetTenantUsage(tenantIdForUsage);
 const usageData = computed(() => usageQuery.data.value);
 const cleanupLoading = ref(false);
@@ -298,7 +298,7 @@ async function handleCleanup() {
 const loading = ref(false);
 
 // 套餐下拉选项（订阅套餐）
-const planOptions = ref<(Plan & { id?: number; name?: string })[]>([]);
+const planOptions = ref<Plan[]>([]);
 
 // 表单数据
 const formData = ref({
@@ -308,7 +308,7 @@ const formData = ref({
   auditStatus: "APPROVED",
   status: "ON",
   remark: "",
-  subscriptionPlan: undefined as number | undefined,
+  subscriptionPlan: undefined as string | undefined,
   expiredAt: "" as string,
   user: {
     username: "",
@@ -396,7 +396,7 @@ watch(visible, async (val) => {
     // 加载套餐下拉选项（订阅套餐）
     try {
       const res = await fetchListPlans(new PaginationQuery({ paging: { page: 1, pageSize: 100 } }));
-      planOptions.value = (res.items || []) as (Plan & { id?: number; name?: string })[];
+      planOptions.value = (res.items || []) as Plan[];
     } catch (err) {
       console.error("Failed to load plan options:", err);
       planOptions.value = [];

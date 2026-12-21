@@ -293,14 +293,16 @@
       "PENDING": "进行中",
       "APPROVED": "已通过",
       "REJECTED": "已驳回",
-      "WITHDRAWN": "已撤回"
+      "WITHDRAWN": "已撤回",
+      "SUSPENDED": "已挂起"
     },
     "auditAction": {
       "SUBMIT": "已提交",
       "APPROVE": "已审批通过",
       "REJECT": "已审批驳回",
       "FORWARD": "已转办",
-      "WITHDRAW": "已撤回"
+      "WITHDRAW": "已撤回",
+      "RETURN": "已退回"
     }
   },
   "sealApplication": {
@@ -309,6 +311,18 @@
       "CONTRACT_SEAL": "合同章",
       "FINANCE_SEAL": "财务章",
       "LEGAL_SEAL": "法人章"
+    }
+  },
+  "leave": {
+    "halfOfDay": {
+      "AM": "上午",
+      "PM": "下午"
+    }
+  },
+  "overtime": {
+    "compensationType": {
+      "COMP_LEAVE": "调休",
+      "OVERTIME_PAY": "加班费"
     }
   }
 }

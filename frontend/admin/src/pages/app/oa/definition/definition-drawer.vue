@@ -76,6 +76,7 @@
           :drafts="formFieldDrafts"
           @add="onAddField"
           @remove="onRemoveField"
+          @move="onMoveField"
         />
 
         <ElInput
@@ -269,6 +270,12 @@ function onAddField() {
 
 function onRemoveField(index: number) {
   formFieldDrafts.value.splice(index, 1);
+}
+
+function onMoveField(from: number, to: number) {
+  if (to < 0 || to >= formFieldDrafts.value.length) return;
+  const [row] = formFieldDrafts.value.splice(from, 1);
+  formFieldDrafts.value.splice(to, 0, row);
 }
 
 // ============ 模式切换 ============

@@ -74,7 +74,7 @@ const visible = ref(false);
 const detail = ref<oaservicev1_WorkflowDefinition | null>(null);
 const previewDocument = ref<DesignerDocument | null>(null);
 
-async function open(id: number) {
+async function open(id: string) {
   try {
     detail.value = await fetchWorkflowDefinition(id);
     previewDocument.value = buildPreview(detail.value);

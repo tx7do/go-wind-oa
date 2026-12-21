@@ -6,10 +6,10 @@
   >
     <ElForm label-width="90px">
       <ElFormItem :label="$t('pages.oa.leave.balanceDrawer.fieldUserId')">
-        <ElInputNumber v-model="form.userId" :min="1" style="width: 100%" />
+        <ElInput v-model="form.userId" style="width: 100%" />
       </ElFormItem>
       <ElFormItem :label="$t('pages.oa.leave.balanceDrawer.fieldLeaveTypeId')">
-        <ElInputNumber v-model="form.leaveTypeId" :min="1" style="width: 100%" />
+        <ElInput v-model="form.leaveTypeId" style="width: 100%" />
       </ElFormItem>
       <ElFormItem :label="$t('pages.oa.leave.balanceDrawer.fieldYear')">
         <ElInputNumber v-model="form.year" :min="2000" :max="2100" style="width: 100%" />
@@ -30,7 +30,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ElButton, ElForm, ElFormItem, ElInputNumber, ElMessage } from "element-plus";
+import { ElButton, ElForm, ElFormItem, ElInput, ElInputNumber, ElMessage } from "element-plus";
 import { reactive, ref } from "vue";
 import ProModal from "@/components/Pro/ProModal/index.vue";
 import { useGrantLeaveBalance } from "@/api/composables";
@@ -43,8 +43,8 @@ const emit = defineEmits(["success"]);
 const { visible, open, close } = useOaDrawer();
 const granting = ref(false);
 const form = reactive({
-  userId: 1,
-  leaveTypeId: 1,
+  userId: "1",
+  leaveTypeId: "1",
   year: new Date().getFullYear(),
   totalDays: 10,
 });

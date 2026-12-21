@@ -42,7 +42,7 @@ const deleteMutation = useDeleteWorkflowDelegation({
   onError: (err: Error) => ElMessage.error(err.message || $t("common.notification.deleteFailed")),
 });
 
-const userMap = ref<Map<number, identityservicev1_User>>(new Map());
+const userMap = ref<Map<string, identityservicev1_User>>(new Map());
 const userList = ref<identityservicev1_User[]>([]);
 
 async function loadUsers() {
@@ -50,9 +50,9 @@ async function loadUsers() {
     const resp = await fetchUsers();
     const items = resp.items ?? [];
     userList.value = items;
-    const m = new Map<number, identityservicev1_User>();
+    const m = new Map<string, identityservicev1_User>();
     for (const u of items) {
-      m.set(u.id as number, u);
+      m.set(u.id as string, u);
     }
     userMap.value = m;
   } catch {
@@ -82,7 +82,7 @@ function handleDelete(row: any) {
     }
   )
     .then(() => {
-      deleteMutation.mutate({ id: row.id as number });
+      deleteMutation.mutate({ id: row.id as string });
     })
     .catch(() => {});
 }
@@ -109,7 +109,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         label: $t("pages.oa.delegation.colDelegator"),
         width: 200,
         formatter: (row: any) => {
-          const u = userMap.value.get(row.delegatorUserId as number);
+          const u = userMap.value.get(row.delegatorUserId as string);
           return u ? userDisplayName(u) : `#${row.delegatorUserId}`;
         },
       },
@@ -118,7 +118,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
         label: $t("pages.oa.delegation.colDelegate"),
         width: 200,
         formatter: (row: any) => {
-          const u = userMap.value.get(row.delegateUserId as number);
+          const u = userMap.value.get(row.delegateUserId as string);
           return u ? userDisplayName(u) : `#${row.delegateUserId}`;
         },
       },

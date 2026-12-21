@@ -219,7 +219,7 @@ const visible = ref(false);
 const submitLoading = ref(false);
 const pageLoading = ref(false);
 const isCreate = ref(true);
-const currentId = ref<number>();
+const currentId = ref<string>();
 const formRef = ref();
 const menuTreeData = ref<any[]>([]);
 const titleSuffix = ref("");
@@ -357,7 +357,7 @@ function resetForm() {
 }
 
 // 加载菜单树
-async function loadMenuTree(excludeId?: number) {
+async function loadMenuTree(excludeId?: string) {
   try {
     const result = await fetchListMenus(new PaginationQuery({ formValues: { status: "ON" } }));
     // 编辑模式下排除自身，防止把菜单设为自己的父级（自环）

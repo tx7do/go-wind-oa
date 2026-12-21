@@ -105,7 +105,7 @@ const drawer = useDrawerForm({
     method: "",
   },
   createFn: createApi,
-  updateFn: (id, values) => updateApi({ id, values }),
+  updateFn: (id, values) => updateApi({ id: String(id), values }),
 });
 
 // 表单验证规则

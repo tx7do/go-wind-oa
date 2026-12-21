@@ -69,8 +69,40 @@
         <ElButton plain :loading="acting" @click="doAddApprover">
           {{ $t("pages.oa.approval.detail.addApprover") }}
         </ElButton>
+        <ElButton plain :loading="acting" @click="doReturn">
+          {{ $t("pages.oa.approval.detail.return") }}
+        </ElButton>
       </div>
     </div>
+
+    <!-- 退回目标节点选择 -->
+    <ElDialog
+      v-model="returnVisible"
+      :title="$t('pages.oa.approval.detail.return')"
+      width="420px"
+      append-to-body
+      @close="returnVisible = false"
+    >
+      <ElSelect
+        v-model="returnNodeId"
+        :placeholder="$t('pages.oa.approval.detail.placeholderSelectNode')"
+        style="width: 100%"
+      >
+        <ElOption
+          v-for="n in returnNodes"
+          :key="n.nodeId"
+          :label="`${n.nodeName || n.nodeId}`"
+          :value="n.nodeId as string"
+        />
+      </ElSelect>
+      <div class="return-hint">{{ $t("pages.oa.approval.detail.returnHint") }}</div>
+      <template #footer>
+        <ElButton @click="returnVisible = false">{{ $t("common.button.cancel") }}</ElButton>
+        <ElButton type="primary" :disabled="!returnNodeId" @click="confirmReturn">
+          {{ $t("common.button.confirm") }}
+        </ElButton>
+      </template>
+    </ElDialog>
 
     <!-- 转办/加签目标用户选择（替代手输用户ID） -->
     <ElDialog
@@ -90,7 +122,7 @@
           v-for="u in users"
           :key="u.id"
           :label="`${userDisplayName(u)} (#${u.id})`"
-          :value="u.id as number"
+          :value="u.id as string"
         />
       </ElSelect>
       <template #footer>
@@ -123,15 +155,18 @@ import {
 import ProModal from "@/components/Pro/ProModal/index.vue";
 import {
   auditActionLabel,
+  fetchReturnableNodes,
   fetchTaskDetail,
   fetchUsers,
   userDisplayName,
   useAuditTask,
+  useReturnTask,
 } from "@/api/composables";
 import type {
   identityservicev1_User,
   oaservicev1_GetTaskResponse,
   oaservicev1_AuditAction,
+  oaservicev1_ReturnableNode,
 } from "@/api/generated/admin/service/v1";
 import { $t } from "@/core/i18n";
 import { formatDateTime } from "@/utils/date";
@@ -140,7 +175,7 @@ const emit = defineEmits(["success"]);
 
 const visible = ref(false);
 const acting = ref(false);
-const taskId = ref(0);
+const taskId = ref("");
 const detail = ref<oaservicev1_GetTaskResponse | null>(null);
 const comment = ref("");
 
@@ -196,7 +231,7 @@ const auditMutation = useAuditTask({
   onError: (err: Error) => ElMessage.error(err.message || $t("common.message.operationFailed")),
 });
 
-async function open(id: number) {
+async function open(id: string) {
   taskId.value = id;
   comment.value = "";
   try {
@@ -208,7 +243,11 @@ async function open(id: number) {
   }
 }
 
-function doAudit(action: oaservicev1_AuditAction, forwardTo?: number, additionalApprover?: number) {
+function doAudit(
+  action: oaservicev1_AuditAction,
+  forwardTo?: number,
+  additionalApprover?: number
+) {
   acting.value = true;
   auditMutation.mutate(
     {
@@ -224,12 +263,52 @@ function doAudit(action: oaservicev1_AuditAction, forwardTo?: number, additional
 
 async function doForward() {
   const uid = await promptUser($t("pages.oa.approval.detail.forward"));
-  if (uid) doAudit("FORWARD", uid);
+  if (uid) doAudit("FORWARD", Number(uid));
 }
 
 async function doAddApprover() {
   const uid = await promptUser($t("pages.oa.approval.detail.addApprover"));
-  if (uid) doAudit("ADD_APPROVER", undefined, uid);
+  if (uid) doAudit("ADD_APPROVER", undefined, Number(uid));
+}
+
+// ============ 退回重走（目标须为当前节点的 userTask 祖先） ============
+
+const returnMutation = useReturnTask({
+  onSuccess: () => {
+    ElMessage.success($t("common.message.success"));
+    visible.value = false;
+    emit("success");
+  },
+  onError: (err: Error) => ElMessage.error(err.message || $t("common.message.operationFailed")),
+});
+
+const returnVisible = ref(false);
+const returnNodes = ref<oaservicev1_ReturnableNode[]>([]);
+const returnNodeId = ref<string | undefined>(undefined);
+
+async function doReturn() {
+  try {
+    const resp = await fetchReturnableNodes(taskId.value);
+    returnNodes.value = resp.items ?? [];
+  } catch {
+    returnNodes.value = [];
+  }
+  if (!returnNodes.value.length) {
+    ElMessage.warning($t("pages.oa.approval.detail.noReturnableNode"));
+    return;
+  }
+  returnNodeId.value = undefined;
+  returnVisible.value = true;
+}
+
+function confirmReturn() {
+  if (!returnNodeId.value) return;
+  returnVisible.value = false;
+  acting.value = true;
+  returnMutation.mutate(
+    { taskId: taskId.value, targetNodeId: returnNodeId.value, comment: comment.value },
+    { onSettled: () => (acting.value = false) }
+  );
 }
 
 // ============ 人员选择弹窗（转办/加签共用，Promise 化） ============
@@ -247,10 +326,10 @@ onMounted(async () => {
 
 const selectorVisible = ref(false);
 const selectorTitle = ref("");
-const selectorValue = ref<number | undefined>(undefined);
-let selectorResolve: ((uid: number | null) => void) | null = null;
+const selectorValue = ref<string | undefined>(undefined);
+let selectorResolve: ((uid: string | null) => void) | null = null;
 
-function promptUser(title: string): Promise<number | null> {
+function promptUser(title: string): Promise<string | null> {
   selectorTitle.value = title;
   selectorValue.value = undefined;
   selectorVisible.value = true;
@@ -289,5 +368,10 @@ defineExpose({ open });
 .actions {
   display: flex;
   gap: 12px;
+}
+.return-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--el-text-color-secondary);
 }
 </style>

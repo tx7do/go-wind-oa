@@ -93,7 +93,7 @@ const drawer = useDrawerForm({
     isEnabled: true,
   },
   createFn: createDictType,
-  updateFn: (id, values) => updateDictType({ id, values }),
+  updateFn: (id, values) => updateDictType({ id: String(id), values }),
 });
 
 // 表单验证规则

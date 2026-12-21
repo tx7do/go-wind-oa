@@ -29,7 +29,8 @@
     "overtime": "加班申请",
     "sealApplication": "用印申请",
     "outing": "外出申请",
-    "announcement": "公告发布"
+    "announcement": "公告发布",
+    "apply": "发起申请"
   },
   "dashboard": {
     "title": "概览",

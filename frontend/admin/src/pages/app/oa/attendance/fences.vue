@@ -39,7 +39,7 @@ function handleDelete(row: any) {
     $t("pages.oa.attendance.deleteFenceConfirmTitle"),
     { type: "warning" }
   )
-    .then(() => deleteMutation.mutate({ id: row.id as number }))
+    .then(() => deleteMutation.mutate({ id: row.id as string }))
     .catch(() => {});
 }
 

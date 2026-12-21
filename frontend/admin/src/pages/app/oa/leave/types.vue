@@ -1,6 +1,12 @@
 <template>
   <div class="app-container h-full flex flex-1 flex-col">
-    <ProPage ref="pageRef" :config="pageConfig" @add="handleAdd" />
+    <ProPage ref="pageRef" :config="pageConfig" @add="handleAdd">
+      <template #operation="scope: any">
+        <ElButton size="small" type="primary" link @click="handleEdit(scope.row)">
+          {{ $t("common.edit") }}
+        </ElButton>
+      </template>
+    </ProPage>
 
     <LeaveTypeDrawer ref="drawerRef" @success="handleSuccess" />
   </div>
@@ -8,6 +14,8 @@
 
 <script lang="ts" setup>
 import { ref, computed } from "vue";
+
+import { ElButton } from "element-plus";
 
 import ProPage from "@/components/Pro/ProPage/index.vue";
 import type { ProPageConfig } from "@/components/Pro/ProPage/types";
@@ -22,6 +30,10 @@ const drawerRef = ref();
 
 function handleAdd() {
   drawerRef.value?.open();
+}
+
+function handleEdit(row: any) {
+  drawerRef.value?.openForEdit(row);
 }
 
 function handleSuccess() {
@@ -47,6 +59,19 @@ const pageConfig = computed<ProPageConfig>(() => ({
       { prop: "id", label: "ID", width: 80 },
       { prop: "code", label: $t("pages.oa.leave.types.colCode"), width: 160 },
       { prop: "name", label: $t("pages.oa.leave.types.colName"), width: 200 },
+      {
+        prop: "carryoverDays",
+        label: $t("pages.oa.leave.types.colCarryover"),
+        width: 140,
+        formatter: (row: any) =>
+          row.carryoverDays > 0 ? `${row.carryoverDays}` : $t("pages.oa.leave.types.noCarryover"),
+      },
+      {
+        prop: "operation",
+        label: $t("pages.oa.leave.types.colOperation"),
+        width: 100,
+        slotName: "operation",
+      },
       { prop: "remark", label: $t("pages.oa.leave.types.colRemark"), minWidth: 200 },
       {
         prop: "createdAt",

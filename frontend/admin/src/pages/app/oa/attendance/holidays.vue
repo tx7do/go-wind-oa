@@ -51,7 +51,7 @@ function handleDelete(row: any) {
     $t("common.dialog.confirm"),
     { type: "warning" }
   )
-    .then(() => deleteMutation.mutate({ id: row.id as number }))
+    .then(() => deleteMutation.mutate({ id: row.id as string }))
     .catch(() => {});
 }
 
@@ -84,7 +84,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
       return (result as any)?.items ?? [];
     },
     deleteAction: async (ids: string) => {
-      await deleteMutation.mutateAsync({ id: Number(ids) });
+      await deleteMutation.mutateAsync({ id: ids });
     },
     toolbar: [],
     toolbarRight: ["add"],

@@ -293,14 +293,16 @@
       "PENDING": "In Progress",
       "APPROVED": "Approved",
       "REJECTED": "Rejected",
-      "WITHDRAWN": "Withdrawn"
+      "WITHDRAWN": "Withdrawn",
+      "SUSPENDED": "Suspended"
     },
     "auditAction": {
       "SUBMIT": "Submitted",
       "APPROVE": "Approved",
       "REJECT": "Rejected",
       "FORWARD": "Forwarded",
-      "WITHDRAW": "Withdrawn"
+      "WITHDRAW": "Withdrawn",
+      "RETURN": "Returned"
     }
   },
   "sealApplication": {
@@ -309,6 +311,18 @@
       "CONTRACT_SEAL": "Contract Seal",
       "FINANCE_SEAL": "Finance Seal",
       "LEGAL_SEAL": "Legal Seal"
+    }
+  },
+  "leave": {
+    "halfOfDay": {
+      "AM": "Morning",
+      "PM": "Afternoon"
+    }
+  },
+  "overtime": {
+    "compensationType": {
+      "COMP_LEAVE": "Compensatory leave",
+      "OVERTIME_PAY": "Overtime pay"
     }
   }
 }

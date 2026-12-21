@@ -128,7 +128,9 @@
     "vPositionRequired": "Position of node {id} must be selected",
     "vSubprocessRequired": "Node {id} must reference a subprocess (code:version format)",
     "vFieldKeyDup": "Duplicate field key: {key}",
-    "vFieldOptionsRequired": "Field {key} is a dropdown and requires options"
+    "vFieldOptionsRequired": "Field {key} is a dropdown and requires options",
+    "fieldMoveUp": "Move Up",
+    "fieldMoveDown": "Move Down"
   },
   "announcement": {
     "fieldTitle": "Title",
@@ -173,9 +175,18 @@
       "forward": "Forward",
       "addApprover": "Add Approver",
       "pendingApproval": "Pending approval",
-      "placeholderSelectUser": "Search and select a user"
+      "placeholderSelectUser": "Search and select a user",
+      "return": "Return & Rerun",
+      "returnHint": "The current pending task is cancelled and regenerated from the selected node (upstream user tasks only; unavailable while parallel branches are in flight).",
+      "noReturnableNode": "No upstream node to return to",
+      "placeholderSelectNode": "Select the target node"
     },
-    "pendingTag": "Pending"
+    "pendingTag": "Pending",
+    "tabSubmitted": "My Applications",
+    "remind": "Remind",
+    "remindConfirm": "Send a reminder to the current approver?",
+    "withdraw": "Withdraw",
+    "withdrawConfirm": "Withdraw this application? The instance will be terminated and cannot be restored."
   },
   "attendance": {
     "fenceTitle": "Attendance Geofence",
@@ -264,7 +275,10 @@
       "colCode": "Code",
       "colName": "Name",
       "colRemark": "Remark",
-      "colCreatedAt": "Created At"
+      "colCreatedAt": "Created At",
+      "colCarryover": "Carryover",
+      "noCarryover": "None",
+      "colOperation": "Actions"
     },
     "typeDrawer": {
       "createTitle": "New Leave Type",
@@ -273,7 +287,10 @@
       "namePlaceholder": "e.g. Annual / Sick / Personal",
       "create": "Create",
       "createSuccess": "Created",
-      "codeNameRequired": "Please enter code and name"
+      "codeNameRequired": "Please enter code and name",
+      "editTitle": "Edit Leave Type",
+      "fieldCarryover": "Carryover (days)",
+      "carryoverHint": "Max unused days carried into next year at year end; 0 = expire at year end, the excess is forfeited"
     },
     "balances": {
       "colUserId": "User ID",
@@ -363,5 +380,39 @@
       "selectRequired": "Please select both delegator and delegate",
       "sameRequired": "Delegator and delegate cannot be the same"
     }
+  },
+  "apply": {
+    "title": "Submit Application",
+    "placeholderSelectDefinition": "Select a process",
+    "leaveType": "Leave Type",
+    "placeholderSelectLeaveType": "Select leave type",
+    "dateRange": "Leave Dates",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "halfDay": "Half-day",
+    "reason": "Reason",
+    "submit": "Submit",
+    "submitSuccess": "Submitted, pending approval",
+    "emptyHint": "Select a process definition first",
+    "requiredMissing": "Please fill in: {field}",
+    "fieldTitle": "Title",
+    "phTitle": "e.g. March travel expenses",
+    "expenseItem": "Item",
+    "fieldCategory": "Category",
+    "fieldAmount": "Amount",
+    "fieldExpenseDate": "Expense date",
+    "fieldItemDesc": "Description",
+    "addItem": "Add item",
+    "removeItem": "Remove",
+    "fieldDestination": "Destination",
+    "fieldItinerary": "Itinerary",
+    "timeRange": "Start / End",
+    "fieldStartTime": "Start time",
+    "fieldEndTime": "End time",
+    "fieldCompensation": "Compensation",
+    "fieldPurpose": "Purpose",
+    "fieldSealType": "Seal type",
+    "fieldFileCount": "File count",
+    "fieldRecipient": "Recipient"
   }
 }

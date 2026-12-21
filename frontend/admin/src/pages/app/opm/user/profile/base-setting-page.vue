@@ -118,7 +118,7 @@ import { $t } from "@/core/i18n";
 
 const { mutateAsync: updateUserProfile } = useUpdateUserProfile();
 
-const currentUserId = ref<number>();
+const currentUserId = ref<string>();
 const submitLoading = ref(false);
 const pageLoading = ref(true);
 const formRef = ref();

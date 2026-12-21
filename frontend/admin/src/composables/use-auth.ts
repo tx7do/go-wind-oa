@@ -109,7 +109,7 @@ function fetchUserInfo(): UserInfo | null {
 
   const username = claims?.sub ? String(claims.sub) : "";
   return {
-    id: claims?.uid ? Number(claims.uid) : 0,
+    id: claims?.uid ? String(claims.uid) : "",
     username,
     nickname: username,
     realname: username,
@@ -118,7 +118,7 @@ function fetchUserInfo(): UserInfo | null {
     homePath: DEFAULT_HOME_PATH,
     token: "",
     roles: Array.isArray(claims?.roc) ? claims.roc.map(String) : [],
-    tenantId: claims?.tid ? Number(claims.tid) : 0,
+    tenantId: claims?.tid ? String(claims.tid) : "",
   };
 }
 

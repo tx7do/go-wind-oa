@@ -29,7 +29,8 @@
     "overtime": "Overtime Applications",
     "sealApplication": "Seal Applications",
     "outing": "Outing Applications",
-    "announcement": "Announcement"
+    "announcement": "Announcement",
+    "apply": "Submit Application"
   },
   "dashboard": {
     "title": "Dashboard",

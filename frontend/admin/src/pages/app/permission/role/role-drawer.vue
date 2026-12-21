@@ -143,7 +143,7 @@ const visible = ref(false);
 const submitLoading = ref(false);
 const pageLoading = ref(false);
 const isCreate = ref(true);
-const currentId = ref<number>();
+const currentId = ref<string>();
 // 编辑模式的行数据快照（提交时的越权收敛确认需要比对此处保存的存量权限）
 const editRow = ref<any>(undefined);
 const formRef = ref();
@@ -260,7 +260,7 @@ async function rebuildPermissionTree(parentId: number | null): Promise<number[] 
   let cap: number[] | null = null;
   if (parentId) {
     try {
-      const parent = await fetchGetRole({ id: parentId });
+      const parent = await fetchGetRole({ id: String(parentId) });
       cap = ((parent as any)?.permissions ?? [])
         .map((v: any) => Number(v))
         .filter((v: any) => Number.isFinite(v));
@@ -300,7 +300,10 @@ async function loadRoleTreeOptions() {
     );
     roleTreeOptions.value = buildRoleTreeOptions(
       result.items || [],
-      collectSelfAndDescendantIds(result.items || [], currentId.value)
+      collectSelfAndDescendantIds(
+        result.items || [],
+        currentId.value != null ? Number(currentId.value) : undefined
+      )
     );
   } catch (error) {
     console.error("Failed to load parent role options:", error);

@@ -41,10 +41,20 @@ const approval: RouteRecordRaw[] = [
         component: () => import("@/pages/app/oa/approval/index.vue"),
       },
       {
+        path: "apply",
+        name: "OaApply",
+        meta: {
+          order: 2,
+          icon: "lucide:file-plus-2",
+          title: "routes.oa.apply",
+        },
+        component: () => import("@/pages/app/oa/apply/index.vue"),
+      },
+      {
         path: "definitions",
         name: "OaWorkflowDefinition",
         meta: {
-          order: 2,
+          order: 3,
           icon: "lucide:file-cog",
           title: "routes.oa.definition",
         },
@@ -54,7 +64,7 @@ const approval: RouteRecordRaw[] = [
         path: "delegations",
         name: "OaWorkflowDelegation",
         meta: {
-          order: 3,
+          order: 4,
           icon: "lucide:user-check",
           title: "routes.oa.delegation",
         },

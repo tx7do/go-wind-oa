@@ -112,7 +112,7 @@ export function useCreateUser(
 // ==============================
 // 删除用户
 // ==============================
-export function useDeleteUser(options?: UseMutationOptions<{}, Error, number>) {
+export function useDeleteUser(options?: UseMutationOptions<{}, Error, string>) {
   return useMutation({
     mutationFn: (id) => apiClient.userService.Delete({ id }),
     ...options,
@@ -123,10 +123,10 @@ export function useDeleteUser(options?: UseMutationOptions<{}, Error, number>) {
 // 更新用户
 // ==============================
 export function useUpdateUser(
-  options?: UseMutationOptions<{}, Error, { id: number; values: Record<string, any> }>
+  options?: UseMutationOptions<{}, Error, { id: string; values: Record<string, any> }>
 ) {
   return useMutation({
-    mutationFn: ({ id, values }: { id: number; values: Record<string, any> }) =>
+    mutationFn: ({ id, values }: { id: string; values: Record<string, any> }) =>
       apiClient.userService.Update({
         id,
         data: { ...values } as any,

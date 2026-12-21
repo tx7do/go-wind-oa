@@ -1,5 +1,10 @@
 <template>
   <div class="app-container h-full flex flex-1 flex-col">
+    <div class="status-bar">
+      <ElButton type="primary" @click="goApply">
+        {{ $t("pages.oa.apply.title") }}
+      </ElButton>
+    </div>
     <ProPage ref="pageRef" :config="pageConfig">
       <template #overtimeStatus="scope: any">
         <ElTag :type="workflowInstanceStatusToTag(scope.row.overtimeStatus)">
@@ -12,7 +17,8 @@
 
 <script lang="ts" setup>
 import { ref, computed } from "vue";
-import { ElTag } from "element-plus";
+import { useRouter } from "vue-router";
+import { ElButton, ElTag } from "element-plus";
 
 import ProPage from "@/components/Pro/ProPage/index.vue";
 import type { ProPageConfig } from "@/components/Pro/ProPage/types";
@@ -27,6 +33,12 @@ import { formatDate } from "@/utils/date";
 import { $t } from "@/core/i18n";
 
 const pageRef = ref();
+
+// 跳「发起申请」并预选本类流程
+const router = useRouter();
+function goApply() {
+  router.push({ path: "/approval/apply", query: { code: "OVERTIME" } });
+}
 
 const pageConfig = computed<ProPageConfig>(() => ({
   search: {
@@ -89,5 +101,8 @@ const pageConfig = computed<ProPageConfig>(() => ({
   width: 100%;
   min-width: 0;
   flex-shrink: 0;
+}
+.status-bar {
+  padding: 12px 16px;
 }
 </style>

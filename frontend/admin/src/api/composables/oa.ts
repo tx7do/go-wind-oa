@@ -71,7 +71,7 @@ export async function fetchListWorkflowDefinitions(params: PaginationQuery) {
 // ==============================
 // 流程定义详情
 // ==============================
-export async function fetchWorkflowDefinition(id: number) {
+export async function fetchWorkflowDefinition(id: string) {
   return queryClient.fetchQuery({
     queryKey: ["workflowDefinition", id],
     queryFn: () =>
@@ -106,7 +106,7 @@ export function useUpdateWorkflowDefinitionStatus(
   options?: UseMutationOptions<
     oaservicev1_WorkflowDefinition,
     Error,
-    { id: number; status: oaservicev1_WorkflowDefinition_DefinitionStatus }
+    { id: string; status: oaservicev1_WorkflowDefinition_DefinitionStatus }
   >
 ) {
   return useMutation({
@@ -193,6 +193,19 @@ export function useCreateLeaveType(
 ) {
   return useMutation({
     mutationFn: (req) => apiClient.leaveService.CreateLeaveType(req),
+    ...options,
+  });
+}
+
+export function useUpdateLeaveType(
+  options?: UseMutationOptions<
+    oaservicev1_LeaveType,
+    Error,
+    oaservicev1_UpdateLeaveTypeRequest
+  >
+) {
+  return useMutation({
+    mutationFn: (req) => apiClient.leaveService.UpdateLeaveType(req),
     ...options,
   });
 }
@@ -449,6 +462,25 @@ import type {
   oaservicev1_WorkflowDelegation,
   oaservicev1_SetWorkflowDelegationRequest,
   oaservicev1_ListWorkflowDelegationResponse,
+  oaservicev1_GetApplyFormResponse,
+  oaservicev1_SubmitApplyRequest,
+  oaservicev1_SubmitApplyResponse,
+  oaservicev1_SubmitLeaveApplicationRequest,
+  oaservicev1_SubmitLeaveApplicationResponse,
+  oaservicev1_ListReturnableNodesResponse,
+  oaservicev1_ReturnTaskRequest,
+  oaservicev1_ExportWorkflowDefinitionResponse,
+  oaservicev1_UpdateLeaveTypeRequest,
+  oaservicev1_SubmitExpenseApplicationRequest,
+  oaservicev1_SubmitExpenseApplicationResponse,
+  oaservicev1_SubmitBusinessTripApplicationRequest,
+  oaservicev1_SubmitBusinessTripApplicationResponse,
+  oaservicev1_SubmitOvertimeApplicationRequest,
+  oaservicev1_SubmitOvertimeApplicationResponse,
+  oaservicev1_SubmitOutingApplicationRequest,
+  oaservicev1_SubmitOutingApplicationResponse,
+  oaservicev1_SubmitSealApplicationRequest,
+  oaservicev1_SubmitSealApplicationResponse,
 } from "@/api/generated/admin/service/v1";
 
 export async function fetchMyTasks(
@@ -469,7 +501,7 @@ export async function fetchMyTasks(
   }) as Promise<oaservicev1_GetMyTasksResponse>;
 }
 
-export async function fetchTaskDetail(taskId: number) {
+export async function fetchTaskDetail(taskId: string) {
   return queryClient.fetchQuery({
     queryKey: ["taskDetail", taskId],
     queryFn: () => apiClient.workflowService.GetTask({ id: taskId }),
@@ -514,7 +546,7 @@ export function useSetWorkflowDelegation(
 }
 
 export function useDeleteWorkflowDelegation(
-  options?: UseMutationOptions<Record<never, never>, Error, { id: number }>
+  options?: UseMutationOptions<Record<never, never>, Error, { id: string }>
 ) {
   return useMutation({
     mutationFn: (req) => apiClient.workflowService.DeleteWorkflowDelegation(req),
@@ -665,7 +697,7 @@ export function useUpsertHoliday(
 }
 
 export function useDeleteHoliday(
-  options?: UseMutationOptions<Record<never, never>, Error, { id: number }>
+  options?: UseMutationOptions<Record<never, never>, Error, { id: string }>
 ) {
   return useMutation({
     mutationFn: (req) => apiClient.attendanceService.DeleteHoliday(req),
@@ -770,7 +802,7 @@ export function useUpsertGeofence(
 }
 
 export function useDeleteGeofence(
-  options?: UseMutationOptions<Record<never, never>, Error, { id: number }>
+  options?: UseMutationOptions<Record<never, never>, Error, { id: string }>
 ) {
   return useMutation({
     mutationFn: (req) => apiClient.attendanceService.DeleteGeofence(req),
@@ -811,10 +843,170 @@ export function useUpsertWifiFingerprint(
 }
 
 export function useDeleteWifiFingerprint(
-  options?: UseMutationOptions<Record<never, never>, Error, { id: number }>
+  options?: UseMutationOptions<Record<never, never>, Error, { id: string }>
 ) {
   return useMutation({
     mutationFn: (req) => apiClient.attendanceService.DeleteWifiFingerprint(req),
     ...options,
   });
+}
+
+// ==============================
+// 发起申请 / 撤回 / 催办 / 退回 / 定义导入导出
+// ==============================
+
+export async function fetchApplyForm(code: string, version: number) {
+  return queryClient.fetchQuery({
+    queryKey: ["applyForm", code, version],
+    queryFn: () => apiClient.workflowService.GetApplyForm({ code, version }),
+    staleTime: 0,
+    retry: 0,
+  }) as Promise<oaservicev1_GetApplyFormResponse>;
+}
+
+export function useSubmitApply(
+  options?: UseMutationOptions<oaservicev1_SubmitApplyResponse, Error, oaservicev1_SubmitApplyRequest>
+) {
+  return useMutation({
+    mutationFn: (req) => apiClient.workflowService.SubmitApply(req),
+    ...options,
+  });
+}
+
+export function useSubmitLeaveApplication(
+  options?: UseMutationOptions<
+    oaservicev1_SubmitLeaveApplicationResponse,
+    Error,
+    oaservicev1_SubmitLeaveApplicationRequest
+  >
+) {
+  return useMutation({
+    mutationFn: (req) => apiClient.leaveService.SubmitLeaveApplication(req),
+    ...options,
+  });
+}
+
+export function useSubmitExpenseApplication(
+  options?: UseMutationOptions<
+    oaservicev1_SubmitExpenseApplicationResponse,
+    Error,
+    oaservicev1_SubmitExpenseApplicationRequest
+  >
+) {
+  return useMutation({
+    mutationFn: (req) => apiClient.expenseService.SubmitExpenseApplication(req),
+    ...options,
+  });
+}
+
+export function useSubmitBusinessTripApplication(
+  options?: UseMutationOptions<
+    oaservicev1_SubmitBusinessTripApplicationResponse,
+    Error,
+    oaservicev1_SubmitBusinessTripApplicationRequest
+  >
+) {
+  return useMutation({
+    mutationFn: (req) => apiClient.businessTripService.SubmitBusinessTripApplication(req),
+    ...options,
+  });
+}
+
+export function useSubmitOvertimeApplication(
+  options?: UseMutationOptions<
+    oaservicev1_SubmitOvertimeApplicationResponse,
+    Error,
+    oaservicev1_SubmitOvertimeApplicationRequest
+  >
+) {
+  return useMutation({
+    mutationFn: (req) => apiClient.overtimeService.SubmitOvertimeApplication(req),
+    ...options,
+  });
+}
+
+export function useSubmitOutingApplication(
+  options?: UseMutationOptions<
+    oaservicev1_SubmitOutingApplicationResponse,
+    Error,
+    oaservicev1_SubmitOutingApplicationRequest
+  >
+) {
+  return useMutation({
+    mutationFn: (req) => apiClient.outingService.SubmitOutingApplication(req),
+    ...options,
+  });
+}
+
+export function useSubmitSealApplication(
+  options?: UseMutationOptions<
+    oaservicev1_SubmitSealApplicationResponse,
+    Error,
+    oaservicev1_SubmitSealApplicationRequest
+  >
+) {
+  return useMutation({
+    mutationFn: (req) => apiClient.sealApplicationService.SubmitSealApplication(req),
+    ...options,
+  });
+}
+
+export function useWithdrawApply(
+  options?: UseMutationOptions<Record<never, never>, Error, { instanceId: string }>
+) {
+  return useMutation({
+    mutationFn: (req) => apiClient.workflowService.WithdrawApply({ instanceId: req.instanceId }),
+    ...options,
+  });
+}
+
+export function useRemindTask(
+  options?: UseMutationOptions<Record<never, never>, Error, { taskId: string }>
+) {
+  return useMutation({
+    mutationFn: (req) => apiClient.workflowService.RemindTask({ taskId: req.taskId }),
+    ...options,
+  });
+}
+
+export async function fetchReturnableNodes(taskId: string) {
+  return queryClient.fetchQuery({
+    queryKey: ["returnableNodes", taskId],
+    queryFn: () => apiClient.workflowService.ListReturnableNodes({ taskId }),
+    staleTime: 0,
+    retry: 0,
+  }) as Promise<oaservicev1_ListReturnableNodesResponse>;
+}
+
+export function useReturnTask(
+  options?: UseMutationOptions<Record<never, never>, Error, oaservicev1_ReturnTaskRequest>
+) {
+  return useMutation({
+    mutationFn: (req) => apiClient.workflowService.ReturnTask(req),
+    ...options,
+  });
+}
+
+export async function exportWorkflowDefinition(id: string) {
+  return queryClient.fetchQuery({
+    queryKey: ["exportWorkflowDefinition", id],
+    queryFn: () => apiClient.workflowService.ExportWorkflowDefinition({ id }),
+    staleTime: 0,
+    retry: 0,
+  }) as Promise<oaservicev1_ExportWorkflowDefinitionResponse>;
+}
+
+export function useImportWorkflowDefinition(
+  options?: UseMutationOptions<oaservicev1_WorkflowDefinition, Error, { content: string }>
+) {
+  return useMutation({
+    mutationFn: (req) => apiClient.workflowService.ImportWorkflowDefinition({ content: req.content }),
+    ...options,
+  });
+}
+
+/** 实例状态 → 展示文案（enum.workflowInstance.instanceStatus）。 */
+export function instanceStatusLabel(status?: string): string {
+  if (!status) return "-";
+  return $t(`enum.workflowInstance.instanceStatus.${status}`);
 }

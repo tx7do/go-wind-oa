@@ -19,7 +19,7 @@
             v-for="u in users"
             :key="u.id"
             :label="userDisplayName(u)"
-            :value="u.id as number"
+            :value="u.id as string"
           />
         </ElSelect>
       </ElFormItem>
@@ -34,7 +34,7 @@
             v-for="u in users"
             :key="u.id"
             :label="userDisplayName(u)"
-            :value="u.id as number"
+            :value="u.id as string"
           />
         </ElSelect>
       </ElFormItem>
@@ -68,11 +68,11 @@ const props = defineProps<{
 }>();
 
 const { visible, open, close } = useOaDrawer(() => {
-  form.delegatorUserId = 0;
-  form.delegateUserId = 0;
+  form.delegatorUserId = "";
+  form.delegateUserId = "";
 });
 const creating = ref(false);
-const form = reactive({ delegatorUserId: 0, delegateUserId: 0 });
+const form = reactive({ delegatorUserId: "", delegateUserId: "" });
 const users = computed(() => props.users ?? []);
 
 const createMutation = useSetWorkflowDelegation({

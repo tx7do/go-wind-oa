@@ -41,7 +41,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
   table: {
     listAction: async (query: any) => {
       const result = await fetchListLeaveBalances({
-        userId: 0,
+        userId: "0",
         year: Number(query.year) || 0,
         page: query.page,
         pageSize: query.pageSize,

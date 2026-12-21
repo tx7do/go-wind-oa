@@ -64,10 +64,10 @@ export function useCreateOrgUnit(options?: UseMutationOptions<{}, Error, Record<
 }
 
 export function useUpdateOrgUnit(
-  options?: UseMutationOptions<{}, Error, { id: number; values: Record<string, any> }>
+  options?: UseMutationOptions<{}, Error, { id: string; values: Record<string, any> }>
 ) {
   return useMutation({
-    mutationFn: ({ id, values }: { id: number; values: Record<string, any> }) =>
+    mutationFn: ({ id, values }: { id: string; values: Record<string, any> }) =>
       apiClient.orgUnitService.Update({
         id,
         data: { ...values } as any,
@@ -194,7 +194,7 @@ export function orgUnitTypeToColor(orgUnitType: OrgUnit_Type) {
   return ORG_UNIT_COLOR_MAP[orgUnitType as string] || ORG_UNIT_COLOR_MAP.DEFAULT;
 }
 
-export const findOrgUnit = (list: OrgUnit[], id: number): null | OrgUnit | undefined => {
+export const findOrgUnit = (list: OrgUnit[], id: string): null | OrgUnit | undefined => {
   for (const item of list) {
     if (item.id == id) return item;
     if (item.children && item.children.length > 0) {

@@ -77,10 +77,10 @@ export function useCreateTenant(
 // 更新租户
 // ==============================
 export function useUpdateTenant(
-  options?: UseMutationOptions<{}, Error, { id: number; values: Record<string, any> }>
+  options?: UseMutationOptions<{}, Error, { id: string; values: Record<string, any> }>
 ) {
   return useMutation({
-    mutationFn: ({ id, values }: { id: number; values: Record<string, any> }) =>
+    mutationFn: ({ id, values }: { id: string; values: Record<string, any> }) =>
       apiClient.tenantService.Update({
         id,
         data: {
@@ -213,7 +213,7 @@ export function tenantAuditStatusToColor(tenantAuditStatus: Tenant_AuditStatus) 
 // 依赖查询：tenantId 来自响应式来源（编辑模式打开后才有真实租户 id）。
 // 通过 Vue Query 的 getter 选项形式，enabled/queryKey 随 id 响应式变化：
 // id 为 0 时 enabled=false 不发请求；id 就绪后自动以正确 key 发起查询。
-export function useGetTenantUsage(tenantId: MaybeRefOrGetter<number>) {
+export function useGetTenantUsage(tenantId: MaybeRefOrGetter<string>) {
   return useQuery(() => {
     const id = toValue(tenantId);
     return {

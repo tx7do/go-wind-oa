@@ -128,7 +128,9 @@
     "vPositionRequired": "节点 {id} 的职位必须选择",
     "vSubprocessRequired": "节点 {id} 必须填写子流程引用（code:version 格式）",
     "vFieldKeyDup": "字段 key 重复：{key}",
-    "vFieldOptionsRequired": "字段 {key} 为下拉选择，必须提供选项"
+    "vFieldOptionsRequired": "字段 {key} 为下拉选择，必须提供选项",
+    "fieldMoveUp": "上移",
+    "fieldMoveDown": "下移"
   },
   "announcement": {
     "fieldTitle": "标题",
@@ -173,9 +175,18 @@
       "forward": "转办",
       "addApprover": "加签",
       "pendingApproval": "待审批",
-      "placeholderSelectUser": "搜索并选择用户"
+      "placeholderSelectUser": "搜索并选择用户",
+      "return": "退回重走",
+      "returnHint": "退回后取消当前待办，自所选节点重新生成任务重走（仅支持退回上游节点；并行分支进行中不可退回）。",
+      "noReturnableNode": "当前节点没有可退回的上游节点",
+      "placeholderSelectNode": "选择退回目标节点"
     },
-    "pendingTag": "待办"
+    "pendingTag": "待办",
+    "tabSubmitted": "我的申请",
+    "remind": "催办",
+    "remindConfirm": "确定向当前审批人发送催办提醒？",
+    "withdraw": "撤回",
+    "withdrawConfirm": "确认撤回该申请？撤回后流程实例终止，不可恢复。"
   },
   "attendance": {
     "fenceTitle": "考勤地理围栏",
@@ -264,7 +275,10 @@
       "colCode": "代码",
       "colName": "名称",
       "colRemark": "备注",
-      "colCreatedAt": "创建时间"
+      "colCreatedAt": "创建时间",
+      "colCarryover": "跨年结转",
+      "noCarryover": "不结转",
+      "colOperation": "操作"
     },
     "typeDrawer": {
       "createTitle": "新建请假类型",
@@ -273,7 +287,10 @@
       "namePlaceholder": "年假 / 病假 / 事假",
       "create": "创建",
       "createSuccess": "已创建",
-      "codeNameRequired": "请填写代码与名称"
+      "codeNameRequired": "请填写代码与名称",
+      "editTitle": "编辑请假类型",
+      "fieldCarryover": "结转上限(天)",
+      "carryoverHint": "年度结束时剩余额度结转至次年的天数上限，0 = 年底清零；超出上限部分作废"
     },
     "balances": {
       "colUserId": "用户ID",
@@ -363,5 +380,39 @@
       "selectRequired": "请选择委托人和被委托人",
       "sameRequired": "委托人和被委托人不能相同"
     }
+  },
+  "apply": {
+    "title": "发起申请",
+    "placeholderSelectDefinition": "选择要发起的流程",
+    "leaveType": "请假类型",
+    "placeholderSelectLeaveType": "选择请假类型",
+    "dateRange": "请假日期",
+    "startDate": "开始日期",
+    "endDate": "结束日期",
+    "halfDay": "半日粒度",
+    "reason": "请假事由",
+    "submit": "提交申请",
+    "submitSuccess": "已提交，等待审批",
+    "emptyHint": "请先选择要发起的流程定义",
+    "requiredMissing": "请填写：{field}",
+    "fieldTitle": "标题",
+    "phTitle": "如：三月差旅报销",
+    "expenseItem": "明细",
+    "fieldCategory": "费用类别",
+    "fieldAmount": "金额",
+    "fieldExpenseDate": "费用日期",
+    "fieldItemDesc": "说明",
+    "addItem": "添加明细",
+    "removeItem": "删除",
+    "fieldDestination": "目的地",
+    "fieldItinerary": "行程安排",
+    "timeRange": "起止时间",
+    "fieldStartTime": "开始时间",
+    "fieldEndTime": "结束时间",
+    "fieldCompensation": "补偿方式",
+    "fieldPurpose": "用印事由",
+    "fieldSealType": "印章类型",
+    "fieldFileCount": "文件份数",
+    "fieldRecipient": "用印对象"
   }
 }

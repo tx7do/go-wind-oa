@@ -12,9 +12,9 @@ declare global {
      */
     avatar: string;
     /**
-     * 用户id
+     * 用户id（后端 int64 定版为 string）
      */
-    id: number;
+    id: string;
 
     /**
      * 用户昵称
@@ -31,7 +31,7 @@ declare global {
     /**
      * 租户id
      */
-    tenantId: number;
+    tenantId: string;
     /**
      * 用户名
      */
@@ -58,7 +58,7 @@ declare global {
     /**
      * 租户id
      */
-    tenantId: number;
+    tenantId: string;
   }
 }
 

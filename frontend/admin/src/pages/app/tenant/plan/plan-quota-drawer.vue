@@ -122,7 +122,7 @@ watch(visible, (val) => {
       const row = data.value.row;
       formData.value = {
         quotaType: row.quotaType || "PLAN_QUOTA_TYPE_UNSPECIFIED",
-        quotaValue: row.quotaValue ?? 0,
+        quotaValue: Number(row.quotaValue ?? 0),
       };
     } else {
       // 创建模式
@@ -169,7 +169,7 @@ const handleSubmit = async () => {
       await createPlanQuotaMut({
         planId,
         quotaType: formData.value.quotaType,
-        quotaValue: formData.value.quotaValue,
+        quotaValue: String(formData.value.quotaValue),
       });
       ElMessage.success($t("common.notification.createSuccess"));
     } else {
@@ -182,7 +182,7 @@ const handleSubmit = async () => {
         values: {
           planId,
           quotaType: formData.value.quotaType,
-          quotaValue: formData.value.quotaValue,
+          quotaValue: String(formData.value.quotaValue),
         },
       });
       ElMessage.success($t("common.notification.update_success"));

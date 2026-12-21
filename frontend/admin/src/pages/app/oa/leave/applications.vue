@@ -1,5 +1,10 @@
 <template>
   <div class="app-container h-full flex flex-1 flex-col">
+    <div class="status-bar">
+      <ElButton type="primary" @click="goApply">
+        {{ $t("pages.oa.apply.title") }}
+      </ElButton>
+    </div>
     <ProPage ref="pageRef" :config="pageConfig">
       <template #leaveStatus="scope: any">
         <ElTag :type="workflowInstanceStatusToTag(scope.row.leaveStatus)">
@@ -12,7 +17,8 @@
 
 <script lang="ts" setup>
 import { ref, computed } from "vue";
-import { ElTag } from "element-plus";
+import { useRouter } from "vue-router";
+import { ElButton, ElTag } from "element-plus";
 
 import ProPage from "@/components/Pro/ProPage/index.vue";
 import type { ProPageConfig } from "@/components/Pro/ProPage/types";
@@ -26,7 +32,13 @@ import type { oaservicev1_ListLeaveApplicationsRequest } from "@/api/generated/a
 import { formatDate } from "@/utils/date";
 import { $t } from "@/core/i18n";
 
+const router = useRouter();
 const pageRef = ref();
+
+// 跳「发起申请」并预选请假流程
+function goApply() {
+  router.push({ path: "/approval/apply", query: { code: "LEAVE" } });
+}
 
 const pageConfig = computed<ProPageConfig>(() => ({
   search: {
@@ -44,7 +56,7 @@ const pageConfig = computed<ProPageConfig>(() => ({
   table: {
     listAction: async (query: any) => {
       const req: oaservicev1_ListLeaveApplicationsRequest = {
-        userId: 0,
+        userId: "0",
         status: query.status,
         page: query.page,
         pageSize: query.pageSize,
@@ -91,5 +103,8 @@ const pageConfig = computed<ProPageConfig>(() => ({
   width: 100%;
   min-width: 0;
   flex-shrink: 0;
+}
+.status-bar {
+  padding: 12px 16px;
 }
 </style>

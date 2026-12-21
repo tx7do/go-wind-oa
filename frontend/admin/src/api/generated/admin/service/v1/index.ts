@@ -1415,6 +1415,10 @@ export type authenticationservicev1_VerifyCaptchaResponse = {
 // OA 出差申请管理服务（admin 边端）
 export interface BusinessTripService {
   // 查询出差申请列表
+  // 提交出差申请（网页端发起）
+  SubmitBusinessTripApplication(
+    request: oaservicev1_SubmitBusinessTripApplicationRequest,
+  ): Promise<oaservicev1_SubmitBusinessTripApplicationResponse>;
   ListBusinessTripApplications(
     request: oaservicev1_ListBusinessTripApplicationsRequest,
   ): Promise<oaservicev1_ListBusinessTripApplicationsResponse>;
@@ -1428,6 +1432,14 @@ export function createBusinessTripServiceClient(
   transport: ClientTransport,
 ): BusinessTripService {
   return {
+    SubmitBusinessTripApplication(request) {
+      const path = `/admin/v1/oa/business-trip/applications`;
+      const body = JSON.stringify(request);
+      return transport.unary(path, 'POST', body, {
+        service: 'BusinessTripService',
+        method: 'SubmitBusinessTripApplication',
+      }) as Promise<oaservicev1_SubmitBusinessTripApplicationResponse>;
+    },
     ListBusinessTripApplications(request) {
       const path = `/admin/v1/oa/business-trip/applications`;
       const body = null;
@@ -1474,6 +1486,21 @@ export function createBusinessTripServiceClient(
     },
   };
 }
+// 提交出差申请 - 请求
+export type oaservicev1_SubmitBusinessTripApplicationRequest = {
+  destination: string | undefined;
+  endDate: undefined | wellKnownTimestamp;
+  itinerary: string | undefined;
+  startDate: undefined | wellKnownTimestamp;
+  title: string | undefined;
+};
+
+// 提交出差申请 - 回应
+export type oaservicev1_SubmitBusinessTripApplicationResponse = {
+  id: string | undefined;
+  instanceId: string | undefined;
+};
+
 // 查询出差申请 - 请求
 export type oaservicev1_ListBusinessTripApplicationsRequest = {
   page?: number;
@@ -2271,6 +2298,10 @@ export type dictservicev1_DeleteDictTypeRequest = {
 // OA 报销管理服务（admin 边端）
 export interface ExpenseService {
   // 查询报销申请列表
+  // 提交报销申请（网页端发起，多行明细）
+  SubmitExpenseApplication(
+    request: oaservicev1_SubmitExpenseApplicationRequest,
+  ): Promise<oaservicev1_SubmitExpenseApplicationResponse>;
   ListExpenseApplications(
     request: oaservicev1_ListExpenseApplicationsRequest,
   ): Promise<oaservicev1_ListExpenseApplicationsResponse>;
@@ -2284,6 +2315,14 @@ export function createExpenseServiceClient(
   transport: ClientTransport,
 ): ExpenseService {
   return {
+    SubmitExpenseApplication(request) {
+      const path = `/admin/v1/oa/expense/applications`;
+      const body = JSON.stringify(request);
+      return transport.unary(path, 'POST', body, {
+        service: 'ExpenseService',
+        method: 'SubmitExpenseApplication',
+      }) as Promise<oaservicev1_SubmitExpenseApplicationResponse>;
+    },
     ListExpenseApplications(request) {
       const path = `/admin/v1/oa/expense/applications`;
       const body = null;
@@ -2330,6 +2369,32 @@ export function createExpenseServiceClient(
     },
   };
 }
+// 提交报销申请 - 请求
+export type oaservicev1_SubmitExpenseApplicationRequest = {
+  items: oaservicev1_ExpenseItem[] | undefined;
+  title: string | undefined;
+};
+
+// 报销明细行
+export type oaservicev1_ExpenseItem = {
+  amount?: number;
+  category?: string;
+  createdAt?: wellKnownTimestamp;
+  description?: string;
+  expenseDate?: wellKnownTimestamp;
+  //
+  // Behaviors: OPTIONAL
+  id?: string;
+  invoiceFileId?: string;
+  tenantId?: string;
+};
+
+// 提交报销申请 - 回应
+export type oaservicev1_SubmitExpenseApplicationResponse = {
+  id: string | undefined;
+  instanceId: string | undefined;
+};
+
 // 查询报销申请 - 请求
 export type oaservicev1_ListExpenseApplicationsRequest = {
   page?: number;
@@ -2368,20 +2433,6 @@ export type oaservicev1_ExpenseApplication = {
   totalAmount?: number;
   updatedAt?: wellKnownTimestamp;
   updatedBy?: string;
-};
-
-// 报销明细行
-export type oaservicev1_ExpenseItem = {
-  amount?: number;
-  category?: string;
-  createdAt?: wellKnownTimestamp;
-  description?: string;
-  expenseDate?: wellKnownTimestamp;
-  //
-  // Behaviors: OPTIONAL
-  id?: string;
-  invoiceFileId?: string;
-  tenantId?: string;
 };
 
 // 查询报销申请详情 - 请求
@@ -3609,6 +3660,10 @@ export interface LeaveService {
   CreateLeaveType(
     request: oaservicev1_CreateLeaveTypeRequest,
   ): Promise<oaservicev1_LeaveType>;
+  // 更新请假类型（名称/结转策略）
+  UpdateLeaveType(
+    request: oaservicev1_UpdateLeaveTypeRequest,
+  ): Promise<oaservicev1_LeaveType>;
   // 查询请假类型列表
   ListLeaveTypes(
     request: pagination_PagingRequest,
@@ -3621,6 +3676,10 @@ export interface LeaveService {
   ListLeaveBalances(
     request: oaservicev1_ListLeaveBalancesRequest,
   ): Promise<oaservicev1_ListLeaveBalancesResponse>;
+  // 提交请假申请（网页端发起）
+  SubmitLeaveApplication(
+    request: oaservicev1_SubmitLeaveApplicationRequest,
+  ): Promise<oaservicev1_SubmitLeaveApplicationResponse>;
   // 查询请假申请列表
   ListLeaveApplications(
     request: oaservicev1_ListLeaveApplicationsRequest,
@@ -3641,6 +3700,19 @@ export function createLeaveServiceClient(
       return transport.unary(path, 'POST', body, {
         service: 'LeaveService',
         method: 'CreateLeaveType',
+      }) as Promise<oaservicev1_LeaveType>;
+    },
+    UpdateLeaveType(request) {
+      if (request.id === undefined || request.id === null) {
+        throw new Error('missing required field request.id');
+      }
+      const path = `/admin/v1/oa/leave/types/${request.id}`;
+      const bodyMap = { ...request } as Record<string, unknown>;
+      delete bodyMap["id"];
+      const body = JSON.stringify(bodyMap);
+      return transport.unary(path, 'PUT', body, {
+        service: 'LeaveService',
+        method: 'UpdateLeaveType',
       }) as Promise<oaservicev1_LeaveType>;
     },
     ListLeaveTypes(request) {
@@ -3752,6 +3824,14 @@ export function createLeaveServiceClient(
         method: 'ListLeaveBalances',
       }) as Promise<oaservicev1_ListLeaveBalancesResponse>;
     },
+    SubmitLeaveApplication(request) {
+      const path = `/admin/v1/oa/leave/applications`;
+      const body = JSON.stringify(request);
+      return transport.unary(path, 'POST', body, {
+        service: 'LeaveService',
+        method: 'SubmitLeaveApplication',
+      }) as Promise<oaservicev1_SubmitLeaveApplicationResponse>;
+    },
     ListLeaveApplications(request) {
       const path = `/admin/v1/oa/leave/applications`;
       const body = null;
@@ -3805,6 +3885,7 @@ export type oaservicev1_CreateLeaveTypeRequest = {
 
 // 请假类型（年假/病假/事假等，租户内 code 唯一）
 export type oaservicev1_LeaveType = {
+  carryoverDays?: number;
   code?: string;
   createdAt?: wellKnownTimestamp;
   createdBy?: string;
@@ -3817,6 +3898,12 @@ export type oaservicev1_LeaveType = {
   tenantId?: string;
   updatedAt?: wellKnownTimestamp;
   updatedBy?: string;
+};
+
+// 更新请假类型 - 请求
+export type oaservicev1_UpdateLeaveTypeRequest = {
+  data: oaservicev1_LeaveType | undefined;
+  id: string | undefined;
 };
 
 // 查询请假类型列表 - 回应
@@ -3866,6 +3953,26 @@ export type oaservicev1_LeaveBalance = {
   year?: number;
 };
 
+// 提交请假申请 - 请求
+export type oaservicev1_SubmitLeaveApplicationRequest = {
+  endDate: undefined | wellKnownTimestamp;
+  endHalf?: oaservicev1_HalfOfDay;
+  leaveTypeId: string | undefined;
+  reason: string | undefined;
+  startDate: undefined | wellKnownTimestamp;
+  startHalf?: oaservicev1_HalfOfDay;
+};
+
+// 半日粒度（请假起止）
+export type oaservicev1_HalfOfDay =
+  | 'AM'
+  | 'PM';
+// 提交请假申请 - 回应
+export type oaservicev1_SubmitLeaveApplicationResponse = {
+  id: string | undefined;
+  instanceId: string | undefined;
+};
+
 // 查询请假申请 - 请求
 export type oaservicev1_ListLeaveApplicationsRequest = {
   page?: number;
@@ -3911,10 +4018,6 @@ export type oaservicev1_LeaveApplication = {
   updatedBy?: string;
 };
 
-// 半日粒度（请假起止）
-export type oaservicev1_HalfOfDay =
-  | 'AM'
-  | 'PM';
 // 查询请假申请详情 - 请求
 export type oaservicev1_GetLeaveApplicationRequest = {
   id: string | undefined;
@@ -5240,6 +5343,10 @@ export type identityservicev1_DeleteOrgUnitRequest = {
 // OA 外出申请管理服务（admin 边端）
 export interface OutingService {
   // 查询外出申请列表
+  // 提交外出申请（网页端发起）
+  SubmitOutingApplication(
+    request: oaservicev1_SubmitOutingApplicationRequest,
+  ): Promise<oaservicev1_SubmitOutingApplicationResponse>;
   ListOutingApplications(
     request: oaservicev1_ListOutingApplicationsRequest,
   ): Promise<oaservicev1_ListOutingApplicationsResponse>;
@@ -5253,6 +5360,14 @@ export function createOutingServiceClient(
   transport: ClientTransport,
 ): OutingService {
   return {
+    SubmitOutingApplication(request) {
+      const path = `/admin/v1/oa/outing/applications`;
+      const body = JSON.stringify(request);
+      return transport.unary(path, 'POST', body, {
+        service: 'OutingService',
+        method: 'SubmitOutingApplication',
+      }) as Promise<oaservicev1_SubmitOutingApplicationResponse>;
+    },
     ListOutingApplications(request) {
       const path = `/admin/v1/oa/outing/applications`;
       const body = null;
@@ -5299,6 +5414,20 @@ export function createOutingServiceClient(
     },
   };
 }
+// 提交外出申请 - 请求
+export type oaservicev1_SubmitOutingApplicationRequest = {
+  destination: string | undefined;
+  endTime: undefined | wellKnownTimestamp;
+  reason: string | undefined;
+  startTime: undefined | wellKnownTimestamp;
+};
+
+// 提交外出申请 - 回应
+export type oaservicev1_SubmitOutingApplicationResponse = {
+  id: string | undefined;
+  instanceId: string | undefined;
+};
+
 // 查询外出申请 - 请求
 export type oaservicev1_ListOutingApplicationsRequest = {
   page?: number;
@@ -5348,6 +5477,10 @@ export type oaservicev1_GetOutingApplicationRequest = {
 // OA 加班申请管理服务（admin 边端）
 export interface OvertimeService {
   // 查询加班申请列表
+  // 提交加班申请（网页端发起）
+  SubmitOvertimeApplication(
+    request: oaservicev1_SubmitOvertimeApplicationRequest,
+  ): Promise<oaservicev1_SubmitOvertimeApplicationResponse>;
   ListOvertimeApplications(
     request: oaservicev1_ListOvertimeApplicationsRequest,
   ): Promise<oaservicev1_ListOvertimeApplicationsResponse>;
@@ -5361,6 +5494,14 @@ export function createOvertimeServiceClient(
   transport: ClientTransport,
 ): OvertimeService {
   return {
+    SubmitOvertimeApplication(request) {
+      const path = `/admin/v1/oa/overtime/applications`;
+      const body = JSON.stringify(request);
+      return transport.unary(path, 'POST', body, {
+        service: 'OvertimeService',
+        method: 'SubmitOvertimeApplication',
+      }) as Promise<oaservicev1_SubmitOvertimeApplicationResponse>;
+    },
     ListOvertimeApplications(request) {
       const path = `/admin/v1/oa/overtime/applications`;
       const body = null;
@@ -5407,6 +5548,24 @@ export function createOvertimeServiceClient(
     },
   };
 }
+// 提交加班申请 - 请求
+export type oaservicev1_SubmitOvertimeApplicationRequest = {
+  compensationType: oaservicev1_OvertimeApplication_CompensationType | undefined;
+  endTime: undefined | wellKnownTimestamp;
+  reason: string | undefined;
+  startTime: undefined | wellKnownTimestamp;
+};
+
+// 补偿方式
+export type oaservicev1_OvertimeApplication_CompensationType =
+  | 'COMP_LEAVE'
+  | 'OVERTIME_PAY';
+// 提交加班申请 - 回应
+export type oaservicev1_SubmitOvertimeApplicationResponse = {
+  id: string | undefined;
+  instanceId: string | undefined;
+};
+
 // 查询加班申请 - 请求
 export type oaservicev1_ListOvertimeApplicationsRequest = {
   page?: number;
@@ -5448,10 +5607,6 @@ export type oaservicev1_OvertimeApplication = {
   updatedBy?: string;
 };
 
-// 补偿方式
-export type oaservicev1_OvertimeApplication_CompensationType =
-  | 'COMP_LEAVE'
-  | 'OVERTIME_PAY';
 // 查询加班申请详情 - 请求
 export type oaservicev1_GetOvertimeApplicationRequest = {
   id: string | undefined;
@@ -7328,6 +7483,10 @@ export type permissionservicev1_DeleteRoleRequest = {
 // OA 用印申请管理服务（admin 边端）
 export interface SealApplicationService {
   // 查询用印申请列表
+  // 提交用印申请（网页端发起）
+  SubmitSealApplication(
+    request: oaservicev1_SubmitSealApplicationRequest,
+  ): Promise<oaservicev1_SubmitSealApplicationResponse>;
   ListSealApplications(
     request: oaservicev1_ListSealApplicationsRequest,
   ): Promise<oaservicev1_ListSealApplicationsResponse>;
@@ -7341,6 +7500,14 @@ export function createSealApplicationServiceClient(
   transport: ClientTransport,
 ): SealApplicationService {
   return {
+    SubmitSealApplication(request) {
+      const path = `/admin/v1/oa/seal-applications`;
+      const body = JSON.stringify(request);
+      return transport.unary(path, 'POST', body, {
+        service: 'SealApplicationService',
+        method: 'SubmitSealApplication',
+      }) as Promise<oaservicev1_SubmitSealApplicationResponse>;
+    },
     ListSealApplications(request) {
       const path = `/admin/v1/oa/seal-applications`;
       const body = null;
@@ -7387,6 +7554,26 @@ export function createSealApplicationServiceClient(
     },
   };
 }
+// 提交用印申请 - 请求
+export type oaservicev1_SubmitSealApplicationRequest = {
+  fileCount: number | undefined;
+  purpose: string | undefined;
+  recipient: string | undefined;
+  sealType: oaservicev1_SealApplication_SealType | undefined;
+};
+
+// 印章类型
+export type oaservicev1_SealApplication_SealType =
+  | 'CONTRACT_SEAL'
+  | 'FINANCE_SEAL'
+  | 'LEGAL_SEAL'
+  | 'OFFICIAL_SEAL';
+// 提交用印申请 - 回应
+export type oaservicev1_SubmitSealApplicationResponse = {
+  id: string | undefined;
+  instanceId: string | undefined;
+};
+
 // 查询用印申请 - 请求
 export type oaservicev1_ListSealApplicationsRequest = {
   page?: number;
@@ -7428,12 +7615,6 @@ export type oaservicev1_SealApplication = {
   updatedBy?: string;
 };
 
-// 印章类型
-export type oaservicev1_SealApplication_SealType =
-  | 'CONTRACT_SEAL'
-  | 'FINANCE_SEAL'
-  | 'LEGAL_SEAL'
-  | 'OFFICIAL_SEAL';
 // 查询用印申请详情 - 请求
 export type oaservicev1_GetSealApplicationRequest = {
   id: string | undefined;
@@ -8764,6 +8945,18 @@ export type identityservicev1_EmailVerification = {
 
 // OA 工作流定义管理服务（admin 边端）
 export interface WorkflowService {
+  // 提交申请（网页端发起审批）
+  SubmitApply(
+    request: oaservicev1_SubmitApplyRequest,
+  ): Promise<oaservicev1_SubmitApplyResponse>;
+  // 撤回申请（仅申请人本人，仅进行中的实例）
+  WithdrawApply(
+    request: oaservicev1_WithdrawApplyRequest,
+  ): Promise<wellKnownEmpty>;
+  // 获取申请表单定义（提交页动态渲染表单用）
+  GetApplyForm(
+    request: oaservicev1_GetApplyFormRequest,
+  ): Promise<oaservicev1_GetApplyFormResponse>;
   // 查询流程定义列表
   ListWorkflowDefinition(
     request: pagination_PagingRequest,
@@ -8792,6 +8985,26 @@ export interface WorkflowService {
   GetTask(
     request: oaservicev1_GetTaskRequest,
   ): Promise<oaservicev1_GetTaskResponse>;
+  // 手动催办（立即提醒当前审批人）
+  RemindTask(
+    request: oaservicev1_RemindTaskRequest,
+  ): Promise<wellKnownEmpty>;
+  // 退回重走（仅限退回至当前节点的 userTask 祖先）
+  ReturnTask(
+    request: oaservicev1_ReturnTaskRequest,
+  ): Promise<wellKnownEmpty>;
+  // 查询可退回节点
+  ListReturnableNodes(
+    request: oaservicev1_ListReturnableNodesRequest,
+  ): Promise<oaservicev1_ListReturnableNodesResponse>;
+  // 导出流程定义（JSON 文件内容）
+  ExportWorkflowDefinition(
+    request: oaservicev1_GetWorkflowDefinitionRequest,
+  ): Promise<oaservicev1_ExportWorkflowDefinitionResponse>;
+  // 导入流程定义（落为草稿）
+  ImportWorkflowDefinition(
+    request: oaservicev1_ImportWorkflowDefinitionRequest,
+  ): Promise<oaservicev1_WorkflowDefinition>;
   // 设置审批委托
   SetWorkflowDelegation(
     request: oaservicev1_SetWorkflowDelegationRequest,
@@ -8810,6 +9023,45 @@ export function createWorkflowServiceClient(
   transport: ClientTransport,
 ): WorkflowService {
   return {
+    SubmitApply(request) {
+      const path = `/admin/v1/oa/workflow/submit-apply`;
+      const body = JSON.stringify(request);
+      return transport.unary(path, 'POST', body, {
+        service: 'WorkflowService',
+        method: 'SubmitApply',
+      }) as Promise<oaservicev1_SubmitApplyResponse>;
+    },
+    WithdrawApply(request) {
+      const path = `/admin/v1/oa/workflow/withdraw-apply`;
+      const body = JSON.stringify(request);
+      return transport.unary(path, 'POST', body, {
+        service: 'WorkflowService',
+        method: 'WithdrawApply',
+      }) as Promise<wellKnownEmpty>;
+    },
+    GetApplyForm(request) {
+      const path = `/admin/v1/oa/workflow/apply-form`;
+      const body = null;
+      const queryParams: string[] = [];
+      if (request.code) {
+        queryParams.push(
+          `code=${encodeURIComponent(request.code.toString())}`,
+        );
+      }
+      if (request.version) {
+        queryParams.push(
+          `version=${encodeURIComponent(request.version.toString())}`,
+        );
+      }
+      let uri = path;
+      if (queryParams.length > 0) {
+        uri += `?${queryParams.join('&')}`;
+      }
+      return transport.unary(uri, 'GET', body, {
+        service: 'WorkflowService',
+        method: 'GetApplyForm',
+      }) as Promise<oaservicev1_GetApplyFormResponse>;
+    },
     ListWorkflowDefinition(request) {
       const path = `/admin/v1/oa/workflow/definitions`;
       const body = null;
@@ -8967,6 +9219,69 @@ export function createWorkflowServiceClient(
         method: 'GetTask',
       }) as Promise<oaservicev1_GetTaskResponse>;
     },
+    RemindTask(request) {
+      const path = `/admin/v1/oa/workflow/remind-task`;
+      const body = JSON.stringify(request);
+      return transport.unary(path, 'POST', body, {
+        service: 'WorkflowService',
+        method: 'RemindTask',
+      }) as Promise<wellKnownEmpty>;
+    },
+    ReturnTask(request) {
+      const path = `/admin/v1/oa/workflow/return-task`;
+      const body = JSON.stringify(request);
+      return transport.unary(path, 'POST', body, {
+        service: 'WorkflowService',
+        method: 'ReturnTask',
+      }) as Promise<wellKnownEmpty>;
+    },
+    ListReturnableNodes(request) {
+      const path = `/admin/v1/oa/workflow/returnable-nodes`;
+      const body = null;
+      const queryParams: string[] = [];
+      if (request.taskId) {
+        queryParams.push(
+          `taskId=${encodeURIComponent(request.taskId.toString())}`,
+        );
+      }
+      let uri = path;
+      if (queryParams.length > 0) {
+        uri += `?${queryParams.join('&')}`;
+      }
+      return transport.unary(uri, 'GET', body, {
+        service: 'WorkflowService',
+        method: 'ListReturnableNodes',
+      }) as Promise<oaservicev1_ListReturnableNodesResponse>;
+    },
+    ExportWorkflowDefinition(request) {
+      if (request.id === undefined || request.id === null) {
+        throw new Error('missing required field request.id');
+      }
+      const path = `/admin/v1/oa/workflow/definitions/${request.id}/export`;
+      const body = null;
+      const queryParams: string[] = [];
+      if (request.viewMask) {
+        queryParams.push(
+          `viewMask=${encodeURIComponent(request.viewMask.toString())}`,
+        );
+      }
+      let uri = path;
+      if (queryParams.length > 0) {
+        uri += `?${queryParams.join('&')}`;
+      }
+      return transport.unary(uri, 'GET', body, {
+        service: 'WorkflowService',
+        method: 'ExportWorkflowDefinition',
+      }) as Promise<oaservicev1_ExportWorkflowDefinitionResponse>;
+    },
+    ImportWorkflowDefinition(request) {
+      const path = `/admin/v1/oa/workflow/definitions/import`;
+      const body = JSON.stringify(request);
+      return transport.unary(path, 'POST', body, {
+        service: 'WorkflowService',
+        method: 'ImportWorkflowDefinition',
+      }) as Promise<oaservicev1_WorkflowDefinition>;
+    },
     SetWorkflowDelegation(request) {
       const path = `/admin/v1/oa/workflow/delegations`;
       const body = JSON.stringify(request);
@@ -9056,6 +9371,36 @@ export function createWorkflowServiceClient(
     },
   };
 }
+// 提交申请 - 请求
+export type oaservicev1_SubmitApplyRequest = {
+  businessId?: string;
+  businessType?: string;
+  code: string | undefined;
+  formData: string | undefined;
+  version: number | undefined;
+};
+
+// 提交申请 - 回应
+export type oaservicev1_SubmitApplyResponse = {
+  instanceId: string | undefined;
+};
+
+// 撤回申请 - 请求
+export type oaservicev1_WithdrawApplyRequest = {
+  instanceId: string | undefined;
+};
+
+// 获取申请表单定义 - 请求
+export type oaservicev1_GetApplyFormRequest = {
+  code: string | undefined;
+  version: number | undefined;
+};
+
+// 获取申请表单定义 - 回应
+export type oaservicev1_GetApplyFormResponse = {
+  formSchema: string | undefined;
+};
+
 // 查询流程定义列表 - 回应
 export type oaservicev1_ListWorkflowDefinitionResponse = {
   items: oaservicev1_WorkflowDefinition[] | undefined;
@@ -9154,6 +9499,7 @@ export type oaservicev1_WorkflowLog_LogAction =
   | 'APPROVE'
   | 'FORWARD'
   | 'REJECT'
+  | 'RETURN'
   | 'SUBMIT'
   | 'WITHDRAW';
 // 实例状态
@@ -9213,6 +9559,44 @@ export type oaservicev1_WorkflowLog = {
   tenantId?: string;
   updatedAt?: wellKnownTimestamp;
   updatedBy?: string;
+};
+
+// 手动催办 - 请求
+export type oaservicev1_RemindTaskRequest = {
+  taskId: string | undefined;
+};
+
+// 退回重走 - 请求
+export type oaservicev1_ReturnTaskRequest = {
+  comment?: string;
+  targetNodeId: string | undefined;
+  taskId: string | undefined;
+};
+
+// 查询可退回节点 - 请求
+export type oaservicev1_ListReturnableNodesRequest = {
+  taskId: string | undefined;
+};
+
+// 查询可退回节点 - 回应
+export type oaservicev1_ListReturnableNodesResponse = {
+  items: oaservicev1_ReturnableNode[] | undefined;
+};
+
+// 可退回节点
+export type oaservicev1_ReturnableNode = {
+  nodeId: string | undefined;
+  nodeName: string | undefined;
+};
+
+// 导出流程定义 - 回应
+export type oaservicev1_ExportWorkflowDefinitionResponse = {
+  content: string | undefined;
+};
+
+// 导入流程定义 - 请求
+export type oaservicev1_ImportWorkflowDefinitionRequest = {
+  content: string | undefined;
 };
 
 // 设置审批委托 - 请求

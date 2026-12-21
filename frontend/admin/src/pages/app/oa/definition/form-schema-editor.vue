@@ -46,8 +46,24 @@
           <span v-else class="hint-inline">-</span>
         </template>
       </ElTableColumn>
-      <ElTableColumn :label="$t('common.table.operation')" width="60" align="center">
+      <ElTableColumn :label="$t('common.table.operation')" width="150" align="center">
         <template #default="{ $index }">
+          <ElButton
+            size="small"
+            text
+            :disabled="$index === 0"
+            @click="emit('move', $index, $index - 1)"
+          >
+            {{ $t("pages.oa.definition.fieldMoveUp") }}
+          </ElButton>
+          <ElButton
+            size="small"
+            text
+            :disabled="$index === drafts.length - 1"
+            @click="emit('move', $index, $index + 1)"
+          >
+            {{ $t("pages.oa.definition.fieldMoveDown") }}
+          </ElButton>
           <ElButton size="small" text type="danger" @click="emit('remove', $index)">
             {{ $t("pages.oa.definition.fieldRemove") }}
           </ElButton>
@@ -86,6 +102,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: "add"): void;
   (e: "remove", index: number): void;
+  (e: "move", index: number, target: number): void;
 }>();
 
 const preview = computed(() => fieldsToSchema(props.drafts));

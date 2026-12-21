@@ -169,7 +169,7 @@ const drawer = useDrawerForm({
     remark: "",
   },
   createFn: createPosition,
-  updateFn: (id, values) => updatePosition({ id, values }),
+  updateFn: (id, values) => updatePosition({ id: String(id), values }),
   asyncSetup: async () => {
     const result = await fetchListOrgUnits(new PaginationQuery({ formValues: { status: "ON" } }));
     orgUnitTreeData.value = result.items || [];

@@ -211,7 +211,7 @@ const drawer = useDrawerForm({
     remark: "",
   },
   createFn: createOrgUnit,
-  updateFn: (id, values) => updateOrgUnit({ id, values }),
+  updateFn: (id, values) => updateOrgUnit({ id: String(id), values }),
   asyncSetup: async () => {
     const [orgResult, userResult] = await Promise.all([
       fetchListOrgUnits(new PaginationQuery({ formValues: { status: "ON" } })),

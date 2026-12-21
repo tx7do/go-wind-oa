@@ -112,7 +112,7 @@ const drawer = useDrawerForm({
     status: "ON",
   },
   createFn: createPermissionGroup,
-  updateFn: (id, values) => updatePermissionGroup({ id, values }),
+  updateFn: (id, values) => updatePermissionGroup({ id: String(id), values }),
   asyncSetup: async () => {
     const result = await fetchListPermissionGroups(
       new PaginationQuery({ formValues: { status: "ON" } })
@@ -120,7 +120,7 @@ const drawer = useDrawerForm({
     // 编辑模式下排除自身，防止把分组设为自己的父级（自环）
     permissionGroupTreeData.value = buildPermissionGroupTree(
       result.items || [],
-      drawer.currentId.value,
+      drawer.currentId.value != null ? String(drawer.currentId.value) : undefined,
     );
   },
 });

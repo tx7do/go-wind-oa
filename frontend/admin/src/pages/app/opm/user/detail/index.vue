@@ -68,10 +68,10 @@ const route = useRoute();
 const router = useRouter();
 
 const userId = computed(() => {
-  const id = route.params.id ?? -1;
-  const num = Number(id);
-  // 防止非数字 id（如 'abc'）产生 NaN 传入接口，对齐 React 版守卫
-  return isNaN(num) ? undefined : num;
+  const id = route.params.id ?? "";
+  const str = String(id).trim();
+  // id 已定版为 string：空串视为无效，其余原样传给接口
+  return str === "" ? undefined : str;
 });
 
 const { mutateAsync: updateUser } = useUpdateUser();

@@ -74,7 +74,7 @@ const drawer = useDrawerForm({
     remark: "",
   },
   createFn: createFile,
-  updateFn: (id, values) => updateFile({ id, values }),
+  updateFn: (id, values) => updateFile({ id: String(id), values }),
 });
 
 // 表单验证规则
