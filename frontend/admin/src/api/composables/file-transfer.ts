@@ -99,7 +99,9 @@ async function uploadFile(
     fileDirectory,
   });
 
-  await RequestClient.getInstance().upload(
+  // 返回 {fileId, objectName}（UploadFileResponse）——报销凭证等场景需要 fileId 回填。
+  // 拦截器是否解包 data 因客户端配置而异，这里做一次归一化。
+  const resp: any = await RequestClient.getInstance().upload(
     "admin/v1/file/upload",
     {
       file: fileData,
@@ -111,6 +113,11 @@ async function uploadFile(
     },
     { onUploadProgress }
   );
+  const data = resp?.data ?? resp;
+  if (data && (data.fileId !== undefined || data.objectName !== undefined)) {
+    return { fileId: data.fileId, objectName: data.objectName };
+  }
+  return undefined;
 }
 
 // -----------------------------------------------------------------------------
@@ -140,7 +147,7 @@ export function useDownloadFile(
 // -----------------------------------------------------------------------------
 export function useUploadFile(
   options?: UseMutationOptions<
-    void,
+    { fileId?: string; objectName?: string } | undefined,
     Error,
     {
       bucketName: string;

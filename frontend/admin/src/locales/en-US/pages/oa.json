@@ -413,6 +413,8 @@
     "fieldPurpose": "Purpose",
     "fieldSealType": "Seal type",
     "fieldFileCount": "File count",
-    "fieldRecipient": "Recipient"
+    "fieldRecipient": "Recipient",
+    "attachInvoice": "Attach invoice",
+    "invoiceAttached": "Attached"
   }
 }

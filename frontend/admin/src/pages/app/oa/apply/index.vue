@@ -114,6 +114,15 @@
             />
             <ElInput v-model="item.description" :placeholder="$t('pages.oa.apply.fieldItemDesc')" style="flex: 1" />
             <ElButton
+              size="small"
+              :type="item.invoiceFileId ? 'success' : 'default'"
+              plain
+              :loading="uploadingIdx === idx"
+              @click="pickInvoice(idx)"
+            >
+              {{ item.invoiceFileId ? $t("pages.oa.apply.invoiceAttached") : $t("pages.oa.apply.attachInvoice") }}
+            </ElButton>
+            <ElButton
               v-if="expenseForm.items.length > 1"
               size="small"
               type="danger"
@@ -308,6 +317,15 @@
       </ElForm>
 
       <ElEmpty v-else :description="$t('pages.oa.apply.emptyHint')" />
+
+      <!-- 报销发票凭证选择器（按明细行回填 invoiceFileId） -->
+      <input
+        ref="invoiceInputRef"
+        type="file"
+        accept="image/*,.pdf"
+        style="display: none"
+        @change="handleInvoiceChosen"
+      />
     </ElCard>
   </div>
 </template>
@@ -334,6 +352,7 @@ import {
   fetchListLeaveTypes,
   fetchListWorkflowDefinitions,
   useSubmitApply,
+  useUploadFile,
   useSubmitBusinessTripApplication,
   useSubmitExpenseApplication,
   useSubmitLeaveApplication,
@@ -445,6 +464,44 @@ const submitTripMutation = useSubmitBusinessTripApplication({ onSuccess: () => o
 const submitOvertimeMutation = useSubmitOvertimeApplication({ onSuccess: () => onSubmitSuccess(), onError: onMutateError });
 const submitOutingMutation = useSubmitOutingApplication({ onSuccess: () => onSubmitSuccess(), onError: onMutateError });
 const submitSealMutation = useSubmitSealApplication({ onSuccess: () => onSubmitSuccess(), onError: onMutateError });
+
+// ---------- 报销发票凭证上传（per 明细行） ----------
+const invoiceInputRef = ref<HTMLInputElement>();
+const uploadingIdx = ref<number>(-1);
+let invoiceTargetIdx = -1;
+const uploadInvoiceMutation = useUploadFile();
+
+function pickInvoice(idx: number) {
+  invoiceTargetIdx = idx;
+  invoiceInputRef.value?.click();
+}
+
+async function handleInvoiceChosen(e: Event) {
+  const input = e.target as HTMLInputElement;
+  const file = input.files?.[0];
+  input.value = "";
+  if (!file || invoiceTargetIdx < 0) return;
+  uploadingIdx.value = invoiceTargetIdx;
+  try {
+    const resp = await uploadInvoiceMutation.mutateAsync({
+      bucketName: "images",
+      fileDirectory: "invoices",
+      file,
+      method: "post",
+    });
+    if (resp?.fileId) {
+      expenseForm.value.items[invoiceTargetIdx].invoiceFileId = resp.fileId;
+      ElMessage.success($t("pages.oa.apply.invoiceAttached"));
+    } else {
+      ElMessage.error($t("common.message.operationFailed"));
+    }
+  } catch (err) {
+    ElMessage.error((err as Error)?.message || $t("common.message.operationFailed"));
+  } finally {
+    uploadingIdx.value = -1;
+    invoiceTargetIdx = -1;
+  }
+}
 
 function definitionLabel(d: oaservicev1_WorkflowDefinition): string {
   return `${d.code ?? "-"} v${d.version ?? "-"}`;

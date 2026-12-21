@@ -413,6 +413,8 @@
     "fieldPurpose": "用印事由",
     "fieldSealType": "印章类型",
     "fieldFileCount": "文件份数",
-    "fieldRecipient": "用印对象"
+    "fieldRecipient": "用印对象",
+    "attachInvoice": "附发票",
+    "invoiceAttached": "已附凭证"
   }
 }
