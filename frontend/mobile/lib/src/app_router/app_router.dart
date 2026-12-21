@@ -61,8 +61,8 @@ class AppRouter {
                 name: RouteNames.oaTaskDetail,
                 path: 'detail/:id',
                 builder: (context, state) {
-                  final taskId =
-                      int.tryParse(state.pathParameters['id'] ?? '0') ?? 0;
+                  // 任务 ID 已随 int64 定版为字符串，原样透传
+                  final taskId = state.pathParameters['id'] ?? '';
                   return OaTaskDetailPage(taskId: taskId);
                 },
               ),

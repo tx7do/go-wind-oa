@@ -489,6 +489,16 @@ class S {
     return Intl.message('请输入密码', name: 'passwordHint', desc: '', args: []);
   }
 
+  /// `租户编号`
+  String get tenantCode {
+    return Intl.message('租户编号', name: 'tenantCode', desc: '', args: []);
+  }
+
+  /// `留空为平台登录`
+  String get tenantCodeHint {
+    return Intl.message('留空为平台登录', name: 'tenantCodeHint', desc: '', args: []);
+  }
+
   /// `登录`
   String get loginButton {
     return Intl.message('登录', name: 'loginButton', desc: '', args: []);
@@ -962,6 +972,39 @@ class S {
   /// `转交`
   String get oaTaskDetailForward {
     return Intl.message('转交', name: 'oaTaskDetailForward', desc: '', args: []);
+  }
+
+  /// `加签`
+  String get oaTaskDetailAddSign {
+    return Intl.message('加签', name: 'oaTaskDetailAddSign', desc: '', args: []);
+  }
+
+  /// `退回重走`
+  String get oaTaskDetailReturn {
+    return Intl.message('退回重走', name: 'oaTaskDetailReturn', desc: '', args: []);
+  }
+
+  /// `当前节点没有可退回的上游节点`
+  String get oaTaskDetailNoReturnableNode {
+    return Intl.message('当前节点没有可退回的上游节点',
+        name: 'oaTaskDetailNoReturnableNode', desc: '', args: []);
+  }
+
+  /// `已退回，流程自所选节点重新走起`
+  String get oaTaskDetailReturnDone {
+    return Intl.message('已退回，流程自所选节点重新走起',
+        name: 'oaTaskDetailReturnDone', desc: '', args: []);
+  }
+
+  /// `催办`
+  String get oaTaskRemind {
+    return Intl.message('催办', name: 'oaTaskRemind', desc: '', args: []);
+  }
+
+  /// `已向当前审批人发送催办提醒`
+  String get oaTaskRemindDone {
+    return Intl.message('已向当前审批人发送催办提醒',
+        name: 'oaTaskRemindDone', desc: '', args: []);
   }
 
   /// `审批意见`

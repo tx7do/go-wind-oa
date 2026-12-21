@@ -126,6 +126,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "likes": MessageLookupByLibrary.simpleMessage("点赞"),
     "login": MessageLookupByLibrary.simpleMessage("登录"),
     "loginButton": MessageLookupByLibrary.simpleMessage("登录"),
+    "tenantCode": MessageLookupByLibrary.simpleMessage("租户编号"),
+    "tenantCodeHint": MessageLookupByLibrary.simpleMessage("留空为平台登录"),
     "loginFailed": MessageLookupByLibrary.simpleMessage("登录失败，请检查用户名和密码"),
     "loginForMore": MessageLookupByLibrary.simpleMessage("登录后享受更多功能"),
     "loginSuccess": MessageLookupByLibrary.simpleMessage("登录成功"),
@@ -215,6 +217,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "oaTaskDetailConfirm": MessageLookupByLibrary.simpleMessage("确认"),
     "oaTaskDetailFormDataTitle": MessageLookupByLibrary.simpleMessage("表单数据"),
     "oaTaskDetailForward": MessageLookupByLibrary.simpleMessage("转交"),
+    "oaTaskDetailAddSign": MessageLookupByLibrary.simpleMessage("加签"),
+    "oaTaskDetailReturn": MessageLookupByLibrary.simpleMessage("退回重走"),
+    "oaTaskDetailNoReturnableNode":
+        MessageLookupByLibrary.simpleMessage("当前节点没有可退回的上游节点"),
+    "oaTaskDetailReturnDone":
+        MessageLookupByLibrary.simpleMessage("已退回，流程自所选节点重新走起"),
+    "oaTaskRemind": MessageLookupByLibrary.simpleMessage("催办"),
+    "oaTaskRemindDone": MessageLookupByLibrary.simpleMessage("已向当前审批人发送催办提醒"),
     "oaTaskDetailForwardDialogTitle": MessageLookupByLibrary.simpleMessage(
       "转交任务",
     ),

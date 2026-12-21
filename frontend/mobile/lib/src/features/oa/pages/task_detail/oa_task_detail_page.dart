@@ -14,10 +14,11 @@ import 'package:flutter_app/src/core/utilities/date_time.dart';
 /// 该实例的审批历史），渲染为只读摘要 + 表单数据 + 历史轨迹。鉴权由后端
 /// GetTask 服务强制（task 必须指派给 caller 且 PENDING），前端无需二次校验。
 ///
-/// 审批按钮调 [WorkflowService.audit]，传入 APPROVE/REJECT/FORWARD。
-/// 转交弹 dialog 收集 forwardToUserId。审批完成后页面返回列表。
+/// 审批按钮调 [WorkflowService.audit]，传入 APPROVE/REJECT/FORWARD/ADD_APPROVER，
+/// 另有退回重走（ReturnTask，目标须为当前节点的 userTask 祖先）。
+/// 转交/加签弹 dialog 收集目标用户 ID；退回弹 dialog 选目标节点。完成后返回列表。
 class OaTaskDetailPage extends StatefulWidget {
-  final int taskId;
+  final String taskId;
   const OaTaskDetailPage({super.key, required this.taskId});
 
   @override
@@ -37,12 +38,13 @@ class _OaTaskDetailPageState extends State<OaTaskDetailPage> {
   }
 
   Future<void> _doAudit(oaApi.OaServiceV1AuditAction action,
-      {int? forwardTo}) async {
+      {int? forwardTo, int? additionalApprover}) async {
     final result = await _service.audit(
       taskId: widget.taskId,
       action: action,
       comment: _commentCtrl.text.isEmpty ? null : _commentCtrl.text,
       forwardToUserId: forwardTo,
+      additionalApprover: additionalApprover,
     );
     if (!mounted) return;
     if (result is Status) {
@@ -55,17 +57,22 @@ class _OaTaskDetailPageState extends State<OaTaskDetailPage> {
     }
   }
 
-  void _showForwardDialog() {
+  /// 转交/加签共用：弹 dialog 收集目标用户 ID（数字）。
+  void _showUserIdDialog({
+    required String title,
+    required String fieldLabel,
+    required void Function(int userId) onConfirm,
+  }) {
     final loc = S.of(context);
+    _forwardToCtrl.clear();
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(loc.oaTaskDetailForwardDialogTitle),
+        title: Text(title),
         content: TextField(
           controller: _forwardToCtrl,
           keyboardType: TextInputType.number,
-          decoration:
-              InputDecoration(labelText: loc.oaTaskDetailForwardTo),
+          decoration: InputDecoration(labelText: fieldLabel),
         ),
         actions: [
           TextButton(
@@ -74,20 +81,109 @@ class _OaTaskDetailPageState extends State<OaTaskDetailPage> {
           ),
           TextButton(
             onPressed: () {
-              final fid = int.tryParse(_forwardToCtrl.text);
+              final uid = int.tryParse(_forwardToCtrl.text);
               Navigator.of(ctx).pop();
-              if (fid == null || fid <= 0) {
+              if (uid == null || uid <= 0) {
                 ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text(loc.errorOccurred)));
                 return;
               }
-              _doAudit(oaApi.OaServiceV1AuditAction.forward, forwardTo: fid);
+              onConfirm(uid);
             },
             child: Text(loc.oaTaskDetailConfirm),
           ),
         ],
       ),
     );
+  }
+
+  void _showForwardDialog() {
+    final loc = S.of(context);
+    _showUserIdDialog(
+      title: loc.oaTaskDetailForwardDialogTitle,
+      fieldLabel: loc.oaTaskDetailForwardTo,
+      onConfirm: (uid) =>
+          _doAudit(oaApi.OaServiceV1AuditAction.forward, forwardTo: uid),
+    );
+  }
+
+  void _showAddApproverDialog() {
+    final loc = S.of(context);
+    _showUserIdDialog(
+      title: loc.oaTaskDetailAddSign,
+      fieldLabel: loc.oaTaskDetailForwardTo,
+      onConfirm: (uid) => _doAudit(oaApi.OaServiceV1AuditAction.addApprover,
+          additionalApprover: uid),
+    );
+  }
+
+
+  /// 退回重走：先拉可退回节点，弹窗选择目标节点后执行。
+  Future<void> _showReturnDialog() async {
+    final loc = S.of(context);
+    final result = await _service.returnableNodes(taskId: widget.taskId);
+    if (!mounted) return;
+    if (result is Status) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(result.message ?? loc.errorOccurred)));
+      return;
+    }
+    final items = (result as oaApi.OaServiceV1ListReturnableNodesResponse?)
+            ?.items ??
+        const <oaApi.OaServiceV1ReturnableNode>[];
+    if (items.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(loc.oaTaskDetailNoReturnableNode)));
+      return;
+    }
+    String? selected = items.first.nodeId;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: Text(loc.oaTaskDetailReturn),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final n in items)
+                RadioListTile<String>(
+                  value: n.nodeId ?? '',
+                  groupValue: selected,
+                  title: Text(n.nodeName?.isNotEmpty == true
+                      ? n.nodeName!
+                      : (n.nodeId ?? '-')),
+                  onChanged: (v) => setDialogState(() => selected = v),
+                ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(loc.oaTaskDetailCancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(loc.oaTaskDetailConfirm),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (confirmed != true || !mounted || selected == null) return;
+    final result2 = await _service.returnTask(
+      taskId: widget.taskId,
+      targetNodeId: selected,
+      comment: _commentCtrl.text.isEmpty ? null : _commentCtrl.text,
+    );
+    if (!mounted) return;
+    if (result2 is Status) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(result2.message ?? loc.errorOccurred)));
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(loc.oaTaskDetailReturnDone)));
+      Navigator.of(context).maybePop();
+    }
   }
 
   @override
@@ -169,6 +265,24 @@ class _OaTaskDetailPageState extends State<OaTaskDetailPage> {
                   child: OutlinedButton(
                     onPressed: _showForwardDialog,
                     child: Text(loc.oaTaskDetailForward),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: _showAddApproverDialog,
+                    child: Text(loc.oaTaskDetailAddSign),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: _showReturnDialog,
+                    child: Text(loc.oaTaskDetailReturn),
                   ),
                 ),
               ],

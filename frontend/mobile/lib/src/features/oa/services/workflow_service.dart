@@ -55,25 +55,26 @@ class WorkflowService extends BaseService {
 
   // ─── Mutations ────────────────────────────────────────
 
-  /// 审批 Mutation（同意/驳回/转交）。完成后待办与我发起的列表自动失效刷新。
+  /// 审批 Mutation（同意/驳回/转交/加签）。完成后待办与我发起的列表自动失效刷新。
   Mutation<void,
-      ({int taskId, oaApi.OaServiceV1AuditAction action, String? comment, int? forwardToUserId})>
+      ({String taskId, oaApi.OaServiceV1AuditAction action, String? comment, int? forwardToUserId, int? additionalApprover})>
       auditMutation() {
     return Mutation<void,
-        ({int taskId, oaApi.OaServiceV1AuditAction action, String? comment, int? forwardToUserId})>(
+        ({String taskId, oaApi.OaServiceV1AuditAction action, String? comment, int? forwardToUserId, int? additionalApprover})>(
       mutationFn: (p) => _api.auditTask(oaApi.OaServiceV1AuditTaskRequest(
         taskId: p.taskId,
         action: p.action,
         comment: p.comment,
         forwardTo: p.forwardToUserId,
+        additionalApprover: p.additionalApprover,
       )),
       invalidateQueries: ['oa-pending-tasks', 'oa-submitted-tasks'],
     );
   }
 
   /// 撤回 Mutation。完成后“我发起的”与“待办”列表自动失效刷新。
-  Mutation<void, int> withdrawMutation() {
-    return Mutation<void, int>(
+  Mutation<void, String> withdrawMutation() {
+    return Mutation<void, String>(
       mutationFn: (instanceId) => _api.withdrawApply(
           oaApi.OaServiceV1WithdrawApplyRequest(instanceId: instanceId)),
       invalidateQueries: ['oa-pending-tasks', 'oa-submitted-tasks'],
@@ -121,12 +122,14 @@ class WorkflowService extends BaseService {
     }
   }
 
-  /// 审批（同意/驳回/转交）。供详情页按钮使用。
+  /// 审批（同意/驳回/转交/加签）。供详情页按钮使用。
+  /// ID 已随 int64 定版改为字符串（生成 Dart 字段为 String?）。
   Future<dynamic> audit({
-    required int taskId,
+    required String taskId,
     required oaApi.OaServiceV1AuditAction action,
     String? comment,
     int? forwardToUserId,
+    int? additionalApprover,
   }) async {
     try {
       return await _api.auditTask(oaApi.OaServiceV1AuditTaskRequest(
@@ -134,6 +137,7 @@ class WorkflowService extends BaseService {
         action: action,
         comment: comment,
         forwardTo: forwardToUserId,
+        additionalApprover: additionalApprover,
       ));
     } on DioException catch (e) {
       return handleDioError(e);
@@ -141,10 +145,46 @@ class WorkflowService extends BaseService {
   }
 
   /// 撤回申请（仅本人进行中的实例）。供“我发起的”列表撤回按钮使用。
-  Future<dynamic> withdraw({required int instanceId}) async {
+  Future<dynamic> withdraw({required String instanceId}) async {
     try {
       return await _api.withdrawApply(
           oaApi.OaServiceV1WithdrawApplyRequest(instanceId: instanceId));
+    } on DioException catch (e) {
+      return handleDioError(e);
+    }
+  }
+
+  /// 手动催办：立即向当前审批人发送提醒站内信。
+  Future<dynamic> remind({required String taskId}) async {
+    try {
+      return await _api.remindTask(oaApi.OaServiceV1RemindTaskRequest(taskId: taskId));
+    } on DioException catch (e) {
+      return handleDioError(e);
+    }
+  }
+
+  /// 查询可退回节点（当前节点的 userTask 祖先列表）。
+  Future<dynamic> returnableNodes({required String taskId}) async {
+    try {
+      return await _api.listReturnableNodes(
+          oaApi.OaServiceV1ListReturnableNodesRequest(taskId: taskId));
+    } on DioException catch (e) {
+      return handleDioError(e);
+    }
+  }
+
+  /// 退回重走：取消当前待办，自目标节点重新生成任务。
+  Future<dynamic> returnTask({
+    required String taskId,
+    required String targetNodeId,
+    String? comment,
+  }) async {
+    try {
+      return await _api.returnTask(oaApi.OaServiceV1ReturnTaskRequest(
+        taskId: taskId,
+        targetNodeId: targetNodeId,
+        comment: comment,
+      ));
     } on DioException catch (e) {
       return handleDioError(e);
     }
@@ -180,7 +220,7 @@ class WorkflowService extends BaseService {
   }
 
   /// 获取单个待办任务详情（含申请表单与审批历史）。
-  Future<dynamic> getTaskDetail({required int taskId}) async {
+  Future<dynamic> getTaskDetail({required String taskId}) async {
     try {
       return await _api.getTask(oaApi.OaServiceV1GetTaskRequest(id: taskId));
     } on DioException catch (e) {

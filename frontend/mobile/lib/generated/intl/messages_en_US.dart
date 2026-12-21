@@ -146,6 +146,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "likes": MessageLookupByLibrary.simpleMessage("Likes"),
     "login": MessageLookupByLibrary.simpleMessage("Login"),
     "loginButton": MessageLookupByLibrary.simpleMessage("Login"),
+    "tenantCode": MessageLookupByLibrary.simpleMessage("Tenant Code"),
+    "tenantCodeHint": MessageLookupByLibrary.simpleMessage("Leave empty for platform login"),
     "loginFailed": MessageLookupByLibrary.simpleMessage(
       "Login failed, please check username and password",
     ),
@@ -285,6 +287,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "Form Data",
     ),
     "oaTaskDetailForward": MessageLookupByLibrary.simpleMessage("Forward"),
+    "oaTaskDetailAddSign": MessageLookupByLibrary.simpleMessage("Add Approver"),
+    "oaTaskDetailReturn": MessageLookupByLibrary.simpleMessage("Return & Rerun"),
+    "oaTaskDetailNoReturnableNode":
+        MessageLookupByLibrary.simpleMessage("No upstream node to return to"),
+    "oaTaskDetailReturnDone":
+        MessageLookupByLibrary.simpleMessage("Returned; the flow reruns from the selected node"),
+    "oaTaskRemind": MessageLookupByLibrary.simpleMessage("Remind"),
+    "oaTaskRemindDone": MessageLookupByLibrary.simpleMessage("Reminder sent to the current approver"),
     "oaTaskDetailForwardDialogTitle": MessageLookupByLibrary.simpleMessage(
       "Forward Task",
     ),

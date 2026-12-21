@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:flutter_app/generated/l10n.dart';
 import 'package:flutter_app/src/features/oa/services/notification_service.dart';
+import 'package:flutter_app/src/features/oa/services/notification_stream_service.dart';
 import 'package:flutter_app/generated/api/app/service/v1/index.dart' as oaApi;
 import 'package:flutter_app/src/core/utilities/date_time.dart';
 
@@ -19,6 +22,7 @@ class OaNotificationsPage extends StatefulWidget {
 
 class _OaNotificationsPageState extends State<OaNotificationsPage> {
   final _service = NotificationService();
+  StreamSubscription<String>? _sseSub;
   List<oaApi.Internal_messageServiceV1InternalMessage> _items = const [];
   bool _loading = true;
 
@@ -26,6 +30,17 @@ class _OaNotificationsPageState extends State<OaNotificationsPage> {
   void initState() {
     super.initState();
     _load();
+    // SSE 实时推送：收到站内信通知即刷新列表（断线时退化为手动下拉刷新）
+    _sseSub = NotificationStreamService.instance.onNotification.listen((_) {
+      if (mounted) _load();
+    });
+    NotificationStreamService.instance.start();
+  }
+
+  @override
+  void dispose() {
+    _sseSub?.cancel();
+    super.dispose();
   }
 
   Future<void> _load() async {

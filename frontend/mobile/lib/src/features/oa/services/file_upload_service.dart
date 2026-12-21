@@ -8,7 +8,7 @@ import 'package:flutter_app/src/core/transport/http/status.dart';
 
 /// 发票文件上传结果。
 class UploadedInvoice {
-  final int fileId;
+  final String fileId;
   final String objectUrl;
 
   const UploadedInvoice({required this.fileId, required this.objectUrl});
@@ -38,9 +38,11 @@ class FileUploadService extends BaseService {
       final data = resp.data;
       if (data is Map<String, dynamic>) {
         final fileId = data['fileId'];
-        if (fileId != null && fileId != 0) {
+        // fileId 已随 int64 定版序列化为字符串；容忍数字形式响应
+        final fileIdText = fileId == null ? '' : '$fileId';
+        if (fileIdText.isNotEmpty && fileIdText != '0') {
           return UploadedInvoice(
-            fileId: fileId is int ? fileId : int.tryParse('$fileId') ?? 0,
+            fileId: fileIdText,
             objectUrl: '${data['objectName'] ?? ''}',
           );
         }

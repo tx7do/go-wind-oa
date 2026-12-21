@@ -247,15 +247,15 @@ class OaServiceV1AttendanceRecord {
   double? checkOutLongitude;
   String? checkOutWifiBssid;
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   OaServiceV1AttendanceRecord$DayResult? dayResult;
   ///
   /// Behaviors: OPTIONAL
-  int? id;
-  int? tenantId;
+  String? id;
+  String? tenantId;
   String? updatedAt;
-  int? updatedBy;
-  int? userId;
+  String? updatedBy;
+  String? userId;
   String? userName;
   String? workDate;
 
@@ -291,13 +291,13 @@ class OaServiceV1AttendanceRecord {
       checkOutLongitude: (json['checkOutLongitude'] as num?)?.toDouble(),
       checkOutWifiBssid: json['checkOutWifiBssid'] as String?,
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       dayResult: json['dayResult'] != null ? OaServiceV1AttendanceRecord$DayResult.fromString(json['dayResult'] as String) : null,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
-      userId: json['userId'] != null ? int.parse(json['userId'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
+      userId: json['userId'] != null ? json['userId'].toString() : null,
       userName: json['userName'] as String?,
       workDate: json['workDate'] as String?,
     );
@@ -314,13 +314,13 @@ class OaServiceV1AttendanceRecord {
     if (checkOutLongitude != null) json['checkOutLongitude'] = checkOutLongitude;
     if (checkOutWifiBssid != null) json['checkOutWifiBssid'] = checkOutWifiBssid;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (dayResult != null) json['dayResult'] = dayResult!.value;
-    if (id != null) json['id'] = id.toString();
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (id != null) json['id'] = id;
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
-    if (userId != null) json['userId'] = userId.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
+    if (userId != null) json['userId'] = userId;
     if (userName != null) json['userName'] = userName;
     if (workDate != null) json['workDate'] = workDate;
     return json;
@@ -388,13 +388,13 @@ class OaServiceV1AttendanceRecord {
     double? checkOutLongitude,
     String? checkOutWifiBssid,
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     OaServiceV1AttendanceRecord$DayResult? dayResult,
-    int? id,
-    int? tenantId,
+    String? id,
+    String? tenantId,
     String? updatedAt,
-    int? updatedBy,
-    int? userId,
+    String? updatedBy,
+    String? userId,
     String? userName,
     String? workDate,
   }) {
@@ -431,12 +431,12 @@ class OaServiceV1AttendanceRecord {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: userId
     final f2 = userId;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
     // field 3: workDate
     final f3 = workDate;
@@ -496,17 +496,17 @@ class OaServiceV1AttendanceRecord {
     // field 40: tenantId
     final f40 = tenantId;
     if (f40 != null) {
-      w.writeInt64(40, f40);
+      w.writeInt64(40, int.parse(f40));
     }
     // field 100: createdBy
     final f100 = createdBy;
     if (f100 != null) {
-      w.writeInt64(100, f100);
+      w.writeInt64(100, int.parse(f100));
     }
     // field 101: updatedBy
     final f101 = updatedBy;
     if (f101 != null) {
-      w.writeInt64(101, f101);
+      w.writeInt64(101, int.parse(f101));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -530,12 +530,12 @@ class OaServiceV1AttendanceRecord {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: userId
         case 2: {
-          m.userId = r.readInt64();
+          m.userId = r.readInt64().toString();
           break;
         }
         // field 3: workDate
@@ -595,17 +595,17 @@ class OaServiceV1AttendanceRecord {
         }
         // field 40: tenantId
         case 40: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 100: createdBy
         case 100: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 101: updatedBy
         case 101: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -759,7 +759,7 @@ class OaServiceV1GetMyAttendanceRecordsRequest {
 /// 查询记录 - 回应
 class OaServiceV1ListAttendanceRecordsResponse {
   List<OaServiceV1AttendanceRecord>? items;
-  int? total;
+  String? total;
 
   OaServiceV1ListAttendanceRecordsResponse({
     this.items,
@@ -769,14 +769,14 @@ class OaServiceV1ListAttendanceRecordsResponse {
   factory OaServiceV1ListAttendanceRecordsResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1ListAttendanceRecordsResponse(
       items: (json['items'] as List<dynamic>?)?.map((e) => OaServiceV1AttendanceRecord.fromJson(e as Map<String, dynamic>)).toList(),
-      total: json['total'] != null ? int.parse(json['total'].toString()) : null,
+      total: json['total'] != null ? json['total'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (total != null) json['total'] = total.toString();
+    if (total != null) json['total'] = total;
     return json;
   }
 
@@ -802,7 +802,7 @@ class OaServiceV1ListAttendanceRecordsResponse {
 
   OaServiceV1ListAttendanceRecordsResponse copyWith({
     List<OaServiceV1AttendanceRecord>? items,
-    int? total,
+    String? total,
   }) {
     return OaServiceV1ListAttendanceRecordsResponse(
       items: items ?? this.items,
@@ -826,7 +826,7 @@ class OaServiceV1ListAttendanceRecordsResponse {
     // field 2: total
     final f2 = total;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -845,7 +845,7 @@ class OaServiceV1ListAttendanceRecordsResponse {
         }
         // field 2: total
         case 2: {
-          m.total = r.readInt64();
+          m.total = r.readInt64().toString();
           break;
         }
         default: {
@@ -916,7 +916,7 @@ class AuthenticationServiceV1LoginRequest {
   String? refresh_token;
   String? scope;
   String? tenant_code;
-  int? user_id;
+  String? user_id;
   String? username;
 
   AuthenticationServiceV1LoginRequest({
@@ -954,7 +954,7 @@ class AuthenticationServiceV1LoginRequest {
       refresh_token: json['refresh_token'] as String?,
       scope: json['scope'] as String?,
       tenant_code: json['tenant_code'] as String?,
-      user_id: json['user_id'] != null ? int.parse(json['user_id'].toString()) : null,
+      user_id: json['user_id'] != null ? json['user_id'].toString() : null,
       username: json['username'] as String?,
     );
   }
@@ -975,7 +975,7 @@ class AuthenticationServiceV1LoginRequest {
     if (refresh_token != null) json['refresh_token'] = refresh_token;
     if (scope != null) json['scope'] = scope;
     if (tenant_code != null) json['tenant_code'] = tenant_code;
-    if (user_id != null) json['user_id'] = user_id.toString();
+    if (user_id != null) json['user_id'] = user_id;
     if (username != null) json['username'] = username;
     return json;
   }
@@ -1043,7 +1043,7 @@ class AuthenticationServiceV1LoginRequest {
     String? refresh_token,
     String? scope,
     String? tenant_code,
-    int? user_id,
+    String? user_id,
     String? username,
   }) {
     return AuthenticationServiceV1LoginRequest(
@@ -1102,7 +1102,7 @@ class AuthenticationServiceV1LoginRequest {
     // field 6: user_id
     final f6 = user_id;
     if (f6 != null) {
-      w.writeInt64(6, f6);
+      w.writeInt64(6, int.parse(f6));
     }
     // field 10: username
     final f10 = username;
@@ -1191,7 +1191,7 @@ class AuthenticationServiceV1LoginRequest {
         }
         // field 6: user_id
         case 6: {
-          m.user_id = r.readInt64();
+          m.user_id = r.readInt64().toString();
           break;
         }
         // field 10: username
@@ -1296,13 +1296,13 @@ enum AuthenticationServiceV1ClientType {
 /// 用户登录 - 回应
 class AuthenticationServiceV1LoginResponse {
   String? access_token;
-  int? expires_in;
+  String? expires_in;
   String? id_token;
   /// MFA 挑战操作标识：当用户绑定了 MFA 因子且密码校验通过时，服务端不签发 access_token，
   /// 而是返回此 operation_id。前端据此跳转 MFA 挑战页，提交 TOTP 验证码到 MFAService.VerifyMFAChallenge。
   /// 该字段非空时 access_token 必为空字符串；验证通过后由 VerifyMFAChallenge 返回真 token。
   String? mfa_operation_id;
-  int? refresh_expires_in;
+  String? refresh_expires_in;
   String? refresh_token;
   String? scope;
   AuthenticationServiceV1TokenType? token_type;
@@ -1321,10 +1321,10 @@ class AuthenticationServiceV1LoginResponse {
   factory AuthenticationServiceV1LoginResponse.fromJson(Map<String, dynamic> json) {
     return AuthenticationServiceV1LoginResponse(
       access_token: json['access_token'] as String?,
-      expires_in: json['expires_in'] != null ? int.parse(json['expires_in'].toString()) : null,
+      expires_in: json['expires_in'] != null ? json['expires_in'].toString() : null,
       id_token: json['id_token'] as String?,
       mfa_operation_id: json['mfa_operation_id'] as String?,
-      refresh_expires_in: json['refresh_expires_in'] != null ? int.parse(json['refresh_expires_in'].toString()) : null,
+      refresh_expires_in: json['refresh_expires_in'] != null ? json['refresh_expires_in'].toString() : null,
       refresh_token: json['refresh_token'] as String?,
       scope: json['scope'] as String?,
       token_type: json['token_type'] != null ? AuthenticationServiceV1TokenType.fromString(json['token_type'] as String) : null,
@@ -1334,10 +1334,10 @@ class AuthenticationServiceV1LoginResponse {
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (access_token != null) json['access_token'] = access_token;
-    if (expires_in != null) json['expires_in'] = expires_in.toString();
+    if (expires_in != null) json['expires_in'] = expires_in;
     if (id_token != null) json['id_token'] = id_token;
     if (mfa_operation_id != null) json['mfa_operation_id'] = mfa_operation_id;
-    if (refresh_expires_in != null) json['refresh_expires_in'] = refresh_expires_in.toString();
+    if (refresh_expires_in != null) json['refresh_expires_in'] = refresh_expires_in;
     if (refresh_token != null) json['refresh_token'] = refresh_token;
     if (scope != null) json['scope'] = scope;
     if (token_type != null) json['token_type'] = token_type!.value;
@@ -1378,10 +1378,10 @@ class AuthenticationServiceV1LoginResponse {
 
   AuthenticationServiceV1LoginResponse copyWith({
     String? access_token,
-    int? expires_in,
+    String? expires_in,
     String? id_token,
     String? mfa_operation_id,
-    int? refresh_expires_in,
+    String? refresh_expires_in,
     String? refresh_token,
     String? scope,
     AuthenticationServiceV1TokenType? token_type,
@@ -1419,7 +1419,7 @@ class AuthenticationServiceV1LoginResponse {
     // field 3: expires_in
     final f3 = expires_in;
     if (f3 != null) {
-      w.writeInt64(3, f3);
+      w.writeInt64(3, int.parse(f3));
     }
     // field 4: refresh_token
     final f4 = refresh_token;
@@ -1434,7 +1434,7 @@ class AuthenticationServiceV1LoginResponse {
     // field 6: refresh_expires_in
     final f6 = refresh_expires_in;
     if (f6 != null) {
-      w.writeInt64(6, f6);
+      w.writeInt64(6, int.parse(f6));
     }
     // field 7: id_token
     final f7 = id_token;
@@ -1468,7 +1468,7 @@ class AuthenticationServiceV1LoginResponse {
         }
         // field 3: expires_in
         case 3: {
-          m.expires_in = r.readInt64();
+          m.expires_in = r.readInt64().toString();
           break;
         }
         // field 4: refresh_token
@@ -1483,7 +1483,7 @@ class AuthenticationServiceV1LoginResponse {
         }
         // field 6: refresh_expires_in
         case 6: {
-          m.refresh_expires_in = r.readInt64();
+          m.refresh_expires_in = r.readInt64().toString();
           break;
         }
         // field 7: id_token
@@ -1744,8 +1744,8 @@ class OaServiceV1SubmitBusinessTripApplicationRequest {
 
 /// 提交出差申请 - 回应
 class OaServiceV1SubmitBusinessTripApplicationResponse {
-  int? id;
-  int? instanceId;
+  String? id;
+  String? instanceId;
 
   OaServiceV1SubmitBusinessTripApplicationResponse({
     this.id,
@@ -1754,15 +1754,15 @@ class OaServiceV1SubmitBusinessTripApplicationResponse {
 
   factory OaServiceV1SubmitBusinessTripApplicationResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1SubmitBusinessTripApplicationResponse(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (id != null) json['id'] = id;
+    if (instanceId != null) json['instanceId'] = instanceId;
     return json;
   }
 
@@ -1787,8 +1787,8 @@ class OaServiceV1SubmitBusinessTripApplicationResponse {
   ]);
 
   OaServiceV1SubmitBusinessTripApplicationResponse copyWith({
-    int? id,
-    int? instanceId,
+    String? id,
+    String? instanceId,
   }) {
     return OaServiceV1SubmitBusinessTripApplicationResponse(
       id: id ?? this.id,
@@ -1807,12 +1807,12 @@ class OaServiceV1SubmitBusinessTripApplicationResponse {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: instanceId
     final f2 = instanceId;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -1826,12 +1826,12 @@ class OaServiceV1SubmitBusinessTripApplicationResponse {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: instanceId
         case 2: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         default: {
@@ -1849,7 +1849,7 @@ class OaServiceV1ListBusinessTripApplicationsRequest {
   int? page;
   int? pageSize;
   OaServiceV1BusinessTripApplication$BusinessTripStatus? status;
-  int? userId;
+  String? userId;
 
   OaServiceV1ListBusinessTripApplicationsRequest({
     this.page,
@@ -1863,7 +1863,7 @@ class OaServiceV1ListBusinessTripApplicationsRequest {
       page: json['page'] as int?,
       pageSize: json['pageSize'] as int?,
       status: json['status'] != null ? OaServiceV1BusinessTripApplication$BusinessTripStatus.fromString(json['status'] as String) : null,
-      userId: json['userId'] != null ? int.parse(json['userId'].toString()) : null,
+      userId: json['userId'] != null ? json['userId'].toString() : null,
     );
   }
 
@@ -1872,7 +1872,7 @@ class OaServiceV1ListBusinessTripApplicationsRequest {
     if (page != null) json['page'] = page;
     if (pageSize != null) json['pageSize'] = pageSize;
     if (status != null) json['status'] = status!.value;
-    if (userId != null) json['userId'] = userId.toString();
+    if (userId != null) json['userId'] = userId;
     return json;
   }
 
@@ -1904,7 +1904,7 @@ class OaServiceV1ListBusinessTripApplicationsRequest {
     int? page,
     int? pageSize,
     OaServiceV1BusinessTripApplication$BusinessTripStatus? status,
-    int? userId,
+    String? userId,
   }) {
     return OaServiceV1ListBusinessTripApplicationsRequest(
       page: page ?? this.page,
@@ -1925,7 +1925,7 @@ class OaServiceV1ListBusinessTripApplicationsRequest {
     // field 1: userId
     final f1 = userId;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: status
     final f2 = status;
@@ -1954,7 +1954,7 @@ class OaServiceV1ListBusinessTripApplicationsRequest {
       switch (r.fieldNumber) {
         // field 1: userId
         case 1: {
-          m.userId = r.readInt64();
+          m.userId = r.readInt64().toString();
           break;
         }
         // field 2: status
@@ -2005,7 +2005,7 @@ enum OaServiceV1BusinessTripApplication$BusinessTripStatus {
 /// 查询出差申请 - 回应
 class OaServiceV1ListBusinessTripApplicationsResponse {
   List<OaServiceV1BusinessTripApplication>? items;
-  int? total;
+  String? total;
 
   OaServiceV1ListBusinessTripApplicationsResponse({
     this.items,
@@ -2015,14 +2015,14 @@ class OaServiceV1ListBusinessTripApplicationsResponse {
   factory OaServiceV1ListBusinessTripApplicationsResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1ListBusinessTripApplicationsResponse(
       items: (json['items'] as List<dynamic>?)?.map((e) => OaServiceV1BusinessTripApplication.fromJson(e as Map<String, dynamic>)).toList(),
-      total: json['total'] != null ? int.parse(json['total'].toString()) : null,
+      total: json['total'] != null ? json['total'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (total != null) json['total'] = total.toString();
+    if (total != null) json['total'] = total;
     return json;
   }
 
@@ -2048,7 +2048,7 @@ class OaServiceV1ListBusinessTripApplicationsResponse {
 
   OaServiceV1ListBusinessTripApplicationsResponse copyWith({
     List<OaServiceV1BusinessTripApplication>? items,
-    int? total,
+    String? total,
   }) {
     return OaServiceV1ListBusinessTripApplicationsResponse(
       items: items ?? this.items,
@@ -2072,7 +2072,7 @@ class OaServiceV1ListBusinessTripApplicationsResponse {
     // field 2: total
     final f2 = total;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -2091,7 +2091,7 @@ class OaServiceV1ListBusinessTripApplicationsResponse {
         }
         // field 2: total
         case 2: {
-          m.total = r.readInt64();
+          m.total = r.readInt64().toString();
           break;
         }
         default: {
@@ -2108,22 +2108,22 @@ class OaServiceV1ListBusinessTripApplicationsResponse {
 class OaServiceV1BusinessTripApplication {
   String? applicantName;
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   String? deletedAt;
-  int? deletedBy;
+  String? deletedBy;
   String? destination;
   String? endDate;
   ///
   /// Behaviors: OPTIONAL
-  int? id;
-  int? instanceId;
+  String? id;
+  String? instanceId;
   String? itinerary;
   String? startDate;
-  int? tenantId;
+  String? tenantId;
   String? title;
   OaServiceV1BusinessTripApplication$BusinessTripStatus? tripStatus;
   String? updatedAt;
-  int? updatedBy;
+  String? updatedBy;
 
   OaServiceV1BusinessTripApplication({
     this.applicantName,
@@ -2148,20 +2148,20 @@ class OaServiceV1BusinessTripApplication {
     return OaServiceV1BusinessTripApplication(
       applicantName: json['applicantName'] as String?,
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       deletedAt: json['deletedAt'] as String?,
-      deletedBy: json['deletedBy'] != null ? int.parse(json['deletedBy'].toString()) : null,
+      deletedBy: json['deletedBy'] != null ? json['deletedBy'].toString() : null,
       destination: json['destination'] as String?,
       endDate: json['endDate'] as String?,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
       itinerary: json['itinerary'] as String?,
       startDate: json['startDate'] as String?,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       title: json['title'] as String?,
       tripStatus: json['tripStatus'] != null ? OaServiceV1BusinessTripApplication$BusinessTripStatus.fromString(json['tripStatus'] as String) : null,
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
     );
   }
 
@@ -2169,20 +2169,20 @@ class OaServiceV1BusinessTripApplication {
     final json = <String, dynamic>{};
     if (applicantName != null) json['applicantName'] = applicantName;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (deletedAt != null) json['deletedAt'] = deletedAt;
-    if (deletedBy != null) json['deletedBy'] = deletedBy.toString();
+    if (deletedBy != null) json['deletedBy'] = deletedBy;
     if (destination != null) json['destination'] = destination;
     if (endDate != null) json['endDate'] = endDate;
-    if (id != null) json['id'] = id.toString();
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (id != null) json['id'] = id;
+    if (instanceId != null) json['instanceId'] = instanceId;
     if (itinerary != null) json['itinerary'] = itinerary;
     if (startDate != null) json['startDate'] = startDate;
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (title != null) json['title'] = title;
     if (tripStatus != null) json['tripStatus'] = tripStatus!.value;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
     return json;
   }
 
@@ -2237,20 +2237,20 @@ class OaServiceV1BusinessTripApplication {
   OaServiceV1BusinessTripApplication copyWith({
     String? applicantName,
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     String? deletedAt,
-    int? deletedBy,
+    String? deletedBy,
     String? destination,
     String? endDate,
-    int? id,
-    int? instanceId,
+    String? id,
+    String? instanceId,
     String? itinerary,
     String? startDate,
-    int? tenantId,
+    String? tenantId,
     String? title,
     OaServiceV1BusinessTripApplication$BusinessTripStatus? tripStatus,
     String? updatedAt,
-    int? updatedBy,
+    String? updatedBy,
   }) {
     return OaServiceV1BusinessTripApplication(
       applicantName: applicantName ?? this.applicantName,
@@ -2283,7 +2283,7 @@ class OaServiceV1BusinessTripApplication {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: title
     final f2 = title;
@@ -2318,7 +2318,7 @@ class OaServiceV1BusinessTripApplication {
     // field 8: instanceId
     final f8 = instanceId;
     if (f8 != null) {
-      w.writeInt64(8, f8);
+      w.writeInt64(8, int.parse(f8));
     }
     // field 10: applicantName
     final f10 = applicantName;
@@ -2328,22 +2328,22 @@ class OaServiceV1BusinessTripApplication {
     // field 40: tenantId
     final f40 = tenantId;
     if (f40 != null) {
-      w.writeInt64(40, f40);
+      w.writeInt64(40, int.parse(f40));
     }
     // field 100: createdBy
     final f100 = createdBy;
     if (f100 != null) {
-      w.writeInt64(100, f100);
+      w.writeInt64(100, int.parse(f100));
     }
     // field 101: updatedBy
     final f101 = updatedBy;
     if (f101 != null) {
-      w.writeInt64(101, f101);
+      w.writeInt64(101, int.parse(f101));
     }
     // field 102: deletedBy
     final f102 = deletedBy;
     if (f102 != null) {
-      w.writeInt64(102, f102);
+      w.writeInt64(102, int.parse(f102));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -2372,7 +2372,7 @@ class OaServiceV1BusinessTripApplication {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: title
@@ -2407,7 +2407,7 @@ class OaServiceV1BusinessTripApplication {
         }
         // field 8: instanceId
         case 8: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         // field 10: applicantName
@@ -2417,22 +2417,22 @@ class OaServiceV1BusinessTripApplication {
         }
         // field 40: tenantId
         case 40: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 100: createdBy
         case 100: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 101: updatedBy
         case 101: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 102: deletedBy
         case 102: {
-          m.deletedBy = r.readInt64();
+          m.deletedBy = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -2462,7 +2462,7 @@ class OaServiceV1BusinessTripApplication {
 
 /// 查询出差申请详情 - 请求
 class OaServiceV1GetBusinessTripApplicationRequest {
-  int? id;
+  String? id;
 
   OaServiceV1GetBusinessTripApplicationRequest({
     this.id,
@@ -2470,13 +2470,13 @@ class OaServiceV1GetBusinessTripApplicationRequest {
 
   factory OaServiceV1GetBusinessTripApplicationRequest.fromJson(Map<String, dynamic> json) {
     return OaServiceV1GetBusinessTripApplicationRequest(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
+    if (id != null) json['id'] = id;
     return json;
   }
 
@@ -2499,7 +2499,7 @@ class OaServiceV1GetBusinessTripApplicationRequest {
   ]);
 
   OaServiceV1GetBusinessTripApplicationRequest copyWith({
-    int? id,
+    String? id,
   }) {
     return OaServiceV1GetBusinessTripApplicationRequest(
       id: id ?? this.id,
@@ -2517,7 +2517,7 @@ class OaServiceV1GetBusinessTripApplicationRequest {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
   }
 
@@ -2531,7 +2531,7 @@ class OaServiceV1GetBusinessTripApplicationRequest {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         default: {
@@ -2713,9 +2713,9 @@ class OaServiceV1ExpenseItem {
   String? expenseDate;
   ///
   /// Behaviors: OPTIONAL
-  int? id;
-  int? invoiceFileId;
-  int? tenantId;
+  String? id;
+  String? invoiceFileId;
+  String? tenantId;
 
   OaServiceV1ExpenseItem({
     this.amount,
@@ -2735,9 +2735,9 @@ class OaServiceV1ExpenseItem {
       createdAt: json['createdAt'] as String?,
       description: json['description'] as String?,
       expenseDate: json['expenseDate'] as String?,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      invoiceFileId: json['invoiceFileId'] != null ? int.parse(json['invoiceFileId'].toString()) : null,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      invoiceFileId: json['invoiceFileId'] != null ? json['invoiceFileId'].toString() : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
     );
   }
 
@@ -2748,9 +2748,9 @@ class OaServiceV1ExpenseItem {
     if (createdAt != null) json['createdAt'] = createdAt;
     if (description != null) json['description'] = description;
     if (expenseDate != null) json['expenseDate'] = expenseDate;
-    if (id != null) json['id'] = id.toString();
-    if (invoiceFileId != null) json['invoiceFileId'] = invoiceFileId.toString();
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (id != null) json['id'] = id;
+    if (invoiceFileId != null) json['invoiceFileId'] = invoiceFileId;
+    if (tenantId != null) json['tenantId'] = tenantId;
     return json;
   }
 
@@ -2792,9 +2792,9 @@ class OaServiceV1ExpenseItem {
     String? createdAt,
     String? description,
     String? expenseDate,
-    int? id,
-    int? invoiceFileId,
-    int? tenantId,
+    String? id,
+    String? invoiceFileId,
+    String? tenantId,
   }) {
     return OaServiceV1ExpenseItem(
       amount: amount ?? this.amount,
@@ -2819,7 +2819,7 @@ class OaServiceV1ExpenseItem {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: category
     final f2 = category;
@@ -2844,12 +2844,12 @@ class OaServiceV1ExpenseItem {
     // field 6: invoiceFileId
     final f6 = invoiceFileId;
     if (f6 != null) {
-      w.writeInt64(6, f6);
+      w.writeInt64(6, int.parse(f6));
     }
     // field 40: tenantId
     final f40 = tenantId;
     if (f40 != null) {
-      w.writeInt64(40, f40);
+      w.writeInt64(40, int.parse(f40));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -2868,7 +2868,7 @@ class OaServiceV1ExpenseItem {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: category
@@ -2893,12 +2893,12 @@ class OaServiceV1ExpenseItem {
         }
         // field 6: invoiceFileId
         case 6: {
-          m.invoiceFileId = r.readInt64();
+          m.invoiceFileId = r.readInt64().toString();
           break;
         }
         // field 40: tenantId
         case 40: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -2918,8 +2918,8 @@ class OaServiceV1ExpenseItem {
 
 /// 提交报销申请 - 回应
 class OaServiceV1SubmitExpenseApplicationResponse {
-  int? id;
-  int? instanceId;
+  String? id;
+  String? instanceId;
 
   OaServiceV1SubmitExpenseApplicationResponse({
     this.id,
@@ -2928,15 +2928,15 @@ class OaServiceV1SubmitExpenseApplicationResponse {
 
   factory OaServiceV1SubmitExpenseApplicationResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1SubmitExpenseApplicationResponse(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (id != null) json['id'] = id;
+    if (instanceId != null) json['instanceId'] = instanceId;
     return json;
   }
 
@@ -2961,8 +2961,8 @@ class OaServiceV1SubmitExpenseApplicationResponse {
   ]);
 
   OaServiceV1SubmitExpenseApplicationResponse copyWith({
-    int? id,
-    int? instanceId,
+    String? id,
+    String? instanceId,
   }) {
     return OaServiceV1SubmitExpenseApplicationResponse(
       id: id ?? this.id,
@@ -2981,12 +2981,12 @@ class OaServiceV1SubmitExpenseApplicationResponse {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: instanceId
     final f2 = instanceId;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -3000,12 +3000,12 @@ class OaServiceV1SubmitExpenseApplicationResponse {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: instanceId
         case 2: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         default: {
@@ -3023,7 +3023,7 @@ class OaServiceV1ListExpenseApplicationsRequest {
   int? page;
   int? pageSize;
   OaServiceV1ExpenseApplication$ExpenseStatus? status;
-  int? userId;
+  String? userId;
 
   OaServiceV1ListExpenseApplicationsRequest({
     this.page,
@@ -3037,7 +3037,7 @@ class OaServiceV1ListExpenseApplicationsRequest {
       page: json['page'] as int?,
       pageSize: json['pageSize'] as int?,
       status: json['status'] != null ? OaServiceV1ExpenseApplication$ExpenseStatus.fromString(json['status'] as String) : null,
-      userId: json['userId'] != null ? int.parse(json['userId'].toString()) : null,
+      userId: json['userId'] != null ? json['userId'].toString() : null,
     );
   }
 
@@ -3046,7 +3046,7 @@ class OaServiceV1ListExpenseApplicationsRequest {
     if (page != null) json['page'] = page;
     if (pageSize != null) json['pageSize'] = pageSize;
     if (status != null) json['status'] = status!.value;
-    if (userId != null) json['userId'] = userId.toString();
+    if (userId != null) json['userId'] = userId;
     return json;
   }
 
@@ -3078,7 +3078,7 @@ class OaServiceV1ListExpenseApplicationsRequest {
     int? page,
     int? pageSize,
     OaServiceV1ExpenseApplication$ExpenseStatus? status,
-    int? userId,
+    String? userId,
   }) {
     return OaServiceV1ListExpenseApplicationsRequest(
       page: page ?? this.page,
@@ -3099,7 +3099,7 @@ class OaServiceV1ListExpenseApplicationsRequest {
     // field 1: userId
     final f1 = userId;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: status
     final f2 = status;
@@ -3128,7 +3128,7 @@ class OaServiceV1ListExpenseApplicationsRequest {
       switch (r.fieldNumber) {
         // field 1: userId
         case 1: {
-          m.userId = r.readInt64();
+          m.userId = r.readInt64().toString();
           break;
         }
         // field 2: status
@@ -3179,7 +3179,7 @@ enum OaServiceV1ExpenseApplication$ExpenseStatus {
 /// 查询报销申请 - 回应
 class OaServiceV1ListExpenseApplicationsResponse {
   List<OaServiceV1ExpenseApplication>? items;
-  int? total;
+  String? total;
 
   OaServiceV1ListExpenseApplicationsResponse({
     this.items,
@@ -3189,14 +3189,14 @@ class OaServiceV1ListExpenseApplicationsResponse {
   factory OaServiceV1ListExpenseApplicationsResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1ListExpenseApplicationsResponse(
       items: (json['items'] as List<dynamic>?)?.map((e) => OaServiceV1ExpenseApplication.fromJson(e as Map<String, dynamic>)).toList(),
-      total: json['total'] != null ? int.parse(json['total'].toString()) : null,
+      total: json['total'] != null ? json['total'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (total != null) json['total'] = total.toString();
+    if (total != null) json['total'] = total;
     return json;
   }
 
@@ -3222,7 +3222,7 @@ class OaServiceV1ListExpenseApplicationsResponse {
 
   OaServiceV1ListExpenseApplicationsResponse copyWith({
     List<OaServiceV1ExpenseApplication>? items,
-    int? total,
+    String? total,
   }) {
     return OaServiceV1ListExpenseApplicationsResponse(
       items: items ?? this.items,
@@ -3246,7 +3246,7 @@ class OaServiceV1ListExpenseApplicationsResponse {
     // field 2: total
     final f2 = total;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -3265,7 +3265,7 @@ class OaServiceV1ListExpenseApplicationsResponse {
         }
         // field 2: total
         case 2: {
-          m.total = r.readInt64();
+          m.total = r.readInt64().toString();
           break;
         }
         default: {
@@ -3282,20 +3282,20 @@ class OaServiceV1ListExpenseApplicationsResponse {
 class OaServiceV1ExpenseApplication {
   String? applicantName;
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   String? deletedAt;
-  int? deletedBy;
+  String? deletedBy;
   OaServiceV1ExpenseApplication$ExpenseStatus? expenseStatus;
   ///
   /// Behaviors: OPTIONAL
-  int? id;
-  int? instanceId;
+  String? id;
+  String? instanceId;
   List<OaServiceV1ExpenseItem>? items;
-  int? tenantId;
+  String? tenantId;
   String? title;
   double? totalAmount;
   String? updatedAt;
-  int? updatedBy;
+  String? updatedBy;
 
   OaServiceV1ExpenseApplication({
     this.applicantName,
@@ -3318,18 +3318,18 @@ class OaServiceV1ExpenseApplication {
     return OaServiceV1ExpenseApplication(
       applicantName: json['applicantName'] as String?,
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       deletedAt: json['deletedAt'] as String?,
-      deletedBy: json['deletedBy'] != null ? int.parse(json['deletedBy'].toString()) : null,
+      deletedBy: json['deletedBy'] != null ? json['deletedBy'].toString() : null,
       expenseStatus: json['expenseStatus'] != null ? OaServiceV1ExpenseApplication$ExpenseStatus.fromString(json['expenseStatus'] as String) : null,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
       items: (json['items'] as List<dynamic>?)?.map((e) => OaServiceV1ExpenseItem.fromJson(e as Map<String, dynamic>)).toList(),
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       title: json['title'] as String?,
       totalAmount: (json['totalAmount'] as num?)?.toDouble(),
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
     );
   }
 
@@ -3337,18 +3337,18 @@ class OaServiceV1ExpenseApplication {
     final json = <String, dynamic>{};
     if (applicantName != null) json['applicantName'] = applicantName;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (deletedAt != null) json['deletedAt'] = deletedAt;
-    if (deletedBy != null) json['deletedBy'] = deletedBy.toString();
+    if (deletedBy != null) json['deletedBy'] = deletedBy;
     if (expenseStatus != null) json['expenseStatus'] = expenseStatus!.value;
-    if (id != null) json['id'] = id.toString();
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (id != null) json['id'] = id;
+    if (instanceId != null) json['instanceId'] = instanceId;
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (title != null) json['title'] = title;
     if (totalAmount != null) json['totalAmount'] = totalAmount;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
     return json;
   }
 
@@ -3399,18 +3399,18 @@ class OaServiceV1ExpenseApplication {
   OaServiceV1ExpenseApplication copyWith({
     String? applicantName,
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     String? deletedAt,
-    int? deletedBy,
+    String? deletedBy,
     OaServiceV1ExpenseApplication$ExpenseStatus? expenseStatus,
-    int? id,
-    int? instanceId,
+    String? id,
+    String? instanceId,
     List<OaServiceV1ExpenseItem>? items,
-    int? tenantId,
+    String? tenantId,
     String? title,
     double? totalAmount,
     String? updatedAt,
-    int? updatedBy,
+    String? updatedBy,
   }) {
     return OaServiceV1ExpenseApplication(
       applicantName: applicantName ?? this.applicantName,
@@ -3441,7 +3441,7 @@ class OaServiceV1ExpenseApplication {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: title
     final f2 = title;
@@ -3461,7 +3461,7 @@ class OaServiceV1ExpenseApplication {
     // field 5: instanceId
     final f5 = instanceId;
     if (f5 != null) {
-      w.writeInt64(5, f5);
+      w.writeInt64(5, int.parse(f5));
     }
     // field 6: items
     final f6 = items;
@@ -3476,22 +3476,22 @@ class OaServiceV1ExpenseApplication {
     // field 40: tenantId
     final f40 = tenantId;
     if (f40 != null) {
-      w.writeInt64(40, f40);
+      w.writeInt64(40, int.parse(f40));
     }
     // field 100: createdBy
     final f100 = createdBy;
     if (f100 != null) {
-      w.writeInt64(100, f100);
+      w.writeInt64(100, int.parse(f100));
     }
     // field 101: updatedBy
     final f101 = updatedBy;
     if (f101 != null) {
-      w.writeInt64(101, f101);
+      w.writeInt64(101, int.parse(f101));
     }
     // field 102: deletedBy
     final f102 = deletedBy;
     if (f102 != null) {
-      w.writeInt64(102, f102);
+      w.writeInt64(102, int.parse(f102));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -3520,7 +3520,7 @@ class OaServiceV1ExpenseApplication {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: title
@@ -3540,7 +3540,7 @@ class OaServiceV1ExpenseApplication {
         }
         // field 5: instanceId
         case 5: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         // field 6: items
@@ -3555,22 +3555,22 @@ class OaServiceV1ExpenseApplication {
         }
         // field 40: tenantId
         case 40: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 100: createdBy
         case 100: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 101: updatedBy
         case 101: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 102: deletedBy
         case 102: {
-          m.deletedBy = r.readInt64();
+          m.deletedBy = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -3600,7 +3600,7 @@ class OaServiceV1ExpenseApplication {
 
 /// 查询报销申请详情 - 请求
 class OaServiceV1GetExpenseApplicationRequest {
-  int? id;
+  String? id;
 
   OaServiceV1GetExpenseApplicationRequest({
     this.id,
@@ -3608,13 +3608,13 @@ class OaServiceV1GetExpenseApplicationRequest {
 
   factory OaServiceV1GetExpenseApplicationRequest.fromJson(Map<String, dynamic> json) {
     return OaServiceV1GetExpenseApplicationRequest(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
+    if (id != null) json['id'] = id;
     return json;
   }
 
@@ -3637,7 +3637,7 @@ class OaServiceV1GetExpenseApplicationRequest {
   ]);
 
   OaServiceV1GetExpenseApplicationRequest copyWith({
-    int? id,
+    String? id,
   }) {
     return OaServiceV1GetExpenseApplicationRequest(
       id: id ?? this.id,
@@ -3655,7 +3655,7 @@ class OaServiceV1GetExpenseApplicationRequest {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
   }
 
@@ -3669,7 +3669,7 @@ class OaServiceV1GetExpenseApplicationRequest {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         default: {
@@ -3764,12 +3764,12 @@ class StorageServiceV1DownloadFileRequest {
   String? acceptMime;
   String? disposition;
   String? downloadUrl;
-  int? fileId;
+  String? fileId;
   bool? preferPresignedUrl;
   int? presignExpireSeconds;
-  int? rangeEnd;
+  String? rangeEnd;
   /// 可选的分段下载范围（闭区间 start，开区间 end；为 0/0 表示全量）
-  int? rangeStart;
+  String? rangeStart;
   StorageServiceV1StorageObject? storageObject;
 
   StorageServiceV1DownloadFileRequest({
@@ -3789,11 +3789,11 @@ class StorageServiceV1DownloadFileRequest {
       acceptMime: json['acceptMime'] as String?,
       disposition: json['disposition'] as String?,
       downloadUrl: json['downloadUrl'] as String?,
-      fileId: json['fileId'] != null ? int.parse(json['fileId'].toString()) : null,
+      fileId: json['fileId'] != null ? json['fileId'].toString() : null,
       preferPresignedUrl: json['preferPresignedUrl'] as bool?,
       presignExpireSeconds: json['presignExpireSeconds'] as int?,
-      rangeEnd: json['rangeEnd'] != null ? int.parse(json['rangeEnd'].toString()) : null,
-      rangeStart: json['rangeStart'] != null ? int.parse(json['rangeStart'].toString()) : null,
+      rangeEnd: json['rangeEnd'] != null ? json['rangeEnd'].toString() : null,
+      rangeStart: json['rangeStart'] != null ? json['rangeStart'].toString() : null,
       storageObject: json['storageObject'] != null ? StorageServiceV1StorageObject.fromJson(json['storageObject'] as Map<String, dynamic>) : null,
     );
   }
@@ -3803,11 +3803,11 @@ class StorageServiceV1DownloadFileRequest {
     if (acceptMime != null) json['acceptMime'] = acceptMime;
     if (disposition != null) json['disposition'] = disposition;
     if (downloadUrl != null) json['downloadUrl'] = downloadUrl;
-    if (fileId != null) json['fileId'] = fileId.toString();
+    if (fileId != null) json['fileId'] = fileId;
     if (preferPresignedUrl != null) json['preferPresignedUrl'] = preferPresignedUrl;
     if (presignExpireSeconds != null) json['presignExpireSeconds'] = presignExpireSeconds;
-    if (rangeEnd != null) json['rangeEnd'] = rangeEnd.toString();
-    if (rangeStart != null) json['rangeStart'] = rangeStart.toString();
+    if (rangeEnd != null) json['rangeEnd'] = rangeEnd;
+    if (rangeStart != null) json['rangeStart'] = rangeStart;
     if (storageObject != null) json['storageObject'] = storageObject!.toJson();
     return json;
   }
@@ -3850,11 +3850,11 @@ class StorageServiceV1DownloadFileRequest {
     String? acceptMime,
     String? disposition,
     String? downloadUrl,
-    int? fileId,
+    String? fileId,
     bool? preferPresignedUrl,
     int? presignExpireSeconds,
-    int? rangeEnd,
-    int? rangeStart,
+    String? rangeEnd,
+    String? rangeStart,
     StorageServiceV1StorageObject? storageObject,
   }) {
     return StorageServiceV1DownloadFileRequest(
@@ -3881,7 +3881,7 @@ class StorageServiceV1DownloadFileRequest {
     // field 1: fileId
     final f1 = fileId;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: storageObject
     final f2 = storageObject;
@@ -3896,12 +3896,12 @@ class StorageServiceV1DownloadFileRequest {
     // field 4: rangeStart
     final f4 = rangeStart;
     if (f4 != null) {
-      w.writeInt64(4, f4);
+      w.writeInt64(4, int.parse(f4));
     }
     // field 5: rangeEnd
     final f5 = rangeEnd;
     if (f5 != null) {
-      w.writeInt64(5, f5);
+      w.writeInt64(5, int.parse(f5));
     }
     // field 6: preferPresignedUrl
     final f6 = preferPresignedUrl;
@@ -3935,7 +3935,7 @@ class StorageServiceV1DownloadFileRequest {
       switch (r.fieldNumber) {
         // field 1: fileId
         case 1: {
-          m.fileId = r.readInt64();
+          m.fileId = r.readInt64().toString();
           break;
         }
         // field 2: storageObject
@@ -3950,12 +3950,12 @@ class StorageServiceV1DownloadFileRequest {
         }
         // field 4: rangeStart
         case 4: {
-          m.rangeStart = r.readInt64();
+          m.rangeStart = r.readInt64().toString();
           break;
         }
         // field 5: rangeEnd
         case 5: {
-          m.rangeEnd = r.readInt64();
+          m.rangeEnd = r.readInt64().toString();
           break;
         }
         // field 6: preferPresignedUrl
@@ -4114,7 +4114,7 @@ class StorageServiceV1DownloadFileResponse {
   String? downloadUrl;
   String? file;
   String? mime;
-  int? size;
+  String? size;
   String? sourceFileName;
   String? storagePath;
   String? updatedAt;
@@ -4136,7 +4136,7 @@ class StorageServiceV1DownloadFileResponse {
       downloadUrl: json['downloadUrl'] as String?,
       file: json['file'] as String?,
       mime: json['mime'] as String?,
-      size: json['size'] != null ? int.parse(json['size'].toString()) : null,
+      size: json['size'] != null ? json['size'].toString() : null,
       sourceFileName: json['sourceFileName'] as String?,
       storagePath: json['storagePath'] as String?,
       updatedAt: json['updatedAt'] as String?,
@@ -4149,7 +4149,7 @@ class StorageServiceV1DownloadFileResponse {
     if (downloadUrl != null) json['downloadUrl'] = downloadUrl;
     if (file != null) json['file'] = file;
     if (mime != null) json['mime'] = mime;
-    if (size != null) json['size'] = size.toString();
+    if (size != null) json['size'] = size;
     if (sourceFileName != null) json['sourceFileName'] = sourceFileName;
     if (storagePath != null) json['storagePath'] = storagePath;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
@@ -4193,7 +4193,7 @@ class StorageServiceV1DownloadFileResponse {
     String? downloadUrl,
     String? file,
     String? mime,
-    int? size,
+    String? size,
     String? sourceFileName,
     String? storagePath,
     String? updatedAt,
@@ -4241,7 +4241,7 @@ class StorageServiceV1DownloadFileResponse {
     // field 5: size
     final f5 = size;
     if (f5 != null) {
-      w.writeInt64(5, f5);
+      w.writeInt64(5, int.parse(f5));
     }
     // field 6: checksum
     final f6 = checksum;
@@ -4290,7 +4290,7 @@ class StorageServiceV1DownloadFileResponse {
         }
         // field 5: size
         case 5: {
-          m.size = r.readInt64();
+          m.size = r.readInt64().toString();
           break;
         }
         // field 6: checksum
@@ -4322,11 +4322,11 @@ class StorageServiceV1UploadFileRequest {
   String? file;
   String? mime;
   StorageServiceV1PresignOption? presign;
-  int? size;
+  String? size;
   String? sourceFileName;
   StorageServiceV1StorageObject? storageObject;
-  int? tenantId;
-  int? userId;
+  String? tenantId;
+  String? userId;
 
   StorageServiceV1UploadFileRequest({
     this.file,
@@ -4344,11 +4344,11 @@ class StorageServiceV1UploadFileRequest {
       file: json['file'] as String?,
       mime: json['mime'] as String?,
       presign: json['presign'] != null ? StorageServiceV1PresignOption.fromJson(json['presign'] as Map<String, dynamic>) : null,
-      size: json['size'] != null ? int.parse(json['size'].toString()) : null,
+      size: json['size'] != null ? json['size'].toString() : null,
       sourceFileName: json['sourceFileName'] as String?,
       storageObject: json['storageObject'] != null ? StorageServiceV1StorageObject.fromJson(json['storageObject'] as Map<String, dynamic>) : null,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
-      userId: json['userId'] != null ? int.parse(json['userId'].toString()) : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
+      userId: json['userId'] != null ? json['userId'].toString() : null,
     );
   }
 
@@ -4357,11 +4357,11 @@ class StorageServiceV1UploadFileRequest {
     if (file != null) json['file'] = file;
     if (mime != null) json['mime'] = mime;
     if (presign != null) json['presign'] = presign!.toJson();
-    if (size != null) json['size'] = size.toString();
+    if (size != null) json['size'] = size;
     if (sourceFileName != null) json['sourceFileName'] = sourceFileName;
     if (storageObject != null) json['storageObject'] = storageObject!.toJson();
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
-    if (userId != null) json['userId'] = userId.toString();
+    if (tenantId != null) json['tenantId'] = tenantId;
+    if (userId != null) json['userId'] = userId;
     return json;
   }
 
@@ -4401,11 +4401,11 @@ class StorageServiceV1UploadFileRequest {
     String? file,
     String? mime,
     StorageServiceV1PresignOption? presign,
-    int? size,
+    String? size,
     String? sourceFileName,
     StorageServiceV1StorageObject? storageObject,
-    int? tenantId,
-    int? userId,
+    String? tenantId,
+    String? userId,
   }) {
     return StorageServiceV1UploadFileRequest(
       file: file ?? this.file,
@@ -4455,17 +4455,17 @@ class StorageServiceV1UploadFileRequest {
     // field 6: size
     final f6 = size;
     if (f6 != null) {
-      w.writeInt64(6, f6);
+      w.writeInt64(6, int.parse(f6));
     }
     // field 10: tenantId
     final f10 = tenantId;
     if (f10 != null) {
-      w.writeInt64(10, f10);
+      w.writeInt64(10, int.parse(f10));
     }
     // field 11: userId
     final f11 = userId;
     if (f11 != null) {
-      w.writeInt64(11, f11);
+      w.writeInt64(11, int.parse(f11));
     }
   }
 
@@ -4504,17 +4504,17 @@ class StorageServiceV1UploadFileRequest {
         }
         // field 6: size
         case 6: {
-          m.size = r.readInt64();
+          m.size = r.readInt64().toString();
           break;
         }
         // field 10: tenantId
         case 10: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 11: userId
         case 11: {
-          m.userId = r.readInt64();
+          m.userId = r.readInt64().toString();
           break;
         }
         default: {
@@ -4648,7 +4648,7 @@ class StorageServiceV1PresignOption {
 }
 
 class StorageServiceV1UploadFileResponse {
-  int? fileId;
+  String? fileId;
   String? objectName;
   String? presignedUrl;
 
@@ -4660,7 +4660,7 @@ class StorageServiceV1UploadFileResponse {
 
   factory StorageServiceV1UploadFileResponse.fromJson(Map<String, dynamic> json) {
     return StorageServiceV1UploadFileResponse(
-      fileId: json['fileId'] != null ? int.parse(json['fileId'].toString()) : null,
+      fileId: json['fileId'] != null ? json['fileId'].toString() : null,
       objectName: json['objectName'] as String?,
       presignedUrl: json['presignedUrl'] as String?,
     );
@@ -4668,7 +4668,7 @@ class StorageServiceV1UploadFileResponse {
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (fileId != null) json['fileId'] = fileId.toString();
+    if (fileId != null) json['fileId'] = fileId;
     if (objectName != null) json['objectName'] = objectName;
     if (presignedUrl != null) json['presignedUrl'] = presignedUrl;
     return json;
@@ -4697,7 +4697,7 @@ class StorageServiceV1UploadFileResponse {
   ]);
 
   StorageServiceV1UploadFileResponse copyWith({
-    int? fileId,
+    String? fileId,
     String? objectName,
     String? presignedUrl,
   }) {
@@ -4729,7 +4729,7 @@ class StorageServiceV1UploadFileResponse {
     // field 3: fileId
     final f3 = fileId;
     if (f3 != null) {
-      w.writeInt64(3, f3);
+      w.writeInt64(3, int.parse(f3));
     }
   }
 
@@ -4753,7 +4753,7 @@ class StorageServiceV1UploadFileResponse {
         }
         // field 3: fileId
         case 3: {
-          m.fileId = r.readInt64();
+          m.fileId = r.readInt64().toString();
           break;
         }
         default: {
@@ -4879,7 +4879,7 @@ class Internal_messageServiceV1ListMyMessagesRequest {
 /// 查询站内信消息列表 - 回应
 class Internal_messageServiceV1ListInternalMessageResponse {
   List<Internal_messageServiceV1InternalMessage>? items;
-  int? total;
+  String? total;
 
   Internal_messageServiceV1ListInternalMessageResponse({
     this.items,
@@ -4889,14 +4889,14 @@ class Internal_messageServiceV1ListInternalMessageResponse {
   factory Internal_messageServiceV1ListInternalMessageResponse.fromJson(Map<String, dynamic> json) {
     return Internal_messageServiceV1ListInternalMessageResponse(
       items: (json['items'] as List<dynamic>?)?.map((e) => Internal_messageServiceV1InternalMessage.fromJson(e as Map<String, dynamic>)).toList(),
-      total: json['total'] != null ? int.parse(json['total'].toString()) : null,
+      total: json['total'] != null ? json['total'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (total != null) json['total'] = total.toString();
+    if (total != null) json['total'] = total;
     return json;
   }
 
@@ -4922,7 +4922,7 @@ class Internal_messageServiceV1ListInternalMessageResponse {
 
   Internal_messageServiceV1ListInternalMessageResponse copyWith({
     List<Internal_messageServiceV1InternalMessage>? items,
-    int? total,
+    String? total,
   }) {
     return Internal_messageServiceV1ListInternalMessageResponse(
       items: items ?? this.items,
@@ -4946,7 +4946,7 @@ class Internal_messageServiceV1ListInternalMessageResponse {
     // field 2: total
     final f2 = total;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -4965,7 +4965,7 @@ class Internal_messageServiceV1ListInternalMessageResponse {
         }
         // field 2: total
         case 2: {
-          m.total = r.readInt64();
+          m.total = r.readInt64().toString();
           break;
         }
         default: {
@@ -4980,25 +4980,25 @@ class Internal_messageServiceV1ListInternalMessageResponse {
 
 /// 站内信消息
 class Internal_messageServiceV1InternalMessage {
-  int? categoryId;
+  String? categoryId;
   String? categoryName;
   String? content;
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   String? deletedAt;
-  int? deletedBy;
+  String? deletedBy;
   ///
   /// Behaviors: OPTIONAL
-  int? id;
-  int? senderId;
+  String? id;
+  String? senderId;
   String? senderName;
   Internal_messageServiceV1InternalMessage$Status? status;
-  int? tenantId;
+  String? tenantId;
   String? tenantName;
   String? title;
   Internal_messageServiceV1InternalMessage$Type? type;
   String? updatedAt;
-  int? updatedBy;
+  String? updatedBy;
 
   Internal_messageServiceV1InternalMessage({
     this.categoryId,
@@ -5022,45 +5022,45 @@ class Internal_messageServiceV1InternalMessage {
 
   factory Internal_messageServiceV1InternalMessage.fromJson(Map<String, dynamic> json) {
     return Internal_messageServiceV1InternalMessage(
-      categoryId: json['categoryId'] != null ? int.parse(json['categoryId'].toString()) : null,
+      categoryId: json['categoryId'] != null ? json['categoryId'].toString() : null,
       categoryName: json['categoryName'] as String?,
       content: json['content'] as String?,
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       deletedAt: json['deletedAt'] as String?,
-      deletedBy: json['deletedBy'] != null ? int.parse(json['deletedBy'].toString()) : null,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      senderId: json['senderId'] != null ? int.parse(json['senderId'].toString()) : null,
+      deletedBy: json['deletedBy'] != null ? json['deletedBy'].toString() : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      senderId: json['senderId'] != null ? json['senderId'].toString() : null,
       senderName: json['senderName'] as String?,
       status: json['status'] != null ? Internal_messageServiceV1InternalMessage$Status.fromString(json['status'] as String) : null,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       tenantName: json['tenantName'] as String?,
       title: json['title'] as String?,
       type: json['type'] != null ? Internal_messageServiceV1InternalMessage$Type.fromString(json['type'] as String) : null,
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (categoryId != null) json['categoryId'] = categoryId.toString();
+    if (categoryId != null) json['categoryId'] = categoryId;
     if (categoryName != null) json['categoryName'] = categoryName;
     if (content != null) json['content'] = content;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (deletedAt != null) json['deletedAt'] = deletedAt;
-    if (deletedBy != null) json['deletedBy'] = deletedBy.toString();
-    if (id != null) json['id'] = id.toString();
-    if (senderId != null) json['senderId'] = senderId.toString();
+    if (deletedBy != null) json['deletedBy'] = deletedBy;
+    if (id != null) json['id'] = id;
+    if (senderId != null) json['senderId'] = senderId;
     if (senderName != null) json['senderName'] = senderName;
     if (status != null) json['status'] = status!.value;
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (tenantName != null) json['tenantName'] = tenantName;
     if (title != null) json['title'] = title;
     if (type != null) json['type'] = type!.value;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
     return json;
   }
 
@@ -5115,23 +5115,23 @@ class Internal_messageServiceV1InternalMessage {
   ]);
 
   Internal_messageServiceV1InternalMessage copyWith({
-    int? categoryId,
+    String? categoryId,
     String? categoryName,
     String? content,
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     String? deletedAt,
-    int? deletedBy,
-    int? id,
-    int? senderId,
+    String? deletedBy,
+    String? id,
+    String? senderId,
     String? senderName,
     Internal_messageServiceV1InternalMessage$Status? status,
-    int? tenantId,
+    String? tenantId,
     String? tenantName,
     String? title,
     Internal_messageServiceV1InternalMessage$Type? type,
     String? updatedAt,
-    int? updatedBy,
+    String? updatedBy,
   }) {
     return Internal_messageServiceV1InternalMessage(
       categoryId: categoryId ?? this.categoryId,
@@ -5165,7 +5165,7 @@ class Internal_messageServiceV1InternalMessage {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: title
     final f2 = title;
@@ -5190,7 +5190,7 @@ class Internal_messageServiceV1InternalMessage {
     // field 6: senderId
     final f6 = senderId;
     if (f6 != null) {
-      w.writeInt64(6, f6);
+      w.writeInt64(6, int.parse(f6));
     }
     // field 7: senderName
     final f7 = senderName;
@@ -5200,7 +5200,7 @@ class Internal_messageServiceV1InternalMessage {
     // field 8: categoryId
     final f8 = categoryId;
     if (f8 != null) {
-      w.writeInt64(8, f8);
+      w.writeInt64(8, int.parse(f8));
     }
     // field 9: categoryName
     final f9 = categoryName;
@@ -5210,7 +5210,7 @@ class Internal_messageServiceV1InternalMessage {
     // field 40: tenantId
     final f40 = tenantId;
     if (f40 != null) {
-      w.writeInt64(40, f40);
+      w.writeInt64(40, int.parse(f40));
     }
     // field 41: tenantName
     final f41 = tenantName;
@@ -5220,17 +5220,17 @@ class Internal_messageServiceV1InternalMessage {
     // field 100: createdBy
     final f100 = createdBy;
     if (f100 != null) {
-      w.writeInt64(100, f100);
+      w.writeInt64(100, int.parse(f100));
     }
     // field 101: updatedBy
     final f101 = updatedBy;
     if (f101 != null) {
-      w.writeInt64(101, f101);
+      w.writeInt64(101, int.parse(f101));
     }
     // field 102: deletedBy
     final f102 = deletedBy;
     if (f102 != null) {
-      w.writeInt64(102, f102);
+      w.writeInt64(102, int.parse(f102));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -5259,7 +5259,7 @@ class Internal_messageServiceV1InternalMessage {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: title
@@ -5284,7 +5284,7 @@ class Internal_messageServiceV1InternalMessage {
         }
         // field 6: senderId
         case 6: {
-          m.senderId = r.readInt64();
+          m.senderId = r.readInt64().toString();
           break;
         }
         // field 7: senderName
@@ -5294,7 +5294,7 @@ class Internal_messageServiceV1InternalMessage {
         }
         // field 8: categoryId
         case 8: {
-          m.categoryId = r.readInt64();
+          m.categoryId = r.readInt64().toString();
           break;
         }
         // field 9: categoryName
@@ -5304,7 +5304,7 @@ class Internal_messageServiceV1InternalMessage {
         }
         // field 40: tenantId
         case 40: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 41: tenantName
@@ -5314,17 +5314,17 @@ class Internal_messageServiceV1InternalMessage {
         }
         // field 100: createdBy
         case 100: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 101: updatedBy
         case 101: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 102: deletedBy
         case 102: {
-          m.deletedBy = r.readInt64();
+          m.deletedBy = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -5530,7 +5530,7 @@ class LeaveServiceClient {
 class OaServiceV1SubmitLeaveApplicationRequest {
   String? endDate;
   OaServiceV1HalfOfDay? endHalf;
-  int? leaveTypeId;
+  String? leaveTypeId;
   String? reason;
   String? startDate;
   OaServiceV1HalfOfDay? startHalf;
@@ -5548,7 +5548,7 @@ class OaServiceV1SubmitLeaveApplicationRequest {
     return OaServiceV1SubmitLeaveApplicationRequest(
       endDate: json['endDate'] as String?,
       endHalf: json['endHalf'] != null ? OaServiceV1HalfOfDay.fromString(json['endHalf'] as String) : null,
-      leaveTypeId: json['leaveTypeId'] != null ? int.parse(json['leaveTypeId'].toString()) : null,
+      leaveTypeId: json['leaveTypeId'] != null ? json['leaveTypeId'].toString() : null,
       reason: json['reason'] as String?,
       startDate: json['startDate'] as String?,
       startHalf: json['startHalf'] != null ? OaServiceV1HalfOfDay.fromString(json['startHalf'] as String) : null,
@@ -5559,7 +5559,7 @@ class OaServiceV1SubmitLeaveApplicationRequest {
     final json = <String, dynamic>{};
     if (endDate != null) json['endDate'] = endDate;
     if (endHalf != null) json['endHalf'] = endHalf!.value;
-    if (leaveTypeId != null) json['leaveTypeId'] = leaveTypeId.toString();
+    if (leaveTypeId != null) json['leaveTypeId'] = leaveTypeId;
     if (reason != null) json['reason'] = reason;
     if (startDate != null) json['startDate'] = startDate;
     if (startHalf != null) json['startHalf'] = startHalf!.value;
@@ -5597,7 +5597,7 @@ class OaServiceV1SubmitLeaveApplicationRequest {
   OaServiceV1SubmitLeaveApplicationRequest copyWith({
     String? endDate,
     OaServiceV1HalfOfDay? endHalf,
-    int? leaveTypeId,
+    String? leaveTypeId,
     String? reason,
     String? startDate,
     OaServiceV1HalfOfDay? startHalf,
@@ -5623,7 +5623,7 @@ class OaServiceV1SubmitLeaveApplicationRequest {
     // field 1: leaveTypeId
     final f1 = leaveTypeId;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: startDate
     final f2 = startDate;
@@ -5662,7 +5662,7 @@ class OaServiceV1SubmitLeaveApplicationRequest {
       switch (r.fieldNumber) {
         // field 1: leaveTypeId
         case 1: {
-          m.leaveTypeId = r.readInt64();
+          m.leaveTypeId = r.readInt64().toString();
           break;
         }
         // field 2: startDate
@@ -5720,8 +5720,8 @@ enum OaServiceV1HalfOfDay {
 
 /// 提交请假申请 - 回应
 class OaServiceV1SubmitLeaveApplicationResponse {
-  int? id;
-  int? instanceId;
+  String? id;
+  String? instanceId;
 
   OaServiceV1SubmitLeaveApplicationResponse({
     this.id,
@@ -5730,15 +5730,15 @@ class OaServiceV1SubmitLeaveApplicationResponse {
 
   factory OaServiceV1SubmitLeaveApplicationResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1SubmitLeaveApplicationResponse(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (id != null) json['id'] = id;
+    if (instanceId != null) json['instanceId'] = instanceId;
     return json;
   }
 
@@ -5763,8 +5763,8 @@ class OaServiceV1SubmitLeaveApplicationResponse {
   ]);
 
   OaServiceV1SubmitLeaveApplicationResponse copyWith({
-    int? id,
-    int? instanceId,
+    String? id,
+    String? instanceId,
   }) {
     return OaServiceV1SubmitLeaveApplicationResponse(
       id: id ?? this.id,
@@ -5783,12 +5783,12 @@ class OaServiceV1SubmitLeaveApplicationResponse {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: instanceId
     final f2 = instanceId;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -5802,12 +5802,12 @@ class OaServiceV1SubmitLeaveApplicationResponse {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: instanceId
         case 2: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         default: {
@@ -5825,7 +5825,7 @@ class OaServiceV1ListLeaveApplicationsRequest {
   int? page;
   int? pageSize;
   OaServiceV1LeaveApplication$LeaveStatus? status;
-  int? userId;
+  String? userId;
 
   OaServiceV1ListLeaveApplicationsRequest({
     this.page,
@@ -5839,7 +5839,7 @@ class OaServiceV1ListLeaveApplicationsRequest {
       page: json['page'] as int?,
       pageSize: json['pageSize'] as int?,
       status: json['status'] != null ? OaServiceV1LeaveApplication$LeaveStatus.fromString(json['status'] as String) : null,
-      userId: json['userId'] != null ? int.parse(json['userId'].toString()) : null,
+      userId: json['userId'] != null ? json['userId'].toString() : null,
     );
   }
 
@@ -5848,7 +5848,7 @@ class OaServiceV1ListLeaveApplicationsRequest {
     if (page != null) json['page'] = page;
     if (pageSize != null) json['pageSize'] = pageSize;
     if (status != null) json['status'] = status!.value;
-    if (userId != null) json['userId'] = userId.toString();
+    if (userId != null) json['userId'] = userId;
     return json;
   }
 
@@ -5880,7 +5880,7 @@ class OaServiceV1ListLeaveApplicationsRequest {
     int? page,
     int? pageSize,
     OaServiceV1LeaveApplication$LeaveStatus? status,
-    int? userId,
+    String? userId,
   }) {
     return OaServiceV1ListLeaveApplicationsRequest(
       page: page ?? this.page,
@@ -5901,7 +5901,7 @@ class OaServiceV1ListLeaveApplicationsRequest {
     // field 1: userId
     final f1 = userId;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: status
     final f2 = status;
@@ -5930,7 +5930,7 @@ class OaServiceV1ListLeaveApplicationsRequest {
       switch (r.fieldNumber) {
         // field 1: userId
         case 1: {
-          m.userId = r.readInt64();
+          m.userId = r.readInt64().toString();
           break;
         }
         // field 2: status
@@ -5981,7 +5981,7 @@ enum OaServiceV1LeaveApplication$LeaveStatus {
 /// 查询请假申请 - 回应
 class OaServiceV1ListLeaveApplicationsResponse {
   List<OaServiceV1LeaveApplication>? items;
-  int? total;
+  String? total;
 
   OaServiceV1ListLeaveApplicationsResponse({
     this.items,
@@ -5991,14 +5991,14 @@ class OaServiceV1ListLeaveApplicationsResponse {
   factory OaServiceV1ListLeaveApplicationsResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1ListLeaveApplicationsResponse(
       items: (json['items'] as List<dynamic>?)?.map((e) => OaServiceV1LeaveApplication.fromJson(e as Map<String, dynamic>)).toList(),
-      total: json['total'] != null ? int.parse(json['total'].toString()) : null,
+      total: json['total'] != null ? json['total'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (total != null) json['total'] = total.toString();
+    if (total != null) json['total'] = total;
     return json;
   }
 
@@ -6024,7 +6024,7 @@ class OaServiceV1ListLeaveApplicationsResponse {
 
   OaServiceV1ListLeaveApplicationsResponse copyWith({
     List<OaServiceV1LeaveApplication>? items,
-    int? total,
+    String? total,
   }) {
     return OaServiceV1ListLeaveApplicationsResponse(
       items: items ?? this.items,
@@ -6048,7 +6048,7 @@ class OaServiceV1ListLeaveApplicationsResponse {
     // field 2: total
     final f2 = total;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -6067,7 +6067,7 @@ class OaServiceV1ListLeaveApplicationsResponse {
         }
         // field 2: total
         case 2: {
-          m.total = r.readInt64();
+          m.total = r.readInt64().toString();
           break;
         }
         default: {
@@ -6084,25 +6084,25 @@ class OaServiceV1ListLeaveApplicationsResponse {
 class OaServiceV1LeaveApplication {
   String? applicantName;
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   double? days;
   String? deletedAt;
-  int? deletedBy;
+  String? deletedBy;
   String? endDate;
   OaServiceV1HalfOfDay? endHalf;
   ///
   /// Behaviors: OPTIONAL
-  int? id;
-  int? instanceId;
+  String? id;
+  String? instanceId;
   OaServiceV1LeaveApplication$LeaveStatus? leaveStatus;
-  int? leaveTypeId;
+  String? leaveTypeId;
   String? leaveTypeName;
   String? reason;
   String? startDate;
   OaServiceV1HalfOfDay? startHalf;
-  int? tenantId;
+  String? tenantId;
   String? updatedAt;
-  int? updatedBy;
+  String? updatedBy;
 
   OaServiceV1LeaveApplication({
     this.applicantName,
@@ -6130,23 +6130,23 @@ class OaServiceV1LeaveApplication {
     return OaServiceV1LeaveApplication(
       applicantName: json['applicantName'] as String?,
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       days: (json['days'] as num?)?.toDouble(),
       deletedAt: json['deletedAt'] as String?,
-      deletedBy: json['deletedBy'] != null ? int.parse(json['deletedBy'].toString()) : null,
+      deletedBy: json['deletedBy'] != null ? json['deletedBy'].toString() : null,
       endDate: json['endDate'] as String?,
       endHalf: json['endHalf'] != null ? OaServiceV1HalfOfDay.fromString(json['endHalf'] as String) : null,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
       leaveStatus: json['leaveStatus'] != null ? OaServiceV1LeaveApplication$LeaveStatus.fromString(json['leaveStatus'] as String) : null,
-      leaveTypeId: json['leaveTypeId'] != null ? int.parse(json['leaveTypeId'].toString()) : null,
+      leaveTypeId: json['leaveTypeId'] != null ? json['leaveTypeId'].toString() : null,
       leaveTypeName: json['leaveTypeName'] as String?,
       reason: json['reason'] as String?,
       startDate: json['startDate'] as String?,
       startHalf: json['startHalf'] != null ? OaServiceV1HalfOfDay.fromString(json['startHalf'] as String) : null,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
     );
   }
 
@@ -6154,23 +6154,23 @@ class OaServiceV1LeaveApplication {
     final json = <String, dynamic>{};
     if (applicantName != null) json['applicantName'] = applicantName;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (days != null) json['days'] = days;
     if (deletedAt != null) json['deletedAt'] = deletedAt;
-    if (deletedBy != null) json['deletedBy'] = deletedBy.toString();
+    if (deletedBy != null) json['deletedBy'] = deletedBy;
     if (endDate != null) json['endDate'] = endDate;
     if (endHalf != null) json['endHalf'] = endHalf!.value;
-    if (id != null) json['id'] = id.toString();
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (id != null) json['id'] = id;
+    if (instanceId != null) json['instanceId'] = instanceId;
     if (leaveStatus != null) json['leaveStatus'] = leaveStatus!.value;
-    if (leaveTypeId != null) json['leaveTypeId'] = leaveTypeId.toString();
+    if (leaveTypeId != null) json['leaveTypeId'] = leaveTypeId;
     if (leaveTypeName != null) json['leaveTypeName'] = leaveTypeName;
     if (reason != null) json['reason'] = reason;
     if (startDate != null) json['startDate'] = startDate;
     if (startHalf != null) json['startHalf'] = startHalf!.value;
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
     return json;
   }
 
@@ -6231,23 +6231,23 @@ class OaServiceV1LeaveApplication {
   OaServiceV1LeaveApplication copyWith({
     String? applicantName,
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     double? days,
     String? deletedAt,
-    int? deletedBy,
+    String? deletedBy,
     String? endDate,
     OaServiceV1HalfOfDay? endHalf,
-    int? id,
-    int? instanceId,
+    String? id,
+    String? instanceId,
     OaServiceV1LeaveApplication$LeaveStatus? leaveStatus,
-    int? leaveTypeId,
+    String? leaveTypeId,
     String? leaveTypeName,
     String? reason,
     String? startDate,
     OaServiceV1HalfOfDay? startHalf,
-    int? tenantId,
+    String? tenantId,
     String? updatedAt,
-    int? updatedBy,
+    String? updatedBy,
   }) {
     return OaServiceV1LeaveApplication(
       applicantName: applicantName ?? this.applicantName,
@@ -6283,12 +6283,12 @@ class OaServiceV1LeaveApplication {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: leaveTypeId
     final f2 = leaveTypeId;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
     // field 3: leaveTypeName
     final f3 = leaveTypeName;
@@ -6323,7 +6323,7 @@ class OaServiceV1LeaveApplication {
     // field 9: instanceId
     final f9 = instanceId;
     if (f9 != null) {
-      w.writeInt64(9, f9);
+      w.writeInt64(9, int.parse(f9));
     }
     // field 10: applicantName
     final f10 = applicantName;
@@ -6343,22 +6343,22 @@ class OaServiceV1LeaveApplication {
     // field 40: tenantId
     final f40 = tenantId;
     if (f40 != null) {
-      w.writeInt64(40, f40);
+      w.writeInt64(40, int.parse(f40));
     }
     // field 100: createdBy
     final f100 = createdBy;
     if (f100 != null) {
-      w.writeInt64(100, f100);
+      w.writeInt64(100, int.parse(f100));
     }
     // field 101: updatedBy
     final f101 = updatedBy;
     if (f101 != null) {
-      w.writeInt64(101, f101);
+      w.writeInt64(101, int.parse(f101));
     }
     // field 102: deletedBy
     final f102 = deletedBy;
     if (f102 != null) {
-      w.writeInt64(102, f102);
+      w.writeInt64(102, int.parse(f102));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -6387,12 +6387,12 @@ class OaServiceV1LeaveApplication {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: leaveTypeId
         case 2: {
-          m.leaveTypeId = r.readInt64();
+          m.leaveTypeId = r.readInt64().toString();
           break;
         }
         // field 3: leaveTypeName
@@ -6427,7 +6427,7 @@ class OaServiceV1LeaveApplication {
         }
         // field 9: instanceId
         case 9: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         // field 10: applicantName
@@ -6447,22 +6447,22 @@ class OaServiceV1LeaveApplication {
         }
         // field 40: tenantId
         case 40: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 100: createdBy
         case 100: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 101: updatedBy
         case 101: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 102: deletedBy
         case 102: {
-          m.deletedBy = r.readInt64();
+          m.deletedBy = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -6492,7 +6492,7 @@ class OaServiceV1LeaveApplication {
 
 /// 查询请假申请详情 - 请求
 class OaServiceV1GetLeaveApplicationRequest {
-  int? id;
+  String? id;
 
   OaServiceV1GetLeaveApplicationRequest({
     this.id,
@@ -6500,13 +6500,13 @@ class OaServiceV1GetLeaveApplicationRequest {
 
   factory OaServiceV1GetLeaveApplicationRequest.fromJson(Map<String, dynamic> json) {
     return OaServiceV1GetLeaveApplicationRequest(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
+    if (id != null) json['id'] = id;
     return json;
   }
 
@@ -6529,7 +6529,7 @@ class OaServiceV1GetLeaveApplicationRequest {
   ]);
 
   OaServiceV1GetLeaveApplicationRequest copyWith({
-    int? id,
+    String? id,
   }) {
     return OaServiceV1GetLeaveApplicationRequest(
       id: id ?? this.id,
@@ -6547,7 +6547,7 @@ class OaServiceV1GetLeaveApplicationRequest {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
   }
 
@@ -6561,7 +6561,7 @@ class OaServiceV1GetLeaveApplicationRequest {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         default: {
@@ -6589,7 +6589,7 @@ class PaginationPagingRequest {
   /// 是否不分页，如果为true，则page和pageSize参数无效。
   bool? noPaging;
   /// 跳过的记录数（从0开始，默认0）
-  int? offset;
+  String? offset;
   /// 排序条件
   String? orderBy;
   /// 当前页码（从1开始，默认1）
@@ -6625,7 +6625,7 @@ class PaginationPagingRequest {
       filterExpr: json['filterExpr'] != null ? PaginationFilterExpr.fromJson(json['filterExpr'] as Map<String, dynamic>) : null,
       limit: json['limit'] as int?,
       noPaging: json['noPaging'] as bool?,
-      offset: json['offset'] != null ? int.parse(json['offset'].toString()) : null,
+      offset: json['offset'] != null ? json['offset'].toString() : null,
       orderBy: json['orderBy'] as String?,
       page: json['page'] as int?,
       pageSize: json['pageSize'] as int?,
@@ -6642,7 +6642,7 @@ class PaginationPagingRequest {
     if (filterExpr != null) json['filterExpr'] = filterExpr!.toJson();
     if (limit != null) json['limit'] = limit;
     if (noPaging != null) json['noPaging'] = noPaging;
-    if (offset != null) json['offset'] = offset.toString();
+    if (offset != null) json['offset'] = offset;
     if (orderBy != null) json['orderBy'] = orderBy;
     if (page != null) json['page'] = page;
     if (pageSize != null) json['pageSize'] = pageSize;
@@ -6698,7 +6698,7 @@ class PaginationPagingRequest {
     PaginationFilterExpr? filterExpr,
     int? limit,
     bool? noPaging,
-    int? offset,
+    String? offset,
     String? orderBy,
     int? page,
     int? pageSize,
@@ -6743,7 +6743,7 @@ class PaginationPagingRequest {
     // field 3: offset
     final f3 = offset;
     if (f3 != null) {
-      w.writeUint64(3, f3);
+      w.writeUint64(3, int.parse(f3));
     }
     // field 4: limit
     final f4 = limit;
@@ -6812,7 +6812,7 @@ class PaginationPagingRequest {
         }
         // field 3: offset
         case 3: {
-          m.offset = r.readUint64();
+          m.offset = r.readUint64().toString();
           break;
         }
         // field 4: limit
@@ -7421,7 +7421,7 @@ enum PaginationSorting$Direction {
 /// 查询请假类型列表 - 回应
 class OaServiceV1ListLeaveTypesResponse {
   List<OaServiceV1LeaveType>? items;
-  int? total;
+  String? total;
 
   OaServiceV1ListLeaveTypesResponse({
     this.items,
@@ -7431,14 +7431,14 @@ class OaServiceV1ListLeaveTypesResponse {
   factory OaServiceV1ListLeaveTypesResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1ListLeaveTypesResponse(
       items: (json['items'] as List<dynamic>?)?.map((e) => OaServiceV1LeaveType.fromJson(e as Map<String, dynamic>)).toList(),
-      total: json['total'] != null ? int.parse(json['total'].toString()) : null,
+      total: json['total'] != null ? json['total'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (total != null) json['total'] = total.toString();
+    if (total != null) json['total'] = total;
     return json;
   }
 
@@ -7464,7 +7464,7 @@ class OaServiceV1ListLeaveTypesResponse {
 
   OaServiceV1ListLeaveTypesResponse copyWith({
     List<OaServiceV1LeaveType>? items,
-    int? total,
+    String? total,
   }) {
     return OaServiceV1ListLeaveTypesResponse(
       items: items ?? this.items,
@@ -7488,7 +7488,7 @@ class OaServiceV1ListLeaveTypesResponse {
     // field 2: total
     final f2 = total;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -7507,7 +7507,7 @@ class OaServiceV1ListLeaveTypesResponse {
         }
         // field 2: total
         case 2: {
-          m.total = r.readInt64();
+          m.total = r.readInt64().toString();
           break;
         }
         default: {
@@ -7522,20 +7522,22 @@ class OaServiceV1ListLeaveTypesResponse {
 
 /// 请假类型（年假/病假/事假等，租户内 code 唯一）
 class OaServiceV1LeaveType {
+  double? carryoverDays;
   String? code;
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   String? deletedAt;
-  int? deletedBy;
+  String? deletedBy;
   ///
   /// Behaviors: OPTIONAL
-  int? id;
+  String? id;
   String? name;
-  int? tenantId;
+  String? tenantId;
   String? updatedAt;
-  int? updatedBy;
+  String? updatedBy;
 
   OaServiceV1LeaveType({
+    this.carryoverDays,
     this.code,
     this.createdAt,
     this.createdBy,
@@ -7550,37 +7552,39 @@ class OaServiceV1LeaveType {
 
   factory OaServiceV1LeaveType.fromJson(Map<String, dynamic> json) {
     return OaServiceV1LeaveType(
+      carryoverDays: (json['carryoverDays'] as num?)?.toDouble(),
       code: json['code'] as String?,
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       deletedAt: json['deletedAt'] as String?,
-      deletedBy: json['deletedBy'] != null ? int.parse(json['deletedBy'].toString()) : null,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      deletedBy: json['deletedBy'] != null ? json['deletedBy'].toString() : null,
+      id: json['id'] != null ? json['id'].toString() : null,
       name: json['name'] as String?,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+    if (carryoverDays != null) json['carryoverDays'] = carryoverDays;
     if (code != null) json['code'] = code;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (deletedAt != null) json['deletedAt'] = deletedAt;
-    if (deletedBy != null) json['deletedBy'] = deletedBy.toString();
-    if (id != null) json['id'] = id.toString();
+    if (deletedBy != null) json['deletedBy'] = deletedBy;
+    if (id != null) json['id'] = id;
     if (name != null) json['name'] = name;
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
     return json;
   }
 
   @override
   String toString() {
-    return 'OaServiceV1LeaveType(code: $code, createdAt: $createdAt, createdBy: $createdBy, deletedAt: $deletedAt, deletedBy: $deletedBy, id: $id, name: $name, tenantId: $tenantId, updatedAt: $updatedAt, updatedBy: $updatedBy)';
+    return 'OaServiceV1LeaveType(carryoverDays: $carryoverDays, code: $code, createdAt: $createdAt, createdBy: $createdBy, deletedAt: $deletedAt, deletedBy: $deletedBy, id: $id, name: $name, tenantId: $tenantId, updatedAt: $updatedAt, updatedBy: $updatedBy)';
   }
 
   @override
@@ -7588,6 +7592,7 @@ class OaServiceV1LeaveType {
     identical(this, other) ||
     other is OaServiceV1LeaveType &&
       runtimeType == other.runtimeType
+      && carryoverDays == other.carryoverDays
       && code == other.code
       && createdAt == other.createdAt
       && createdBy == other.createdBy
@@ -7602,6 +7607,7 @@ class OaServiceV1LeaveType {
 
   @override
   int get hashCode => Object.hashAll([
+    carryoverDays,
     code,
     createdAt,
     createdBy,
@@ -7615,18 +7621,20 @@ class OaServiceV1LeaveType {
   ]);
 
   OaServiceV1LeaveType copyWith({
+    double? carryoverDays,
     String? code,
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     String? deletedAt,
-    int? deletedBy,
-    int? id,
+    String? deletedBy,
+    String? id,
     String? name,
-    int? tenantId,
+    String? tenantId,
     String? updatedAt,
-    int? updatedBy,
+    String? updatedBy,
   }) {
     return OaServiceV1LeaveType(
+      carryoverDays: carryoverDays ?? this.carryoverDays,
       code: code ?? this.code,
       createdAt: createdAt ?? this.createdAt,
       createdBy: createdBy ?? this.createdBy,
@@ -7651,7 +7659,7 @@ class OaServiceV1LeaveType {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: code
     final f2 = code;
@@ -7663,25 +7671,30 @@ class OaServiceV1LeaveType {
     if (f3 != null) {
       w.writeString(3, f3);
     }
+    // field 4: carryoverDays
+    final f4 = carryoverDays;
+    if (f4 != null) {
+      w.writeDouble(4, f4);
+    }
     // field 40: tenantId
     final f40 = tenantId;
     if (f40 != null) {
-      w.writeInt64(40, f40);
+      w.writeInt64(40, int.parse(f40));
     }
     // field 100: createdBy
     final f100 = createdBy;
     if (f100 != null) {
-      w.writeInt64(100, f100);
+      w.writeInt64(100, int.parse(f100));
     }
     // field 101: updatedBy
     final f101 = updatedBy;
     if (f101 != null) {
-      w.writeInt64(101, f101);
+      w.writeInt64(101, int.parse(f101));
     }
     // field 102: deletedBy
     final f102 = deletedBy;
     if (f102 != null) {
-      w.writeInt64(102, f102);
+      w.writeInt64(102, int.parse(f102));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -7710,7 +7723,7 @@ class OaServiceV1LeaveType {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: code
@@ -7723,24 +7736,29 @@ class OaServiceV1LeaveType {
           m.name = r.readString();
           break;
         }
+        // field 4: carryoverDays
+        case 4: {
+          m.carryoverDays = r.readDouble();
+          break;
+        }
         // field 40: tenantId
         case 40: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 100: createdBy
         case 100: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 101: updatedBy
         case 101: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 102: deletedBy
         case 102: {
-          m.deletedBy = r.readInt64();
+          m.deletedBy = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -7772,7 +7790,7 @@ class OaServiceV1LeaveType {
 class OaServiceV1ListLeaveBalancesRequest {
   int? page;
   int? pageSize;
-  int? userId;
+  String? userId;
   int? year;
 
   OaServiceV1ListLeaveBalancesRequest({
@@ -7786,7 +7804,7 @@ class OaServiceV1ListLeaveBalancesRequest {
     return OaServiceV1ListLeaveBalancesRequest(
       page: json['page'] as int?,
       pageSize: json['pageSize'] as int?,
-      userId: json['userId'] != null ? int.parse(json['userId'].toString()) : null,
+      userId: json['userId'] != null ? json['userId'].toString() : null,
       year: json['year'] as int?,
     );
   }
@@ -7795,7 +7813,7 @@ class OaServiceV1ListLeaveBalancesRequest {
     final json = <String, dynamic>{};
     if (page != null) json['page'] = page;
     if (pageSize != null) json['pageSize'] = pageSize;
-    if (userId != null) json['userId'] = userId.toString();
+    if (userId != null) json['userId'] = userId;
     if (year != null) json['year'] = year;
     return json;
   }
@@ -7827,7 +7845,7 @@ class OaServiceV1ListLeaveBalancesRequest {
   OaServiceV1ListLeaveBalancesRequest copyWith({
     int? page,
     int? pageSize,
-    int? userId,
+    String? userId,
     int? year,
   }) {
     return OaServiceV1ListLeaveBalancesRequest(
@@ -7849,7 +7867,7 @@ class OaServiceV1ListLeaveBalancesRequest {
     // field 1: userId
     final f1 = userId;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: year
     final f2 = year;
@@ -7878,7 +7896,7 @@ class OaServiceV1ListLeaveBalancesRequest {
       switch (r.fieldNumber) {
         // field 1: userId
         case 1: {
-          m.userId = r.readInt64();
+          m.userId = r.readInt64().toString();
           break;
         }
         // field 2: year
@@ -7909,7 +7927,7 @@ class OaServiceV1ListLeaveBalancesRequest {
 /// 查询额度 - 回应
 class OaServiceV1ListLeaveBalancesResponse {
   List<OaServiceV1LeaveBalance>? items;
-  int? total;
+  String? total;
 
   OaServiceV1ListLeaveBalancesResponse({
     this.items,
@@ -7919,14 +7937,14 @@ class OaServiceV1ListLeaveBalancesResponse {
   factory OaServiceV1ListLeaveBalancesResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1ListLeaveBalancesResponse(
       items: (json['items'] as List<dynamic>?)?.map((e) => OaServiceV1LeaveBalance.fromJson(e as Map<String, dynamic>)).toList(),
-      total: json['total'] != null ? int.parse(json['total'].toString()) : null,
+      total: json['total'] != null ? json['total'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (total != null) json['total'] = total.toString();
+    if (total != null) json['total'] = total;
     return json;
   }
 
@@ -7952,7 +7970,7 @@ class OaServiceV1ListLeaveBalancesResponse {
 
   OaServiceV1ListLeaveBalancesResponse copyWith({
     List<OaServiceV1LeaveBalance>? items,
-    int? total,
+    String? total,
   }) {
     return OaServiceV1ListLeaveBalancesResponse(
       items: items ?? this.items,
@@ -7976,7 +7994,7 @@ class OaServiceV1ListLeaveBalancesResponse {
     // field 2: total
     final f2 = total;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -7995,7 +8013,7 @@ class OaServiceV1ListLeaveBalancesResponse {
         }
         // field 2: total
         case 2: {
-          m.total = r.readInt64();
+          m.total = r.readInt64().toString();
           break;
         }
         default: {
@@ -8011,19 +8029,19 @@ class OaServiceV1ListLeaveBalancesResponse {
 /// 假期额度（用户 x 类型 x 年度）
 class OaServiceV1LeaveBalance {
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   String? deletedAt;
-  int? deletedBy;
+  String? deletedBy;
   ///
   /// Behaviors: OPTIONAL
-  int? id;
-  int? leaveTypeId;
-  int? tenantId;
+  String? id;
+  String? leaveTypeId;
+  String? tenantId;
   double? totalDays;
   String? updatedAt;
-  int? updatedBy;
+  String? updatedBy;
   double? usedDays;
-  int? userId;
+  String? userId;
   int? year;
 
   OaServiceV1LeaveBalance({
@@ -8045,17 +8063,17 @@ class OaServiceV1LeaveBalance {
   factory OaServiceV1LeaveBalance.fromJson(Map<String, dynamic> json) {
     return OaServiceV1LeaveBalance(
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       deletedAt: json['deletedAt'] as String?,
-      deletedBy: json['deletedBy'] != null ? int.parse(json['deletedBy'].toString()) : null,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      leaveTypeId: json['leaveTypeId'] != null ? int.parse(json['leaveTypeId'].toString()) : null,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      deletedBy: json['deletedBy'] != null ? json['deletedBy'].toString() : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      leaveTypeId: json['leaveTypeId'] != null ? json['leaveTypeId'].toString() : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       totalDays: (json['totalDays'] as num?)?.toDouble(),
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
       usedDays: (json['usedDays'] as num?)?.toDouble(),
-      userId: json['userId'] != null ? int.parse(json['userId'].toString()) : null,
+      userId: json['userId'] != null ? json['userId'].toString() : null,
       year: json['year'] as int?,
     );
   }
@@ -8063,17 +8081,17 @@ class OaServiceV1LeaveBalance {
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (deletedAt != null) json['deletedAt'] = deletedAt;
-    if (deletedBy != null) json['deletedBy'] = deletedBy.toString();
-    if (id != null) json['id'] = id.toString();
-    if (leaveTypeId != null) json['leaveTypeId'] = leaveTypeId.toString();
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (deletedBy != null) json['deletedBy'] = deletedBy;
+    if (id != null) json['id'] = id;
+    if (leaveTypeId != null) json['leaveTypeId'] = leaveTypeId;
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (totalDays != null) json['totalDays'] = totalDays;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
     if (usedDays != null) json['usedDays'] = usedDays;
-    if (userId != null) json['userId'] = userId.toString();
+    if (userId != null) json['userId'] = userId;
     if (year != null) json['year'] = year;
     return json;
   }
@@ -8122,17 +8140,17 @@ class OaServiceV1LeaveBalance {
 
   OaServiceV1LeaveBalance copyWith({
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     String? deletedAt,
-    int? deletedBy,
-    int? id,
-    int? leaveTypeId,
-    int? tenantId,
+    String? deletedBy,
+    String? id,
+    String? leaveTypeId,
+    String? tenantId,
     double? totalDays,
     String? updatedAt,
-    int? updatedBy,
+    String? updatedBy,
     double? usedDays,
-    int? userId,
+    String? userId,
     int? year,
   }) {
     return OaServiceV1LeaveBalance(
@@ -8163,17 +8181,17 @@ class OaServiceV1LeaveBalance {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: userId
     final f2 = userId;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
     // field 3: leaveTypeId
     final f3 = leaveTypeId;
     if (f3 != null) {
-      w.writeInt64(3, f3);
+      w.writeInt64(3, int.parse(f3));
     }
     // field 4: year
     final f4 = year;
@@ -8193,22 +8211,22 @@ class OaServiceV1LeaveBalance {
     // field 40: tenantId
     final f40 = tenantId;
     if (f40 != null) {
-      w.writeInt64(40, f40);
+      w.writeInt64(40, int.parse(f40));
     }
     // field 100: createdBy
     final f100 = createdBy;
     if (f100 != null) {
-      w.writeInt64(100, f100);
+      w.writeInt64(100, int.parse(f100));
     }
     // field 101: updatedBy
     final f101 = updatedBy;
     if (f101 != null) {
-      w.writeInt64(101, f101);
+      w.writeInt64(101, int.parse(f101));
     }
     // field 102: deletedBy
     final f102 = deletedBy;
     if (f102 != null) {
-      w.writeInt64(102, f102);
+      w.writeInt64(102, int.parse(f102));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -8237,17 +8255,17 @@ class OaServiceV1LeaveBalance {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: userId
         case 2: {
-          m.userId = r.readInt64();
+          m.userId = r.readInt64().toString();
           break;
         }
         // field 3: leaveTypeId
         case 3: {
-          m.leaveTypeId = r.readInt64();
+          m.leaveTypeId = r.readInt64().toString();
           break;
         }
         // field 4: year
@@ -8267,22 +8285,22 @@ class OaServiceV1LeaveBalance {
         }
         // field 40: tenantId
         case 40: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 100: createdBy
         case 100: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 101: updatedBy
         case 101: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 102: deletedBy
         case 102: {
-          m.deletedBy = r.readInt64();
+          m.deletedBy = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -8389,7 +8407,7 @@ class OrgUnitServiceClient {
 /// 获取组织单元列表 - 答复
 class IdentityServiceV1ListOrgUnitResponse {
   List<IdentityServiceV1OrgUnit>? items;
-  int? total;
+  String? total;
 
   IdentityServiceV1ListOrgUnitResponse({
     this.items,
@@ -8399,14 +8417,14 @@ class IdentityServiceV1ListOrgUnitResponse {
   factory IdentityServiceV1ListOrgUnitResponse.fromJson(Map<String, dynamic> json) {
     return IdentityServiceV1ListOrgUnitResponse(
       items: (json['items'] as List<dynamic>?)?.map((e) => IdentityServiceV1OrgUnit.fromJson(e as Map<String, dynamic>)).toList(),
-      total: json['total'] != null ? int.parse(json['total'].toString()) : null,
+      total: json['total'] != null ? json['total'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (total != null) json['total'] = total.toString();
+    if (total != null) json['total'] = total;
     return json;
   }
 
@@ -8432,7 +8450,7 @@ class IdentityServiceV1ListOrgUnitResponse {
 
   IdentityServiceV1ListOrgUnitResponse copyWith({
     List<IdentityServiceV1OrgUnit>? items,
-    int? total,
+    String? total,
   }) {
     return IdentityServiceV1ListOrgUnitResponse(
       items: items ?? this.items,
@@ -8456,7 +8474,7 @@ class IdentityServiceV1ListOrgUnitResponse {
     // field 2: total
     final f2 = total;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -8475,7 +8493,7 @@ class IdentityServiceV1ListOrgUnitResponse {
         }
         // field 2: total
         case 2: {
-          m.total = r.readInt64();
+          m.total = r.readInt64().toString();
           break;
         }
         default: {
@@ -8495,26 +8513,26 @@ class IdentityServiceV1OrgUnit {
   List<String>? businessScopes;
   List<IdentityServiceV1OrgUnit>? children;
   String? code;
-  int? contactUserId;
+  String? contactUserId;
   String? contactUserName;
   String? country;
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   String? deletedAt;
-  int? deletedBy;
+  String? deletedBy;
   String? description;
   String? email;
   String? endAt;
   String? externalId;
-  int? id;
+  String? id;
   bool? isLegalEntity;
   double? latitude;
-  int? leaderId;
+  String? leaderId;
   String? leaderName;
-  int? legalEntityOrgId;
+  String? legalEntityOrgId;
   double? longitude;
   String? name;
-  int? parentId;
+  String? parentId;
   String? path;
   List<String>? permissionTags;
   String? phone;
@@ -8524,12 +8542,12 @@ class IdentityServiceV1OrgUnit {
   String? startAt;
   IdentityServiceV1OrgUnit$Status? status;
   String? taxId;
-  int? tenantId;
+  String? tenantId;
   String? tenantName;
   String? timezone;
   IdentityServiceV1OrgUnit$Type? type;
   String? updatedAt;
-  int? updatedBy;
+  String? updatedBy;
 
   IdentityServiceV1OrgUnit({
     this.address,
@@ -8581,26 +8599,26 @@ class IdentityServiceV1OrgUnit {
       businessScopes: (json['businessScopes'] as List<dynamic>?)?.map((e) => e as String).toList(),
       children: (json['children'] as List<dynamic>?)?.map((e) => IdentityServiceV1OrgUnit.fromJson(e as Map<String, dynamic>)).toList(),
       code: json['code'] as String?,
-      contactUserId: json['contactUserId'] != null ? int.parse(json['contactUserId'].toString()) : null,
+      contactUserId: json['contactUserId'] != null ? json['contactUserId'].toString() : null,
       contactUserName: json['contactUserName'] as String?,
       country: json['country'] as String?,
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       deletedAt: json['deletedAt'] as String?,
-      deletedBy: json['deletedBy'] != null ? int.parse(json['deletedBy'].toString()) : null,
+      deletedBy: json['deletedBy'] != null ? json['deletedBy'].toString() : null,
       description: json['description'] as String?,
       email: json['email'] as String?,
       endAt: json['endAt'] as String?,
       externalId: json['externalId'] as String?,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
       isLegalEntity: json['isLegalEntity'] as bool?,
       latitude: (json['latitude'] as num?)?.toDouble(),
-      leaderId: json['leaderId'] != null ? int.parse(json['leaderId'].toString()) : null,
+      leaderId: json['leaderId'] != null ? json['leaderId'].toString() : null,
       leaderName: json['leaderName'] as String?,
-      legalEntityOrgId: json['legalEntityOrgId'] != null ? int.parse(json['legalEntityOrgId'].toString()) : null,
+      legalEntityOrgId: json['legalEntityOrgId'] != null ? json['legalEntityOrgId'].toString() : null,
       longitude: (json['longitude'] as num?)?.toDouble(),
       name: json['name'] as String?,
-      parentId: json['parentId'] != null ? int.parse(json['parentId'].toString()) : null,
+      parentId: json['parentId'] != null ? json['parentId'].toString() : null,
       path: json['path'] as String?,
       permissionTags: (json['permissionTags'] as List<dynamic>?)?.map((e) => e as String).toList(),
       phone: json['phone'] as String?,
@@ -8610,12 +8628,12 @@ class IdentityServiceV1OrgUnit {
       startAt: json['startAt'] as String?,
       status: json['status'] != null ? IdentityServiceV1OrgUnit$Status.fromString(json['status'] as String) : null,
       taxId: json['taxId'] as String?,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       tenantName: json['tenantName'] as String?,
       timezone: json['timezone'] as String?,
       type: json['type'] != null ? IdentityServiceV1OrgUnit$Type.fromString(json['type'] as String) : null,
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
     );
   }
 
@@ -8626,26 +8644,26 @@ class IdentityServiceV1OrgUnit {
     if (businessScopes != null) json['businessScopes'] = businessScopes;
     if (children != null) json['children'] = children!.map((e) => e.toJson()).toList();
     if (code != null) json['code'] = code;
-    if (contactUserId != null) json['contactUserId'] = contactUserId.toString();
+    if (contactUserId != null) json['contactUserId'] = contactUserId;
     if (contactUserName != null) json['contactUserName'] = contactUserName;
     if (country != null) json['country'] = country;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (deletedAt != null) json['deletedAt'] = deletedAt;
-    if (deletedBy != null) json['deletedBy'] = deletedBy.toString();
+    if (deletedBy != null) json['deletedBy'] = deletedBy;
     if (description != null) json['description'] = description;
     if (email != null) json['email'] = email;
     if (endAt != null) json['endAt'] = endAt;
     if (externalId != null) json['externalId'] = externalId;
-    if (id != null) json['id'] = id.toString();
+    if (id != null) json['id'] = id;
     if (isLegalEntity != null) json['isLegalEntity'] = isLegalEntity;
     if (latitude != null) json['latitude'] = latitude;
-    if (leaderId != null) json['leaderId'] = leaderId.toString();
+    if (leaderId != null) json['leaderId'] = leaderId;
     if (leaderName != null) json['leaderName'] = leaderName;
-    if (legalEntityOrgId != null) json['legalEntityOrgId'] = legalEntityOrgId.toString();
+    if (legalEntityOrgId != null) json['legalEntityOrgId'] = legalEntityOrgId;
     if (longitude != null) json['longitude'] = longitude;
     if (name != null) json['name'] = name;
-    if (parentId != null) json['parentId'] = parentId.toString();
+    if (parentId != null) json['parentId'] = parentId;
     if (path != null) json['path'] = path;
     if (permissionTags != null) json['permissionTags'] = permissionTags;
     if (phone != null) json['phone'] = phone;
@@ -8655,12 +8673,12 @@ class IdentityServiceV1OrgUnit {
     if (startAt != null) json['startAt'] = startAt;
     if (status != null) json['status'] = status!.value;
     if (taxId != null) json['taxId'] = taxId;
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (tenantName != null) json['tenantName'] = tenantName;
     if (timezone != null) json['timezone'] = timezone;
     if (type != null) json['type'] = type!.value;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
     return json;
   }
 
@@ -8766,26 +8784,26 @@ class IdentityServiceV1OrgUnit {
     List<String>? businessScopes,
     List<IdentityServiceV1OrgUnit>? children,
     String? code,
-    int? contactUserId,
+    String? contactUserId,
     String? contactUserName,
     String? country,
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     String? deletedAt,
-    int? deletedBy,
+    String? deletedBy,
     String? description,
     String? email,
     String? endAt,
     String? externalId,
-    int? id,
+    String? id,
     bool? isLegalEntity,
     double? latitude,
-    int? leaderId,
+    String? leaderId,
     String? leaderName,
-    int? legalEntityOrgId,
+    String? legalEntityOrgId,
     double? longitude,
     String? name,
-    int? parentId,
+    String? parentId,
     String? path,
     List<String>? permissionTags,
     String? phone,
@@ -8795,12 +8813,12 @@ class IdentityServiceV1OrgUnit {
     String? startAt,
     IdentityServiceV1OrgUnit$Status? status,
     String? taxId,
-    int? tenantId,
+    String? tenantId,
     String? tenantName,
     String? timezone,
     IdentityServiceV1OrgUnit$Type? type,
     String? updatedAt,
-    int? updatedBy,
+    String? updatedBy,
   }) {
     return IdentityServiceV1OrgUnit(
       address: address ?? this.address,
@@ -8857,7 +8875,7 @@ class IdentityServiceV1OrgUnit {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: name
     final f2 = name;
@@ -8892,7 +8910,7 @@ class IdentityServiceV1OrgUnit {
     // field 10: leaderId
     final f10 = leaderId;
     if (f10 != null) {
-      w.writeInt64(10, f10);
+      w.writeInt64(10, int.parse(f10));
     }
     // field 11: leaderName
     final f11 = leaderName;
@@ -8902,7 +8920,7 @@ class IdentityServiceV1OrgUnit {
     // field 12: tenantId
     final f12 = tenantId;
     if (f12 != null) {
-      w.writeInt64(12, f12);
+      w.writeInt64(12, int.parse(f12));
     }
     // field 13: tenantName
     final f13 = tenantName;
@@ -8947,7 +8965,7 @@ class IdentityServiceV1OrgUnit {
     // field 104: legalEntityOrgId
     final f104 = legalEntityOrgId;
     if (f104 != null) {
-      w.writeInt64(104, f104);
+      w.writeInt64(104, int.parse(f104));
     }
     // field 105: address
     final f105 = address;
@@ -9012,7 +9030,7 @@ class IdentityServiceV1OrgUnit {
     // field 116: contactUserId
     final f116 = contactUserId;
     if (f116 != null) {
-      w.writeInt64(116, f116);
+      w.writeInt64(116, int.parse(f116));
     }
     // field 117: contactUserName
     final f117 = contactUserName;
@@ -9022,7 +9040,7 @@ class IdentityServiceV1OrgUnit {
     // field 500: parentId
     final f500 = parentId;
     if (f500 != null) {
-      w.writeInt64(500, f500);
+      w.writeInt64(500, int.parse(f500));
     }
     // field 501: children
     final f501 = children;
@@ -9032,17 +9050,17 @@ class IdentityServiceV1OrgUnit {
     // field 510: createdBy
     final f510 = createdBy;
     if (f510 != null) {
-      w.writeInt64(510, f510);
+      w.writeInt64(510, int.parse(f510));
     }
     // field 511: updatedBy
     final f511 = updatedBy;
     if (f511 != null) {
-      w.writeInt64(511, f511);
+      w.writeInt64(511, int.parse(f511));
     }
     // field 512: deletedBy
     final f512 = deletedBy;
     if (f512 != null) {
-      w.writeInt64(512, f512);
+      w.writeInt64(512, int.parse(f512));
     }
     // field 520: createdAt
     final f520 = createdAt;
@@ -9071,7 +9089,7 @@ class IdentityServiceV1OrgUnit {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: name
@@ -9106,7 +9124,7 @@ class IdentityServiceV1OrgUnit {
         }
         // field 10: leaderId
         case 10: {
-          m.leaderId = r.readInt64();
+          m.leaderId = r.readInt64().toString();
           break;
         }
         // field 11: leaderName
@@ -9116,7 +9134,7 @@ class IdentityServiceV1OrgUnit {
         }
         // field 12: tenantId
         case 12: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 13: tenantName
@@ -9161,7 +9179,7 @@ class IdentityServiceV1OrgUnit {
         }
         // field 104: legalEntityOrgId
         case 104: {
-          m.legalEntityOrgId = r.readInt64();
+          m.legalEntityOrgId = r.readInt64().toString();
           break;
         }
         // field 105: address
@@ -9239,7 +9257,7 @@ class IdentityServiceV1OrgUnit {
         }
         // field 116: contactUserId
         case 116: {
-          m.contactUserId = r.readInt64();
+          m.contactUserId = r.readInt64().toString();
           break;
         }
         // field 117: contactUserName
@@ -9249,7 +9267,7 @@ class IdentityServiceV1OrgUnit {
         }
         // field 500: parentId
         case 500: {
-          m.parentId = r.readInt64();
+          m.parentId = r.readInt64().toString();
           break;
         }
         // field 501: children
@@ -9259,17 +9277,17 @@ class IdentityServiceV1OrgUnit {
         }
         // field 510: createdBy
         case 510: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 511: updatedBy
         case 511: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 512: deletedBy
         case 512: {
-          m.deletedBy = r.readInt64();
+          m.deletedBy = r.readInt64().toString();
           break;
         }
         // field 520: createdAt
@@ -9343,7 +9361,7 @@ enum IdentityServiceV1OrgUnit$Status {
 
 /// 获取组织单元数据 - 请求
 class IdentityServiceV1GetOrgUnitRequest {
-  int? id;
+  String? id;
   String? viewMask;
 
   IdentityServiceV1GetOrgUnitRequest({
@@ -9353,14 +9371,14 @@ class IdentityServiceV1GetOrgUnitRequest {
 
   factory IdentityServiceV1GetOrgUnitRequest.fromJson(Map<String, dynamic> json) {
     return IdentityServiceV1GetOrgUnitRequest(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
       viewMask: json['viewMask'] as String?,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
+    if (id != null) json['id'] = id;
     if (viewMask != null) json['viewMask'] = viewMask;
     return json;
   }
@@ -9386,7 +9404,7 @@ class IdentityServiceV1GetOrgUnitRequest {
   ]);
 
   IdentityServiceV1GetOrgUnitRequest copyWith({
-    int? id,
+    String? id,
     String? viewMask,
   }) {
     return IdentityServiceV1GetOrgUnitRequest(
@@ -9406,7 +9424,7 @@ class IdentityServiceV1GetOrgUnitRequest {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 100: viewMask
     final f100 = viewMask;
@@ -9425,7 +9443,7 @@ class IdentityServiceV1GetOrgUnitRequest {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 100: viewMask
@@ -9641,8 +9659,8 @@ class OaServiceV1SubmitOutingApplicationRequest {
 
 /// 提交外出申请 - 回应
 class OaServiceV1SubmitOutingApplicationResponse {
-  int? id;
-  int? instanceId;
+  String? id;
+  String? instanceId;
 
   OaServiceV1SubmitOutingApplicationResponse({
     this.id,
@@ -9651,15 +9669,15 @@ class OaServiceV1SubmitOutingApplicationResponse {
 
   factory OaServiceV1SubmitOutingApplicationResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1SubmitOutingApplicationResponse(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (id != null) json['id'] = id;
+    if (instanceId != null) json['instanceId'] = instanceId;
     return json;
   }
 
@@ -9684,8 +9702,8 @@ class OaServiceV1SubmitOutingApplicationResponse {
   ]);
 
   OaServiceV1SubmitOutingApplicationResponse copyWith({
-    int? id,
-    int? instanceId,
+    String? id,
+    String? instanceId,
   }) {
     return OaServiceV1SubmitOutingApplicationResponse(
       id: id ?? this.id,
@@ -9704,12 +9722,12 @@ class OaServiceV1SubmitOutingApplicationResponse {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: instanceId
     final f2 = instanceId;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -9723,12 +9741,12 @@ class OaServiceV1SubmitOutingApplicationResponse {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: instanceId
         case 2: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         default: {
@@ -9746,7 +9764,7 @@ class OaServiceV1ListOutingApplicationsRequest {
   int? page;
   int? pageSize;
   OaServiceV1OutingApplication$OutingStatus? status;
-  int? userId;
+  String? userId;
 
   OaServiceV1ListOutingApplicationsRequest({
     this.page,
@@ -9760,7 +9778,7 @@ class OaServiceV1ListOutingApplicationsRequest {
       page: json['page'] as int?,
       pageSize: json['pageSize'] as int?,
       status: json['status'] != null ? OaServiceV1OutingApplication$OutingStatus.fromString(json['status'] as String) : null,
-      userId: json['userId'] != null ? int.parse(json['userId'].toString()) : null,
+      userId: json['userId'] != null ? json['userId'].toString() : null,
     );
   }
 
@@ -9769,7 +9787,7 @@ class OaServiceV1ListOutingApplicationsRequest {
     if (page != null) json['page'] = page;
     if (pageSize != null) json['pageSize'] = pageSize;
     if (status != null) json['status'] = status!.value;
-    if (userId != null) json['userId'] = userId.toString();
+    if (userId != null) json['userId'] = userId;
     return json;
   }
 
@@ -9801,7 +9819,7 @@ class OaServiceV1ListOutingApplicationsRequest {
     int? page,
     int? pageSize,
     OaServiceV1OutingApplication$OutingStatus? status,
-    int? userId,
+    String? userId,
   }) {
     return OaServiceV1ListOutingApplicationsRequest(
       page: page ?? this.page,
@@ -9822,7 +9840,7 @@ class OaServiceV1ListOutingApplicationsRequest {
     // field 1: userId
     final f1 = userId;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: status
     final f2 = status;
@@ -9851,7 +9869,7 @@ class OaServiceV1ListOutingApplicationsRequest {
       switch (r.fieldNumber) {
         // field 1: userId
         case 1: {
-          m.userId = r.readInt64();
+          m.userId = r.readInt64().toString();
           break;
         }
         // field 2: status
@@ -9902,7 +9920,7 @@ enum OaServiceV1OutingApplication$OutingStatus {
 /// 查询外出申请 - 回应
 class OaServiceV1ListOutingApplicationsResponse {
   List<OaServiceV1OutingApplication>? items;
-  int? total;
+  String? total;
 
   OaServiceV1ListOutingApplicationsResponse({
     this.items,
@@ -9912,14 +9930,14 @@ class OaServiceV1ListOutingApplicationsResponse {
   factory OaServiceV1ListOutingApplicationsResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1ListOutingApplicationsResponse(
       items: (json['items'] as List<dynamic>?)?.map((e) => OaServiceV1OutingApplication.fromJson(e as Map<String, dynamic>)).toList(),
-      total: json['total'] != null ? int.parse(json['total'].toString()) : null,
+      total: json['total'] != null ? json['total'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (total != null) json['total'] = total.toString();
+    if (total != null) json['total'] = total;
     return json;
   }
 
@@ -9945,7 +9963,7 @@ class OaServiceV1ListOutingApplicationsResponse {
 
   OaServiceV1ListOutingApplicationsResponse copyWith({
     List<OaServiceV1OutingApplication>? items,
-    int? total,
+    String? total,
   }) {
     return OaServiceV1ListOutingApplicationsResponse(
       items: items ?? this.items,
@@ -9969,7 +9987,7 @@ class OaServiceV1ListOutingApplicationsResponse {
     // field 2: total
     final f2 = total;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -9988,7 +10006,7 @@ class OaServiceV1ListOutingApplicationsResponse {
         }
         // field 2: total
         case 2: {
-          m.total = r.readInt64();
+          m.total = r.readInt64().toString();
           break;
         }
         default: {
@@ -10005,21 +10023,21 @@ class OaServiceV1ListOutingApplicationsResponse {
 class OaServiceV1OutingApplication {
   String? applicantName;
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   String? deletedAt;
-  int? deletedBy;
+  String? deletedBy;
   String? destination;
   String? endTime;
   ///
   /// Behaviors: OPTIONAL
-  int? id;
-  int? instanceId;
+  String? id;
+  String? instanceId;
   OaServiceV1OutingApplication$OutingStatus? outingStatus;
   String? reason;
   String? startTime;
-  int? tenantId;
+  String? tenantId;
   String? updatedAt;
-  int? updatedBy;
+  String? updatedBy;
 
   OaServiceV1OutingApplication({
     this.applicantName,
@@ -10043,19 +10061,19 @@ class OaServiceV1OutingApplication {
     return OaServiceV1OutingApplication(
       applicantName: json['applicantName'] as String?,
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       deletedAt: json['deletedAt'] as String?,
-      deletedBy: json['deletedBy'] != null ? int.parse(json['deletedBy'].toString()) : null,
+      deletedBy: json['deletedBy'] != null ? json['deletedBy'].toString() : null,
       destination: json['destination'] as String?,
       endTime: json['endTime'] as String?,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
       outingStatus: json['outingStatus'] != null ? OaServiceV1OutingApplication$OutingStatus.fromString(json['outingStatus'] as String) : null,
       reason: json['reason'] as String?,
       startTime: json['startTime'] as String?,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
     );
   }
 
@@ -10063,19 +10081,19 @@ class OaServiceV1OutingApplication {
     final json = <String, dynamic>{};
     if (applicantName != null) json['applicantName'] = applicantName;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (deletedAt != null) json['deletedAt'] = deletedAt;
-    if (deletedBy != null) json['deletedBy'] = deletedBy.toString();
+    if (deletedBy != null) json['deletedBy'] = deletedBy;
     if (destination != null) json['destination'] = destination;
     if (endTime != null) json['endTime'] = endTime;
-    if (id != null) json['id'] = id.toString();
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (id != null) json['id'] = id;
+    if (instanceId != null) json['instanceId'] = instanceId;
     if (outingStatus != null) json['outingStatus'] = outingStatus!.value;
     if (reason != null) json['reason'] = reason;
     if (startTime != null) json['startTime'] = startTime;
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
     return json;
   }
 
@@ -10128,19 +10146,19 @@ class OaServiceV1OutingApplication {
   OaServiceV1OutingApplication copyWith({
     String? applicantName,
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     String? deletedAt,
-    int? deletedBy,
+    String? deletedBy,
     String? destination,
     String? endTime,
-    int? id,
-    int? instanceId,
+    String? id,
+    String? instanceId,
     OaServiceV1OutingApplication$OutingStatus? outingStatus,
     String? reason,
     String? startTime,
-    int? tenantId,
+    String? tenantId,
     String? updatedAt,
-    int? updatedBy,
+    String? updatedBy,
   }) {
     return OaServiceV1OutingApplication(
       applicantName: applicantName ?? this.applicantName,
@@ -10172,7 +10190,7 @@ class OaServiceV1OutingApplication {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: reason
     final f2 = reason;
@@ -10202,7 +10220,7 @@ class OaServiceV1OutingApplication {
     // field 7: instanceId
     final f7 = instanceId;
     if (f7 != null) {
-      w.writeInt64(7, f7);
+      w.writeInt64(7, int.parse(f7));
     }
     // field 10: applicantName
     final f10 = applicantName;
@@ -10212,22 +10230,22 @@ class OaServiceV1OutingApplication {
     // field 40: tenantId
     final f40 = tenantId;
     if (f40 != null) {
-      w.writeInt64(40, f40);
+      w.writeInt64(40, int.parse(f40));
     }
     // field 100: createdBy
     final f100 = createdBy;
     if (f100 != null) {
-      w.writeInt64(100, f100);
+      w.writeInt64(100, int.parse(f100));
     }
     // field 101: updatedBy
     final f101 = updatedBy;
     if (f101 != null) {
-      w.writeInt64(101, f101);
+      w.writeInt64(101, int.parse(f101));
     }
     // field 102: deletedBy
     final f102 = deletedBy;
     if (f102 != null) {
-      w.writeInt64(102, f102);
+      w.writeInt64(102, int.parse(f102));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -10256,7 +10274,7 @@ class OaServiceV1OutingApplication {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: reason
@@ -10286,7 +10304,7 @@ class OaServiceV1OutingApplication {
         }
         // field 7: instanceId
         case 7: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         // field 10: applicantName
@@ -10296,22 +10314,22 @@ class OaServiceV1OutingApplication {
         }
         // field 40: tenantId
         case 40: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 100: createdBy
         case 100: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 101: updatedBy
         case 101: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 102: deletedBy
         case 102: {
-          m.deletedBy = r.readInt64();
+          m.deletedBy = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -10341,7 +10359,7 @@ class OaServiceV1OutingApplication {
 
 /// 查询外出申请详情 - 请求
 class OaServiceV1GetOutingApplicationRequest {
-  int? id;
+  String? id;
 
   OaServiceV1GetOutingApplicationRequest({
     this.id,
@@ -10349,13 +10367,13 @@ class OaServiceV1GetOutingApplicationRequest {
 
   factory OaServiceV1GetOutingApplicationRequest.fromJson(Map<String, dynamic> json) {
     return OaServiceV1GetOutingApplicationRequest(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
+    if (id != null) json['id'] = id;
     return json;
   }
 
@@ -10378,7 +10396,7 @@ class OaServiceV1GetOutingApplicationRequest {
   ]);
 
   OaServiceV1GetOutingApplicationRequest copyWith({
-    int? id,
+    String? id,
   }) {
     return OaServiceV1GetOutingApplicationRequest(
       id: id ?? this.id,
@@ -10396,7 +10414,7 @@ class OaServiceV1GetOutingApplicationRequest {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
   }
 
@@ -10410,7 +10428,7 @@ class OaServiceV1GetOutingApplicationRequest {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         default: {
@@ -10639,8 +10657,8 @@ enum OaServiceV1OvertimeApplication$CompensationType {
 
 /// 提交加班申请 - 回应
 class OaServiceV1SubmitOvertimeApplicationResponse {
-  int? id;
-  int? instanceId;
+  String? id;
+  String? instanceId;
 
   OaServiceV1SubmitOvertimeApplicationResponse({
     this.id,
@@ -10649,15 +10667,15 @@ class OaServiceV1SubmitOvertimeApplicationResponse {
 
   factory OaServiceV1SubmitOvertimeApplicationResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1SubmitOvertimeApplicationResponse(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (id != null) json['id'] = id;
+    if (instanceId != null) json['instanceId'] = instanceId;
     return json;
   }
 
@@ -10682,8 +10700,8 @@ class OaServiceV1SubmitOvertimeApplicationResponse {
   ]);
 
   OaServiceV1SubmitOvertimeApplicationResponse copyWith({
-    int? id,
-    int? instanceId,
+    String? id,
+    String? instanceId,
   }) {
     return OaServiceV1SubmitOvertimeApplicationResponse(
       id: id ?? this.id,
@@ -10702,12 +10720,12 @@ class OaServiceV1SubmitOvertimeApplicationResponse {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: instanceId
     final f2 = instanceId;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -10721,12 +10739,12 @@ class OaServiceV1SubmitOvertimeApplicationResponse {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: instanceId
         case 2: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         default: {
@@ -10744,7 +10762,7 @@ class OaServiceV1ListOvertimeApplicationsRequest {
   int? page;
   int? pageSize;
   OaServiceV1OvertimeApplication$OvertimeStatus? status;
-  int? userId;
+  String? userId;
 
   OaServiceV1ListOvertimeApplicationsRequest({
     this.page,
@@ -10758,7 +10776,7 @@ class OaServiceV1ListOvertimeApplicationsRequest {
       page: json['page'] as int?,
       pageSize: json['pageSize'] as int?,
       status: json['status'] != null ? OaServiceV1OvertimeApplication$OvertimeStatus.fromString(json['status'] as String) : null,
-      userId: json['userId'] != null ? int.parse(json['userId'].toString()) : null,
+      userId: json['userId'] != null ? json['userId'].toString() : null,
     );
   }
 
@@ -10767,7 +10785,7 @@ class OaServiceV1ListOvertimeApplicationsRequest {
     if (page != null) json['page'] = page;
     if (pageSize != null) json['pageSize'] = pageSize;
     if (status != null) json['status'] = status!.value;
-    if (userId != null) json['userId'] = userId.toString();
+    if (userId != null) json['userId'] = userId;
     return json;
   }
 
@@ -10799,7 +10817,7 @@ class OaServiceV1ListOvertimeApplicationsRequest {
     int? page,
     int? pageSize,
     OaServiceV1OvertimeApplication$OvertimeStatus? status,
-    int? userId,
+    String? userId,
   }) {
     return OaServiceV1ListOvertimeApplicationsRequest(
       page: page ?? this.page,
@@ -10820,7 +10838,7 @@ class OaServiceV1ListOvertimeApplicationsRequest {
     // field 1: userId
     final f1 = userId;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: status
     final f2 = status;
@@ -10849,7 +10867,7 @@ class OaServiceV1ListOvertimeApplicationsRequest {
       switch (r.fieldNumber) {
         // field 1: userId
         case 1: {
-          m.userId = r.readInt64();
+          m.userId = r.readInt64().toString();
           break;
         }
         // field 2: status
@@ -10900,7 +10918,7 @@ enum OaServiceV1OvertimeApplication$OvertimeStatus {
 /// 查询加班申请 - 回应
 class OaServiceV1ListOvertimeApplicationsResponse {
   List<OaServiceV1OvertimeApplication>? items;
-  int? total;
+  String? total;
 
   OaServiceV1ListOvertimeApplicationsResponse({
     this.items,
@@ -10910,14 +10928,14 @@ class OaServiceV1ListOvertimeApplicationsResponse {
   factory OaServiceV1ListOvertimeApplicationsResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1ListOvertimeApplicationsResponse(
       items: (json['items'] as List<dynamic>?)?.map((e) => OaServiceV1OvertimeApplication.fromJson(e as Map<String, dynamic>)).toList(),
-      total: json['total'] != null ? int.parse(json['total'].toString()) : null,
+      total: json['total'] != null ? json['total'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (total != null) json['total'] = total.toString();
+    if (total != null) json['total'] = total;
     return json;
   }
 
@@ -10943,7 +10961,7 @@ class OaServiceV1ListOvertimeApplicationsResponse {
 
   OaServiceV1ListOvertimeApplicationsResponse copyWith({
     List<OaServiceV1OvertimeApplication>? items,
-    int? total,
+    String? total,
   }) {
     return OaServiceV1ListOvertimeApplicationsResponse(
       items: items ?? this.items,
@@ -10967,7 +10985,7 @@ class OaServiceV1ListOvertimeApplicationsResponse {
     // field 2: total
     final f2 = total;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -10986,7 +11004,7 @@ class OaServiceV1ListOvertimeApplicationsResponse {
         }
         // field 2: total
         case 2: {
-          m.total = r.readInt64();
+          m.total = r.readInt64().toString();
           break;
         }
         default: {
@@ -11004,20 +11022,20 @@ class OaServiceV1OvertimeApplication {
   String? applicantName;
   OaServiceV1OvertimeApplication$CompensationType? compensationType;
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   String? deletedAt;
-  int? deletedBy;
+  String? deletedBy;
   String? endTime;
   ///
   /// Behaviors: OPTIONAL
-  int? id;
-  int? instanceId;
+  String? id;
+  String? instanceId;
   OaServiceV1OvertimeApplication$OvertimeStatus? overtimeStatus;
   String? reason;
   String? startTime;
-  int? tenantId;
+  String? tenantId;
   String? updatedAt;
-  int? updatedBy;
+  String? updatedBy;
 
   OaServiceV1OvertimeApplication({
     this.applicantName,
@@ -11042,18 +11060,18 @@ class OaServiceV1OvertimeApplication {
       applicantName: json['applicantName'] as String?,
       compensationType: json['compensationType'] != null ? OaServiceV1OvertimeApplication$CompensationType.fromString(json['compensationType'] as String) : null,
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       deletedAt: json['deletedAt'] as String?,
-      deletedBy: json['deletedBy'] != null ? int.parse(json['deletedBy'].toString()) : null,
+      deletedBy: json['deletedBy'] != null ? json['deletedBy'].toString() : null,
       endTime: json['endTime'] as String?,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
       overtimeStatus: json['overtimeStatus'] != null ? OaServiceV1OvertimeApplication$OvertimeStatus.fromString(json['overtimeStatus'] as String) : null,
       reason: json['reason'] as String?,
       startTime: json['startTime'] as String?,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
     );
   }
 
@@ -11062,18 +11080,18 @@ class OaServiceV1OvertimeApplication {
     if (applicantName != null) json['applicantName'] = applicantName;
     if (compensationType != null) json['compensationType'] = compensationType!.value;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (deletedAt != null) json['deletedAt'] = deletedAt;
-    if (deletedBy != null) json['deletedBy'] = deletedBy.toString();
+    if (deletedBy != null) json['deletedBy'] = deletedBy;
     if (endTime != null) json['endTime'] = endTime;
-    if (id != null) json['id'] = id.toString();
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (id != null) json['id'] = id;
+    if (instanceId != null) json['instanceId'] = instanceId;
     if (overtimeStatus != null) json['overtimeStatus'] = overtimeStatus!.value;
     if (reason != null) json['reason'] = reason;
     if (startTime != null) json['startTime'] = startTime;
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
     return json;
   }
 
@@ -11127,18 +11145,18 @@ class OaServiceV1OvertimeApplication {
     String? applicantName,
     OaServiceV1OvertimeApplication$CompensationType? compensationType,
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     String? deletedAt,
-    int? deletedBy,
+    String? deletedBy,
     String? endTime,
-    int? id,
-    int? instanceId,
+    String? id,
+    String? instanceId,
     OaServiceV1OvertimeApplication$OvertimeStatus? overtimeStatus,
     String? reason,
     String? startTime,
-    int? tenantId,
+    String? tenantId,
     String? updatedAt,
-    int? updatedBy,
+    String? updatedBy,
   }) {
     return OaServiceV1OvertimeApplication(
       applicantName: applicantName ?? this.applicantName,
@@ -11170,7 +11188,7 @@ class OaServiceV1OvertimeApplication {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: reason
     final f2 = reason;
@@ -11200,7 +11218,7 @@ class OaServiceV1OvertimeApplication {
     // field 7: instanceId
     final f7 = instanceId;
     if (f7 != null) {
-      w.writeInt64(7, f7);
+      w.writeInt64(7, int.parse(f7));
     }
     // field 10: applicantName
     final f10 = applicantName;
@@ -11210,22 +11228,22 @@ class OaServiceV1OvertimeApplication {
     // field 40: tenantId
     final f40 = tenantId;
     if (f40 != null) {
-      w.writeInt64(40, f40);
+      w.writeInt64(40, int.parse(f40));
     }
     // field 100: createdBy
     final f100 = createdBy;
     if (f100 != null) {
-      w.writeInt64(100, f100);
+      w.writeInt64(100, int.parse(f100));
     }
     // field 101: updatedBy
     final f101 = updatedBy;
     if (f101 != null) {
-      w.writeInt64(101, f101);
+      w.writeInt64(101, int.parse(f101));
     }
     // field 102: deletedBy
     final f102 = deletedBy;
     if (f102 != null) {
-      w.writeInt64(102, f102);
+      w.writeInt64(102, int.parse(f102));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -11254,7 +11272,7 @@ class OaServiceV1OvertimeApplication {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: reason
@@ -11284,7 +11302,7 @@ class OaServiceV1OvertimeApplication {
         }
         // field 7: instanceId
         case 7: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         // field 10: applicantName
@@ -11294,22 +11312,22 @@ class OaServiceV1OvertimeApplication {
         }
         // field 40: tenantId
         case 40: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 100: createdBy
         case 100: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 101: updatedBy
         case 101: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 102: deletedBy
         case 102: {
-          m.deletedBy = r.readInt64();
+          m.deletedBy = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -11339,7 +11357,7 @@ class OaServiceV1OvertimeApplication {
 
 /// 查询加班申请详情 - 请求
 class OaServiceV1GetOvertimeApplicationRequest {
-  int? id;
+  String? id;
 
   OaServiceV1GetOvertimeApplicationRequest({
     this.id,
@@ -11347,13 +11365,13 @@ class OaServiceV1GetOvertimeApplicationRequest {
 
   factory OaServiceV1GetOvertimeApplicationRequest.fromJson(Map<String, dynamic> json) {
     return OaServiceV1GetOvertimeApplicationRequest(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
+    if (id != null) json['id'] = id;
     return json;
   }
 
@@ -11376,7 +11394,7 @@ class OaServiceV1GetOvertimeApplicationRequest {
   ]);
 
   OaServiceV1GetOvertimeApplicationRequest copyWith({
-    int? id,
+    String? id,
   }) {
     return OaServiceV1GetOvertimeApplicationRequest(
       id: id ?? this.id,
@@ -11394,7 +11412,7 @@ class OaServiceV1GetOvertimeApplicationRequest {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
   }
 
@@ -11408,7 +11426,7 @@ class OaServiceV1GetOvertimeApplicationRequest {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         default: {
@@ -11639,8 +11657,8 @@ enum OaServiceV1SealApplication$SealType {
 
 /// 提交用印申请 - 回应
 class OaServiceV1SubmitSealApplicationResponse {
-  int? id;
-  int? instanceId;
+  String? id;
+  String? instanceId;
 
   OaServiceV1SubmitSealApplicationResponse({
     this.id,
@@ -11649,15 +11667,15 @@ class OaServiceV1SubmitSealApplicationResponse {
 
   factory OaServiceV1SubmitSealApplicationResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1SubmitSealApplicationResponse(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (id != null) json['id'] = id;
+    if (instanceId != null) json['instanceId'] = instanceId;
     return json;
   }
 
@@ -11682,8 +11700,8 @@ class OaServiceV1SubmitSealApplicationResponse {
   ]);
 
   OaServiceV1SubmitSealApplicationResponse copyWith({
-    int? id,
-    int? instanceId,
+    String? id,
+    String? instanceId,
   }) {
     return OaServiceV1SubmitSealApplicationResponse(
       id: id ?? this.id,
@@ -11702,12 +11720,12 @@ class OaServiceV1SubmitSealApplicationResponse {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: instanceId
     final f2 = instanceId;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -11721,12 +11739,12 @@ class OaServiceV1SubmitSealApplicationResponse {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: instanceId
         case 2: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         default: {
@@ -11744,7 +11762,7 @@ class OaServiceV1ListSealApplicationsRequest {
   int? page;
   int? pageSize;
   OaServiceV1SealApplication$SealStatus? status;
-  int? userId;
+  String? userId;
 
   OaServiceV1ListSealApplicationsRequest({
     this.page,
@@ -11758,7 +11776,7 @@ class OaServiceV1ListSealApplicationsRequest {
       page: json['page'] as int?,
       pageSize: json['pageSize'] as int?,
       status: json['status'] != null ? OaServiceV1SealApplication$SealStatus.fromString(json['status'] as String) : null,
-      userId: json['userId'] != null ? int.parse(json['userId'].toString()) : null,
+      userId: json['userId'] != null ? json['userId'].toString() : null,
     );
   }
 
@@ -11767,7 +11785,7 @@ class OaServiceV1ListSealApplicationsRequest {
     if (page != null) json['page'] = page;
     if (pageSize != null) json['pageSize'] = pageSize;
     if (status != null) json['status'] = status!.value;
-    if (userId != null) json['userId'] = userId.toString();
+    if (userId != null) json['userId'] = userId;
     return json;
   }
 
@@ -11799,7 +11817,7 @@ class OaServiceV1ListSealApplicationsRequest {
     int? page,
     int? pageSize,
     OaServiceV1SealApplication$SealStatus? status,
-    int? userId,
+    String? userId,
   }) {
     return OaServiceV1ListSealApplicationsRequest(
       page: page ?? this.page,
@@ -11820,7 +11838,7 @@ class OaServiceV1ListSealApplicationsRequest {
     // field 1: userId
     final f1 = userId;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: status
     final f2 = status;
@@ -11849,7 +11867,7 @@ class OaServiceV1ListSealApplicationsRequest {
       switch (r.fieldNumber) {
         // field 1: userId
         case 1: {
-          m.userId = r.readInt64();
+          m.userId = r.readInt64().toString();
           break;
         }
         // field 2: status
@@ -11900,7 +11918,7 @@ enum OaServiceV1SealApplication$SealStatus {
 /// 查询用印申请 - 回应
 class OaServiceV1ListSealApplicationsResponse {
   List<OaServiceV1SealApplication>? items;
-  int? total;
+  String? total;
 
   OaServiceV1ListSealApplicationsResponse({
     this.items,
@@ -11910,14 +11928,14 @@ class OaServiceV1ListSealApplicationsResponse {
   factory OaServiceV1ListSealApplicationsResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1ListSealApplicationsResponse(
       items: (json['items'] as List<dynamic>?)?.map((e) => OaServiceV1SealApplication.fromJson(e as Map<String, dynamic>)).toList(),
-      total: json['total'] != null ? int.parse(json['total'].toString()) : null,
+      total: json['total'] != null ? json['total'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (total != null) json['total'] = total.toString();
+    if (total != null) json['total'] = total;
     return json;
   }
 
@@ -11943,7 +11961,7 @@ class OaServiceV1ListSealApplicationsResponse {
 
   OaServiceV1ListSealApplicationsResponse copyWith({
     List<OaServiceV1SealApplication>? items,
-    int? total,
+    String? total,
   }) {
     return OaServiceV1ListSealApplicationsResponse(
       items: items ?? this.items,
@@ -11967,7 +11985,7 @@ class OaServiceV1ListSealApplicationsResponse {
     // field 2: total
     final f2 = total;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -11986,7 +12004,7 @@ class OaServiceV1ListSealApplicationsResponse {
         }
         // field 2: total
         case 2: {
-          m.total = r.readInt64();
+          m.total = r.readInt64().toString();
           break;
         }
         default: {
@@ -12003,21 +12021,21 @@ class OaServiceV1ListSealApplicationsResponse {
 class OaServiceV1SealApplication {
   String? applicantName;
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   String? deletedAt;
-  int? deletedBy;
+  String? deletedBy;
   int? fileCount;
   ///
   /// Behaviors: OPTIONAL
-  int? id;
-  int? instanceId;
+  String? id;
+  String? instanceId;
   String? purpose;
   String? recipient;
   OaServiceV1SealApplication$SealStatus? sealStatus;
   OaServiceV1SealApplication$SealType? sealType;
-  int? tenantId;
+  String? tenantId;
   String? updatedAt;
-  int? updatedBy;
+  String? updatedBy;
 
   OaServiceV1SealApplication({
     this.applicantName,
@@ -12041,19 +12059,19 @@ class OaServiceV1SealApplication {
     return OaServiceV1SealApplication(
       applicantName: json['applicantName'] as String?,
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       deletedAt: json['deletedAt'] as String?,
-      deletedBy: json['deletedBy'] != null ? int.parse(json['deletedBy'].toString()) : null,
+      deletedBy: json['deletedBy'] != null ? json['deletedBy'].toString() : null,
       fileCount: json['fileCount'] as int?,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
       purpose: json['purpose'] as String?,
       recipient: json['recipient'] as String?,
       sealStatus: json['sealStatus'] != null ? OaServiceV1SealApplication$SealStatus.fromString(json['sealStatus'] as String) : null,
       sealType: json['sealType'] != null ? OaServiceV1SealApplication$SealType.fromString(json['sealType'] as String) : null,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
     );
   }
 
@@ -12061,19 +12079,19 @@ class OaServiceV1SealApplication {
     final json = <String, dynamic>{};
     if (applicantName != null) json['applicantName'] = applicantName;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (deletedAt != null) json['deletedAt'] = deletedAt;
-    if (deletedBy != null) json['deletedBy'] = deletedBy.toString();
+    if (deletedBy != null) json['deletedBy'] = deletedBy;
     if (fileCount != null) json['fileCount'] = fileCount;
-    if (id != null) json['id'] = id.toString();
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (id != null) json['id'] = id;
+    if (instanceId != null) json['instanceId'] = instanceId;
     if (purpose != null) json['purpose'] = purpose;
     if (recipient != null) json['recipient'] = recipient;
     if (sealStatus != null) json['sealStatus'] = sealStatus!.value;
     if (sealType != null) json['sealType'] = sealType!.value;
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
     return json;
   }
 
@@ -12126,19 +12144,19 @@ class OaServiceV1SealApplication {
   OaServiceV1SealApplication copyWith({
     String? applicantName,
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     String? deletedAt,
-    int? deletedBy,
+    String? deletedBy,
     int? fileCount,
-    int? id,
-    int? instanceId,
+    String? id,
+    String? instanceId,
     String? purpose,
     String? recipient,
     OaServiceV1SealApplication$SealStatus? sealStatus,
     OaServiceV1SealApplication$SealType? sealType,
-    int? tenantId,
+    String? tenantId,
     String? updatedAt,
-    int? updatedBy,
+    String? updatedBy,
   }) {
     return OaServiceV1SealApplication(
       applicantName: applicantName ?? this.applicantName,
@@ -12170,7 +12188,7 @@ class OaServiceV1SealApplication {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: purpose
     final f2 = purpose;
@@ -12200,7 +12218,7 @@ class OaServiceV1SealApplication {
     // field 7: instanceId
     final f7 = instanceId;
     if (f7 != null) {
-      w.writeInt64(7, f7);
+      w.writeInt64(7, int.parse(f7));
     }
     // field 10: applicantName
     final f10 = applicantName;
@@ -12210,22 +12228,22 @@ class OaServiceV1SealApplication {
     // field 40: tenantId
     final f40 = tenantId;
     if (f40 != null) {
-      w.writeInt64(40, f40);
+      w.writeInt64(40, int.parse(f40));
     }
     // field 100: createdBy
     final f100 = createdBy;
     if (f100 != null) {
-      w.writeInt64(100, f100);
+      w.writeInt64(100, int.parse(f100));
     }
     // field 101: updatedBy
     final f101 = updatedBy;
     if (f101 != null) {
-      w.writeInt64(101, f101);
+      w.writeInt64(101, int.parse(f101));
     }
     // field 102: deletedBy
     final f102 = deletedBy;
     if (f102 != null) {
-      w.writeInt64(102, f102);
+      w.writeInt64(102, int.parse(f102));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -12254,7 +12272,7 @@ class OaServiceV1SealApplication {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: purpose
@@ -12284,7 +12302,7 @@ class OaServiceV1SealApplication {
         }
         // field 7: instanceId
         case 7: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         // field 10: applicantName
@@ -12294,22 +12312,22 @@ class OaServiceV1SealApplication {
         }
         // field 40: tenantId
         case 40: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 100: createdBy
         case 100: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 101: updatedBy
         case 101: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 102: deletedBy
         case 102: {
-          m.deletedBy = r.readInt64();
+          m.deletedBy = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -12339,7 +12357,7 @@ class OaServiceV1SealApplication {
 
 /// 查询用印申请详情 - 请求
 class OaServiceV1GetSealApplicationRequest {
-  int? id;
+  String? id;
 
   OaServiceV1GetSealApplicationRequest({
     this.id,
@@ -12347,13 +12365,13 @@ class OaServiceV1GetSealApplicationRequest {
 
   factory OaServiceV1GetSealApplicationRequest.fromJson(Map<String, dynamic> json) {
     return OaServiceV1GetSealApplicationRequest(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
+    if (id != null) json['id'] = id;
     return json;
   }
 
@@ -12376,7 +12394,7 @@ class OaServiceV1GetSealApplicationRequest {
   ]);
 
   OaServiceV1GetSealApplicationRequest copyWith({
-    int? id,
+    String? id,
   }) {
     return OaServiceV1GetSealApplicationRequest(
       id: id ?? this.id,
@@ -12394,7 +12412,7 @@ class OaServiceV1GetSealApplicationRequest {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
   }
 
@@ -12408,7 +12426,7 @@ class OaServiceV1GetSealApplicationRequest {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         default: {
@@ -12479,7 +12497,7 @@ class UserServiceClient {
 /// 获取用户列表 - 答复
 class IdentityServiceV1ListUserResponse {
   List<IdentityServiceV1User>? items;
-  int? total;
+  String? total;
 
   IdentityServiceV1ListUserResponse({
     this.items,
@@ -12489,14 +12507,14 @@ class IdentityServiceV1ListUserResponse {
   factory IdentityServiceV1ListUserResponse.fromJson(Map<String, dynamic> json) {
     return IdentityServiceV1ListUserResponse(
       items: (json['items'] as List<dynamic>?)?.map((e) => IdentityServiceV1User.fromJson(e as Map<String, dynamic>)).toList(),
-      total: json['total'] != null ? int.parse(json['total'].toString()) : null,
+      total: json['total'] != null ? json['total'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (total != null) json['total'] = total.toString();
+    if (total != null) json['total'] = total;
     return json;
   }
 
@@ -12522,7 +12540,7 @@ class IdentityServiceV1ListUserResponse {
 
   IdentityServiceV1ListUserResponse copyWith({
     List<IdentityServiceV1User>? items,
-    int? total,
+    String? total,
   }) {
     return IdentityServiceV1ListUserResponse(
       items: items ?? this.items,
@@ -12546,7 +12564,7 @@ class IdentityServiceV1ListUserResponse {
     // field 2: total
     final f2 = total;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -12565,7 +12583,7 @@ class IdentityServiceV1ListUserResponse {
         }
         // field 2: total
         case 2: {
-          m.total = r.readInt64();
+          m.total = r.readInt64().toString();
           break;
         }
         default: {
@@ -12582,45 +12600,45 @@ class IdentityServiceV1ListUserResponse {
 class IdentityServiceV1User {
   String? address;
   String? avatar;
-  int? commentCount;
+  String? commentCount;
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   String? deletedAt;
-  int? deletedBy;
+  String? deletedBy;
   String? description;
   String? email;
-  int? followers;
-  int? following;
+  String? followers;
+  String? following;
   IdentityServiceV1User$Gender? gender;
-  int? id;
+  String? id;
   String? lastLoginAt;
   String? lastLoginIp;
-  int? likeCount;
+  String? likeCount;
   String? lockedUntil;
   String? mobile;
   String? nickname;
-  int? orgUnitId;
-  List<int>? orgUnitIds;
+  String? orgUnitId;
+  List<String>? orgUnitIds;
   String? orgUnitName;
   List<String>? orgUnitNames;
-  int? positionId;
-  List<int>? positionIds;
+  String? positionId;
+  List<String>? positionIds;
   String? positionName;
   List<String>? positionNames;
-  int? postCount;
+  String? postCount;
   String? realname;
   String? region;
   String? remark;
-  int? roleId;
-  List<int>? roleIds;
+  String? roleId;
+  List<String>? roleIds;
   List<String>? roleNames;
   List<String>? roles;
   IdentityServiceV1User$Status? status;
   String? telephone;
-  int? tenantId;
+  String? tenantId;
   String? tenantName;
   String? updatedAt;
-  int? updatedBy;
+  String? updatedBy;
   String? username;
 
   IdentityServiceV1User({
@@ -12672,45 +12690,45 @@ class IdentityServiceV1User {
     return IdentityServiceV1User(
       address: json['address'] as String?,
       avatar: json['avatar'] as String?,
-      commentCount: json['commentCount'] != null ? int.parse(json['commentCount'].toString()) : null,
+      commentCount: json['commentCount'] != null ? json['commentCount'].toString() : null,
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       deletedAt: json['deletedAt'] as String?,
-      deletedBy: json['deletedBy'] != null ? int.parse(json['deletedBy'].toString()) : null,
+      deletedBy: json['deletedBy'] != null ? json['deletedBy'].toString() : null,
       description: json['description'] as String?,
       email: json['email'] as String?,
-      followers: json['followers'] != null ? int.parse(json['followers'].toString()) : null,
-      following: json['following'] != null ? int.parse(json['following'].toString()) : null,
+      followers: json['followers'] != null ? json['followers'].toString() : null,
+      following: json['following'] != null ? json['following'].toString() : null,
       gender: json['gender'] != null ? IdentityServiceV1User$Gender.fromString(json['gender'] as String) : null,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
       lastLoginAt: json['lastLoginAt'] as String?,
       lastLoginIp: json['lastLoginIp'] as String?,
-      likeCount: json['likeCount'] != null ? int.parse(json['likeCount'].toString()) : null,
+      likeCount: json['likeCount'] != null ? json['likeCount'].toString() : null,
       lockedUntil: json['lockedUntil'] as String?,
       mobile: json['mobile'] as String?,
       nickname: json['nickname'] as String?,
-      orgUnitId: json['orgUnitId'] != null ? int.parse(json['orgUnitId'].toString()) : null,
-      orgUnitIds: (json['orgUnitIds'] as List<dynamic>?)?.map((e) => int.parse(e.toString())).toList(),
+      orgUnitId: json['orgUnitId'] != null ? json['orgUnitId'].toString() : null,
+      orgUnitIds: (json['orgUnitIds'] as List<dynamic>?)?.map((e) => e.toString()).toList(),
       orgUnitName: json['orgUnitName'] as String?,
       orgUnitNames: (json['orgUnitNames'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      positionId: json['positionId'] != null ? int.parse(json['positionId'].toString()) : null,
-      positionIds: (json['positionIds'] as List<dynamic>?)?.map((e) => int.parse(e.toString())).toList(),
+      positionId: json['positionId'] != null ? json['positionId'].toString() : null,
+      positionIds: (json['positionIds'] as List<dynamic>?)?.map((e) => e.toString()).toList(),
       positionName: json['positionName'] as String?,
       positionNames: (json['positionNames'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      postCount: json['postCount'] != null ? int.parse(json['postCount'].toString()) : null,
+      postCount: json['postCount'] != null ? json['postCount'].toString() : null,
       realname: json['realname'] as String?,
       region: json['region'] as String?,
       remark: json['remark'] as String?,
-      roleId: json['roleId'] != null ? int.parse(json['roleId'].toString()) : null,
-      roleIds: (json['roleIds'] as List<dynamic>?)?.map((e) => int.parse(e.toString())).toList(),
+      roleId: json['roleId'] != null ? json['roleId'].toString() : null,
+      roleIds: (json['roleIds'] as List<dynamic>?)?.map((e) => e.toString()).toList(),
       roleNames: (json['roleNames'] as List<dynamic>?)?.map((e) => e as String).toList(),
       roles: (json['roles'] as List<dynamic>?)?.map((e) => e as String).toList(),
       status: json['status'] != null ? IdentityServiceV1User$Status.fromString(json['status'] as String) : null,
       telephone: json['telephone'] as String?,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       tenantName: json['tenantName'] as String?,
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
       username: json['username'] as String?,
     );
   }
@@ -12719,45 +12737,45 @@ class IdentityServiceV1User {
     final json = <String, dynamic>{};
     if (address != null) json['address'] = address;
     if (avatar != null) json['avatar'] = avatar;
-    if (commentCount != null) json['commentCount'] = commentCount.toString();
+    if (commentCount != null) json['commentCount'] = commentCount;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (deletedAt != null) json['deletedAt'] = deletedAt;
-    if (deletedBy != null) json['deletedBy'] = deletedBy.toString();
+    if (deletedBy != null) json['deletedBy'] = deletedBy;
     if (description != null) json['description'] = description;
     if (email != null) json['email'] = email;
-    if (followers != null) json['followers'] = followers.toString();
-    if (following != null) json['following'] = following.toString();
+    if (followers != null) json['followers'] = followers;
+    if (following != null) json['following'] = following;
     if (gender != null) json['gender'] = gender!.value;
-    if (id != null) json['id'] = id.toString();
+    if (id != null) json['id'] = id;
     if (lastLoginAt != null) json['lastLoginAt'] = lastLoginAt;
     if (lastLoginIp != null) json['lastLoginIp'] = lastLoginIp;
-    if (likeCount != null) json['likeCount'] = likeCount.toString();
+    if (likeCount != null) json['likeCount'] = likeCount;
     if (lockedUntil != null) json['lockedUntil'] = lockedUntil;
     if (mobile != null) json['mobile'] = mobile;
     if (nickname != null) json['nickname'] = nickname;
-    if (orgUnitId != null) json['orgUnitId'] = orgUnitId.toString();
-    if (orgUnitIds != null) json['orgUnitIds'] = orgUnitIds!.map((e) => e.toString()).toList();
+    if (orgUnitId != null) json['orgUnitId'] = orgUnitId;
+    if (orgUnitIds != null) json['orgUnitIds'] = orgUnitIds;
     if (orgUnitName != null) json['orgUnitName'] = orgUnitName;
     if (orgUnitNames != null) json['orgUnitNames'] = orgUnitNames;
-    if (positionId != null) json['positionId'] = positionId.toString();
-    if (positionIds != null) json['positionIds'] = positionIds!.map((e) => e.toString()).toList();
+    if (positionId != null) json['positionId'] = positionId;
+    if (positionIds != null) json['positionIds'] = positionIds;
     if (positionName != null) json['positionName'] = positionName;
     if (positionNames != null) json['positionNames'] = positionNames;
-    if (postCount != null) json['postCount'] = postCount.toString();
+    if (postCount != null) json['postCount'] = postCount;
     if (realname != null) json['realname'] = realname;
     if (region != null) json['region'] = region;
     if (remark != null) json['remark'] = remark;
-    if (roleId != null) json['roleId'] = roleId.toString();
-    if (roleIds != null) json['roleIds'] = roleIds!.map((e) => e.toString()).toList();
+    if (roleId != null) json['roleId'] = roleId;
+    if (roleIds != null) json['roleIds'] = roleIds;
     if (roleNames != null) json['roleNames'] = roleNames;
     if (roles != null) json['roles'] = roles;
     if (status != null) json['status'] = status!.value;
     if (telephone != null) json['telephone'] = telephone;
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (tenantName != null) json['tenantName'] = tenantName;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
     if (username != null) json['username'] = username;
     return json;
   }
@@ -12865,45 +12883,45 @@ class IdentityServiceV1User {
   IdentityServiceV1User copyWith({
     String? address,
     String? avatar,
-    int? commentCount,
+    String? commentCount,
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     String? deletedAt,
-    int? deletedBy,
+    String? deletedBy,
     String? description,
     String? email,
-    int? followers,
-    int? following,
+    String? followers,
+    String? following,
     IdentityServiceV1User$Gender? gender,
-    int? id,
+    String? id,
     String? lastLoginAt,
     String? lastLoginIp,
-    int? likeCount,
+    String? likeCount,
     String? lockedUntil,
     String? mobile,
     String? nickname,
-    int? orgUnitId,
-    List<int>? orgUnitIds,
+    String? orgUnitId,
+    List<String>? orgUnitIds,
     String? orgUnitName,
     List<String>? orgUnitNames,
-    int? positionId,
-    List<int>? positionIds,
+    String? positionId,
+    List<String>? positionIds,
     String? positionName,
     List<String>? positionNames,
-    int? postCount,
+    String? postCount,
     String? realname,
     String? region,
     String? remark,
-    int? roleId,
-    List<int>? roleIds,
+    String? roleId,
+    List<String>? roleIds,
     List<String>? roleNames,
     List<String>? roles,
     IdentityServiceV1User$Status? status,
     String? telephone,
-    int? tenantId,
+    String? tenantId,
     String? tenantName,
     String? updatedAt,
-    int? updatedBy,
+    String? updatedBy,
     String? username,
   }) {
     return IdentityServiceV1User(
@@ -12963,12 +12981,12 @@ class IdentityServiceV1User {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: tenantId
     final f2 = tenantId;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
     // field 3: tenantName
     final f3 = tenantName;
@@ -12978,12 +12996,12 @@ class IdentityServiceV1User {
     // field 4: orgUnitId
     final f4 = orgUnitId;
     if (f4 != null) {
-      w.writeInt64(4, f4);
+      w.writeInt64(4, int.parse(f4));
     }
     // field 5: orgUnitIds
     final f5 = orgUnitIds;
     if (f5 != null) {
-      w.writePackedVarintList(5, f5);
+      w.writePackedVarintList(5, f5.map(int.parse).toList());
     }
     // field 6: orgUnitName
     final f6 = orgUnitName;
@@ -12998,12 +13016,12 @@ class IdentityServiceV1User {
     // field 8: positionId
     final f8 = positionId;
     if (f8 != null) {
-      w.writeInt64(8, f8);
+      w.writeInt64(8, int.parse(f8));
     }
     // field 9: positionIds
     final f9 = positionIds;
     if (f9 != null) {
-      w.writePackedVarintList(9, f9);
+      w.writePackedVarintList(9, f9.map(int.parse).toList());
     }
     // field 10: positionName
     final f10 = positionName;
@@ -13018,12 +13036,12 @@ class IdentityServiceV1User {
     // field 12: roleId
     final f12 = roleId;
     if (f12 != null) {
-      w.writeInt64(12, f12);
+      w.writeInt64(12, int.parse(f12));
     }
     // field 13: roleIds
     final f13 = roleIds;
     if (f13 != null) {
-      w.writePackedVarintList(13, f13);
+      w.writePackedVarintList(13, f13.map(int.parse).toList());
     }
     // field 14: roles
     final f14 = roles;
@@ -13118,42 +13136,42 @@ class IdentityServiceV1User {
     // field 80: followers
     final f80 = followers;
     if (f80 != null) {
-      w.writeInt64(80, f80);
+      w.writeInt64(80, int.parse(f80));
     }
     // field 81: following
     final f81 = following;
     if (f81 != null) {
-      w.writeInt64(81, f81);
+      w.writeInt64(81, int.parse(f81));
     }
     // field 90: postCount
     final f90 = postCount;
     if (f90 != null) {
-      w.writeInt64(90, f90);
+      w.writeInt64(90, int.parse(f90));
     }
     // field 91: commentCount
     final f91 = commentCount;
     if (f91 != null) {
-      w.writeInt64(91, f91);
+      w.writeInt64(91, int.parse(f91));
     }
     // field 92: likeCount
     final f92 = likeCount;
     if (f92 != null) {
-      w.writeInt64(92, f92);
+      w.writeInt64(92, int.parse(f92));
     }
     // field 100: createdBy
     final f100 = createdBy;
     if (f100 != null) {
-      w.writeInt64(100, f100);
+      w.writeInt64(100, int.parse(f100));
     }
     // field 101: updatedBy
     final f101 = updatedBy;
     if (f101 != null) {
-      w.writeInt64(101, f101);
+      w.writeInt64(101, int.parse(f101));
     }
     // field 102: deletedBy
     final f102 = deletedBy;
     if (f102 != null) {
-      w.writeInt64(102, f102);
+      w.writeInt64(102, int.parse(f102));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -13182,12 +13200,12 @@ class IdentityServiceV1User {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: tenantId
         case 2: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 3: tenantName
@@ -13197,12 +13215,12 @@ class IdentityServiceV1User {
         }
         // field 4: orgUnitId
         case 4: {
-          m.orgUnitId = r.readInt64();
+          m.orgUnitId = r.readInt64().toString();
           break;
         }
         // field 5: orgUnitIds
         case 5: {
-          m.orgUnitIds = r.readVarintList();
+          m.orgUnitIds = r.readVarintList().map((e) => e.toString()).toList();
           break;
         }
         // field 6: orgUnitName
@@ -13217,12 +13235,12 @@ class IdentityServiceV1User {
         }
         // field 8: positionId
         case 8: {
-          m.positionId = r.readInt64();
+          m.positionId = r.readInt64().toString();
           break;
         }
         // field 9: positionIds
         case 9: {
-          m.positionIds = r.readVarintList();
+          m.positionIds = r.readVarintList().map((e) => e.toString()).toList();
           break;
         }
         // field 10: positionName
@@ -13237,12 +13255,12 @@ class IdentityServiceV1User {
         }
         // field 12: roleId
         case 12: {
-          m.roleId = r.readInt64();
+          m.roleId = r.readInt64().toString();
           break;
         }
         // field 13: roleIds
         case 13: {
-          m.roleIds = r.readVarintList();
+          m.roleIds = r.readVarintList().map((e) => e.toString()).toList();
           break;
         }
         // field 14: roles
@@ -13337,42 +13355,42 @@ class IdentityServiceV1User {
         }
         // field 80: followers
         case 80: {
-          m.followers = r.readInt64();
+          m.followers = r.readInt64().toString();
           break;
         }
         // field 81: following
         case 81: {
-          m.following = r.readInt64();
+          m.following = r.readInt64().toString();
           break;
         }
         // field 90: postCount
         case 90: {
-          m.postCount = r.readInt64();
+          m.postCount = r.readInt64().toString();
           break;
         }
         // field 91: commentCount
         case 91: {
-          m.commentCount = r.readInt64();
+          m.commentCount = r.readInt64().toString();
           break;
         }
         // field 92: likeCount
         case 92: {
-          m.likeCount = r.readInt64();
+          m.likeCount = r.readInt64().toString();
           break;
         }
         // field 100: createdBy
         case 100: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 101: updatedBy
         case 101: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 102: deletedBy
         case 102: {
-          m.deletedBy = r.readInt64();
+          m.deletedBy = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -13529,7 +13547,7 @@ class IdentityServiceV1UpdateUserRequest {
   ///
   /// Behaviors: REQUIRED
   IdentityServiceV1User? data;
-  int? id;
+  String? id;
   String? password;
   String? updateMask;
 
@@ -13545,7 +13563,7 @@ class IdentityServiceV1UpdateUserRequest {
     return IdentityServiceV1UpdateUserRequest(
       allowMissing: json['allowMissing'] as bool?,
       data: json['data'] != null ? IdentityServiceV1User.fromJson(json['data'] as Map<String, dynamic>) : null,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
       password: json['password'] as String?,
       updateMask: json['updateMask'] as String?,
     );
@@ -13555,7 +13573,7 @@ class IdentityServiceV1UpdateUserRequest {
     final json = <String, dynamic>{};
     if (allowMissing != null) json['allowMissing'] = allowMissing;
     if (data != null) json['data'] = data!.toJson();
-    if (id != null) json['id'] = id.toString();
+    if (id != null) json['id'] = id;
     if (password != null) json['password'] = password;
     if (updateMask != null) json['updateMask'] = updateMask;
     return json;
@@ -13590,7 +13608,7 @@ class IdentityServiceV1UpdateUserRequest {
   IdentityServiceV1UpdateUserRequest copyWith({
     bool? allowMissing,
     IdentityServiceV1User? data,
-    int? id,
+    String? id,
     String? password,
     String? updateMask,
   }) {
@@ -13614,7 +13632,7 @@ class IdentityServiceV1UpdateUserRequest {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: data
     final f2 = data;
@@ -13648,7 +13666,7 @@ class IdentityServiceV1UpdateUserRequest {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: data
@@ -14674,6 +14692,46 @@ class WorkflowServiceClient {
     return OaServiceV1GetTaskResponse.fromJson(result as Map<String, dynamic>);
   }
 
+  /// 手动催办（立即提醒当前审批人）
+  Future<Map<String, dynamic>> remindTask(OaServiceV1RemindTaskRequest request, {Map<String, String>? headers}) async {
+    final path = '/app/v1/oa/workflow/remind-task';
+    final body = jsonEncode(request.toJson());
+    final result = await _transport.unary(path, 'POST', body, TransportMeta(
+      service: 'WorkflowService',
+      method: 'RemindTask',
+    ), headers: headers);
+    return result as Map<String, dynamic>;
+  }
+
+  /// 退回重走（仅限退回至当前节点的 userTask 祖先）
+  Future<Map<String, dynamic>> returnTask(OaServiceV1ReturnTaskRequest request, {Map<String, String>? headers}) async {
+    final path = '/app/v1/oa/workflow/return-task';
+    final body = jsonEncode(request.toJson());
+    final result = await _transport.unary(path, 'POST', body, TransportMeta(
+      service: 'WorkflowService',
+      method: 'ReturnTask',
+    ), headers: headers);
+    return result as Map<String, dynamic>;
+  }
+
+  /// 查询可退回节点
+  Future<OaServiceV1ListReturnableNodesResponse> listReturnableNodes(OaServiceV1ListReturnableNodesRequest request, {Map<String, String>? headers}) async {
+    final path = '/app/v1/oa/workflow/returnable-nodes';
+    final queryParams = <String>[];
+    if (request.taskId != null) {
+      queryParams.add('taskId=${Uri.encodeComponent(request.taskId!.toString())}');
+    }
+    var uri = path;
+    if (queryParams.isNotEmpty) {
+      uri += '?${queryParams.join("&")}';
+    }
+    final result = await _transport.unary(uri, 'GET', null, TransportMeta(
+      service: 'WorkflowService',
+      method: 'ListReturnableNodes',
+    ), headers: headers);
+    return OaServiceV1ListReturnableNodesResponse.fromJson(result as Map<String, dynamic>);
+  }
+
   /// 获取申请表单定义（提交页动态渲染表单用）
   Future<OaServiceV1GetApplyFormResponse> getApplyForm(OaServiceV1GetApplyFormRequest request, {Map<String, String>? headers}) async {
     final path = '/app/v1/oa/workflow/apply-form';
@@ -14698,7 +14756,7 @@ class WorkflowServiceClient {
 
 /// 提交申请 - 请求
 class OaServiceV1SubmitApplyRequest {
-  int? businessId;
+  String? businessId;
   String? businessType;
   String? code;
   String? formData;
@@ -14714,7 +14772,7 @@ class OaServiceV1SubmitApplyRequest {
 
   factory OaServiceV1SubmitApplyRequest.fromJson(Map<String, dynamic> json) {
     return OaServiceV1SubmitApplyRequest(
-      businessId: json['businessId'] != null ? int.parse(json['businessId'].toString()) : null,
+      businessId: json['businessId'] != null ? json['businessId'].toString() : null,
       businessType: json['businessType'] as String?,
       code: json['code'] as String?,
       formData: json['formData'] as String?,
@@ -14724,7 +14782,7 @@ class OaServiceV1SubmitApplyRequest {
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (businessId != null) json['businessId'] = businessId.toString();
+    if (businessId != null) json['businessId'] = businessId;
     if (businessType != null) json['businessType'] = businessType;
     if (code != null) json['code'] = code;
     if (formData != null) json['formData'] = formData;
@@ -14759,7 +14817,7 @@ class OaServiceV1SubmitApplyRequest {
   ]);
 
   OaServiceV1SubmitApplyRequest copyWith({
-    int? businessId,
+    String? businessId,
     String? businessType,
     String? code,
     String? formData,
@@ -14805,7 +14863,7 @@ class OaServiceV1SubmitApplyRequest {
     // field 5: businessId
     final f5 = businessId;
     if (f5 != null) {
-      w.writeInt64(5, f5);
+      w.writeInt64(5, int.parse(f5));
     }
   }
 
@@ -14839,7 +14897,7 @@ class OaServiceV1SubmitApplyRequest {
         }
         // field 5: businessId
         case 5: {
-          m.businessId = r.readInt64();
+          m.businessId = r.readInt64().toString();
           break;
         }
         default: {
@@ -14854,7 +14912,7 @@ class OaServiceV1SubmitApplyRequest {
 
 /// 提交申请 - 回应
 class OaServiceV1SubmitApplyResponse {
-  int? instanceId;
+  String? instanceId;
 
   OaServiceV1SubmitApplyResponse({
     this.instanceId,
@@ -14862,13 +14920,13 @@ class OaServiceV1SubmitApplyResponse {
 
   factory OaServiceV1SubmitApplyResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1SubmitApplyResponse(
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (instanceId != null) json['instanceId'] = instanceId;
     return json;
   }
 
@@ -14891,7 +14949,7 @@ class OaServiceV1SubmitApplyResponse {
   ]);
 
   OaServiceV1SubmitApplyResponse copyWith({
-    int? instanceId,
+    String? instanceId,
   }) {
     return OaServiceV1SubmitApplyResponse(
       instanceId: instanceId ?? this.instanceId,
@@ -14909,7 +14967,7 @@ class OaServiceV1SubmitApplyResponse {
     // field 1: instanceId
     final f1 = instanceId;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
   }
 
@@ -14923,7 +14981,7 @@ class OaServiceV1SubmitApplyResponse {
       switch (r.fieldNumber) {
         // field 1: instanceId
         case 1: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         default: {
@@ -14942,7 +15000,7 @@ class OaServiceV1AuditTaskRequest {
   int? additionalApprover;
   String? comment;
   int? forwardTo;
-  int? taskId;
+  String? taskId;
 
   OaServiceV1AuditTaskRequest({
     this.action,
@@ -14958,7 +15016,7 @@ class OaServiceV1AuditTaskRequest {
       additionalApprover: json['additionalApprover'] as int?,
       comment: json['comment'] as String?,
       forwardTo: json['forwardTo'] as int?,
-      taskId: json['taskId'] != null ? int.parse(json['taskId'].toString()) : null,
+      taskId: json['taskId'] != null ? json['taskId'].toString() : null,
     );
   }
 
@@ -14968,7 +15026,7 @@ class OaServiceV1AuditTaskRequest {
     if (additionalApprover != null) json['additionalApprover'] = additionalApprover;
     if (comment != null) json['comment'] = comment;
     if (forwardTo != null) json['forwardTo'] = forwardTo;
-    if (taskId != null) json['taskId'] = taskId.toString();
+    if (taskId != null) json['taskId'] = taskId;
     return json;
   }
 
@@ -15003,7 +15061,7 @@ class OaServiceV1AuditTaskRequest {
     int? additionalApprover,
     String? comment,
     int? forwardTo,
-    int? taskId,
+    String? taskId,
   }) {
     return OaServiceV1AuditTaskRequest(
       action: action ?? this.action,
@@ -15025,7 +15083,7 @@ class OaServiceV1AuditTaskRequest {
     // field 1: taskId
     final f1 = taskId;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: action
     final f2 = action;
@@ -15059,7 +15117,7 @@ class OaServiceV1AuditTaskRequest {
       switch (r.fieldNumber) {
         // field 1: taskId
         case 1: {
-          m.taskId = r.readInt64();
+          m.taskId = r.readInt64().toString();
           break;
         }
         // field 2: action
@@ -15114,7 +15172,7 @@ enum OaServiceV1AuditAction {
 
 /// 撤回申请 - 请求
 class OaServiceV1WithdrawApplyRequest {
-  int? instanceId;
+  String? instanceId;
 
   OaServiceV1WithdrawApplyRequest({
     this.instanceId,
@@ -15122,13 +15180,13 @@ class OaServiceV1WithdrawApplyRequest {
 
   factory OaServiceV1WithdrawApplyRequest.fromJson(Map<String, dynamic> json) {
     return OaServiceV1WithdrawApplyRequest(
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (instanceId != null) json['instanceId'] = instanceId;
     return json;
   }
 
@@ -15151,7 +15209,7 @@ class OaServiceV1WithdrawApplyRequest {
   ]);
 
   OaServiceV1WithdrawApplyRequest copyWith({
-    int? instanceId,
+    String? instanceId,
   }) {
     return OaServiceV1WithdrawApplyRequest(
       instanceId: instanceId ?? this.instanceId,
@@ -15169,7 +15227,7 @@ class OaServiceV1WithdrawApplyRequest {
     // field 1: instanceId
     final f1 = instanceId;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
   }
 
@@ -15183,7 +15241,7 @@ class OaServiceV1WithdrawApplyRequest {
       switch (r.fieldNumber) {
         // field 1: instanceId
         case 1: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         default: {
@@ -15338,7 +15396,7 @@ enum OaServiceV1ListType {
 /// 查询我的任务 - 回应
 class OaServiceV1GetMyTasksResponse {
   List<OaServiceV1MyTaskItem>? items;
-  int? total;
+  String? total;
 
   OaServiceV1GetMyTasksResponse({
     this.items,
@@ -15348,14 +15406,14 @@ class OaServiceV1GetMyTasksResponse {
   factory OaServiceV1GetMyTasksResponse.fromJson(Map<String, dynamic> json) {
     return OaServiceV1GetMyTasksResponse(
       items: (json['items'] as List<dynamic>?)?.map((e) => OaServiceV1MyTaskItem.fromJson(e as Map<String, dynamic>)).toList(),
-      total: json['total'] != null ? int.parse(json['total'].toString()) : null,
+      total: json['total'] != null ? json['total'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
     if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
-    if (total != null) json['total'] = total.toString();
+    if (total != null) json['total'] = total;
     return json;
   }
 
@@ -15381,7 +15439,7 @@ class OaServiceV1GetMyTasksResponse {
 
   OaServiceV1GetMyTasksResponse copyWith({
     List<OaServiceV1MyTaskItem>? items,
-    int? total,
+    String? total,
   }) {
     return OaServiceV1GetMyTasksResponse(
       items: items ?? this.items,
@@ -15405,7 +15463,7 @@ class OaServiceV1GetMyTasksResponse {
     // field 2: total
     final f2 = total;
     if (f2 != null) {
-      w.writeInt64(2, f2);
+      w.writeInt64(2, int.parse(f2));
     }
   }
 
@@ -15424,7 +15482,7 @@ class OaServiceV1GetMyTasksResponse {
         }
         // field 2: total
         case 2: {
-          m.total = r.readInt64();
+          m.total = r.readInt64().toString();
           break;
         }
         default: {
@@ -15441,10 +15499,10 @@ class OaServiceV1GetMyTasksResponse {
 class OaServiceV1MyTaskItem {
   OaServiceV1WorkflowLog$LogAction? auditAction;
   String? createdAt;
-  int? instanceId;
+  String? instanceId;
   OaServiceV1WorkflowInstance$InstanceStatus? instanceStatus;
   String? statusLabel;
-  int? taskId;
+  String? taskId;
 
   OaServiceV1MyTaskItem({
     this.auditAction,
@@ -15459,10 +15517,10 @@ class OaServiceV1MyTaskItem {
     return OaServiceV1MyTaskItem(
       auditAction: json['auditAction'] != null ? OaServiceV1WorkflowLog$LogAction.fromString(json['auditAction'] as String) : null,
       createdAt: json['createdAt'] as String?,
-      instanceId: json['instanceId'] != null ? int.parse(json['instanceId'].toString()) : null,
+      instanceId: json['instanceId'] != null ? json['instanceId'].toString() : null,
       instanceStatus: json['instanceStatus'] != null ? OaServiceV1WorkflowInstance$InstanceStatus.fromString(json['instanceStatus'] as String) : null,
       statusLabel: json['statusLabel'] as String?,
-      taskId: json['taskId'] != null ? int.parse(json['taskId'].toString()) : null,
+      taskId: json['taskId'] != null ? json['taskId'].toString() : null,
     );
   }
 
@@ -15470,10 +15528,10 @@ class OaServiceV1MyTaskItem {
     final json = <String, dynamic>{};
     if (auditAction != null) json['auditAction'] = auditAction!.value;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (instanceId != null) json['instanceId'] = instanceId.toString();
+    if (instanceId != null) json['instanceId'] = instanceId;
     if (instanceStatus != null) json['instanceStatus'] = instanceStatus!.value;
     if (statusLabel != null) json['statusLabel'] = statusLabel;
-    if (taskId != null) json['taskId'] = taskId.toString();
+    if (taskId != null) json['taskId'] = taskId;
     return json;
   }
 
@@ -15508,10 +15566,10 @@ class OaServiceV1MyTaskItem {
   OaServiceV1MyTaskItem copyWith({
     OaServiceV1WorkflowLog$LogAction? auditAction,
     String? createdAt,
-    int? instanceId,
+    String? instanceId,
     OaServiceV1WorkflowInstance$InstanceStatus? instanceStatus,
     String? statusLabel,
-    int? taskId,
+    String? taskId,
   }) {
     return OaServiceV1MyTaskItem(
       auditAction: auditAction ?? this.auditAction,
@@ -15534,7 +15592,7 @@ class OaServiceV1MyTaskItem {
     // field 1: instanceId
     final f1 = instanceId;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: createdAt
     final f2 = createdAt;
@@ -15549,7 +15607,7 @@ class OaServiceV1MyTaskItem {
     // field 4: taskId
     final f4 = taskId;
     if (f4 != null) {
-      w.writeInt64(4, f4);
+      w.writeInt64(4, int.parse(f4));
     }
     // field 5: auditAction
     final f5 = auditAction;
@@ -15573,7 +15631,7 @@ class OaServiceV1MyTaskItem {
       switch (r.fieldNumber) {
         // field 1: instanceId
         case 1: {
-          m.instanceId = r.readInt64();
+          m.instanceId = r.readInt64().toString();
           break;
         }
         // field 2: createdAt
@@ -15588,7 +15646,7 @@ class OaServiceV1MyTaskItem {
         }
         // field 4: taskId
         case 4: {
-          m.taskId = r.readInt64();
+          m.taskId = r.readInt64().toString();
           break;
         }
         // field 5: auditAction
@@ -15616,6 +15674,7 @@ enum OaServiceV1WorkflowLog$LogAction {
   approve('APPROVE', 1),
   forward('FORWARD', 3),
   reject('REJECT', 2),
+  return_('RETURN', 5),
   submit('SUBMIT', 0),
   withdraw('WITHDRAW', 4);
 
@@ -15655,7 +15714,7 @@ enum OaServiceV1WorkflowInstance$InstanceStatus {
 
 /// 查询任务详情 - 请求
 class OaServiceV1GetTaskRequest {
-  int? id;
+  String? id;
 
   OaServiceV1GetTaskRequest({
     this.id,
@@ -15663,13 +15722,13 @@ class OaServiceV1GetTaskRequest {
 
   factory OaServiceV1GetTaskRequest.fromJson(Map<String, dynamic> json) {
     return OaServiceV1GetTaskRequest(
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      id: json['id'] != null ? json['id'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) json['id'] = id.toString();
+    if (id != null) json['id'] = id;
     return json;
   }
 
@@ -15692,7 +15751,7 @@ class OaServiceV1GetTaskRequest {
   ]);
 
   OaServiceV1GetTaskRequest copyWith({
-    int? id,
+    String? id,
   }) {
     return OaServiceV1GetTaskRequest(
       id: id ?? this.id,
@@ -15710,7 +15769,7 @@ class OaServiceV1GetTaskRequest {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
   }
 
@@ -15724,7 +15783,7 @@ class OaServiceV1GetTaskRequest {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         default: {
@@ -15859,19 +15918,19 @@ class OaServiceV1GetTaskResponse {
 
 /// 审批任务
 class OaServiceV1WorkflowTask {
-  int? assigneeUserId;
+  String? assigneeUserId;
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   String? deletedAt;
-  int? deletedBy;
+  String? deletedBy;
   ///
   /// Behaviors: OPTIONAL
-  int? id;
+  String? id;
   String? nodeId;
   OaServiceV1WorkflowTask$TaskStatus? taskStatus;
-  int? tenantId;
+  String? tenantId;
   String? updatedAt;
-  int? updatedBy;
+  String? updatedBy;
 
   OaServiceV1WorkflowTask({
     this.assigneeUserId,
@@ -15889,33 +15948,33 @@ class OaServiceV1WorkflowTask {
 
   factory OaServiceV1WorkflowTask.fromJson(Map<String, dynamic> json) {
     return OaServiceV1WorkflowTask(
-      assigneeUserId: json['assigneeUserId'] != null ? int.parse(json['assigneeUserId'].toString()) : null,
+      assigneeUserId: json['assigneeUserId'] != null ? json['assigneeUserId'].toString() : null,
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       deletedAt: json['deletedAt'] as String?,
-      deletedBy: json['deletedBy'] != null ? int.parse(json['deletedBy'].toString()) : null,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      deletedBy: json['deletedBy'] != null ? json['deletedBy'].toString() : null,
+      id: json['id'] != null ? json['id'].toString() : null,
       nodeId: json['nodeId'] as String?,
       taskStatus: json['taskStatus'] != null ? OaServiceV1WorkflowTask$TaskStatus.fromString(json['taskStatus'] as String) : null,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (assigneeUserId != null) json['assigneeUserId'] = assigneeUserId.toString();
+    if (assigneeUserId != null) json['assigneeUserId'] = assigneeUserId;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (deletedAt != null) json['deletedAt'] = deletedAt;
-    if (deletedBy != null) json['deletedBy'] = deletedBy.toString();
-    if (id != null) json['id'] = id.toString();
+    if (deletedBy != null) json['deletedBy'] = deletedBy;
+    if (id != null) json['id'] = id;
     if (nodeId != null) json['nodeId'] = nodeId;
     if (taskStatus != null) json['taskStatus'] = taskStatus!.value;
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
     return json;
   }
 
@@ -15958,17 +16017,17 @@ class OaServiceV1WorkflowTask {
   ]);
 
   OaServiceV1WorkflowTask copyWith({
-    int? assigneeUserId,
+    String? assigneeUserId,
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     String? deletedAt,
-    int? deletedBy,
-    int? id,
+    String? deletedBy,
+    String? id,
     String? nodeId,
     OaServiceV1WorkflowTask$TaskStatus? taskStatus,
-    int? tenantId,
+    String? tenantId,
     String? updatedAt,
-    int? updatedBy,
+    String? updatedBy,
   }) {
     return OaServiceV1WorkflowTask(
       assigneeUserId: assigneeUserId ?? this.assigneeUserId,
@@ -15996,7 +16055,7 @@ class OaServiceV1WorkflowTask {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: nodeId
     final f2 = nodeId;
@@ -16006,7 +16065,7 @@ class OaServiceV1WorkflowTask {
     // field 3: assigneeUserId
     final f3 = assigneeUserId;
     if (f3 != null) {
-      w.writeInt64(3, f3);
+      w.writeInt64(3, int.parse(f3));
     }
     // field 4: taskStatus
     final f4 = taskStatus;
@@ -16016,22 +16075,22 @@ class OaServiceV1WorkflowTask {
     // field 40: tenantId
     final f40 = tenantId;
     if (f40 != null) {
-      w.writeInt64(40, f40);
+      w.writeInt64(40, int.parse(f40));
     }
     // field 100: createdBy
     final f100 = createdBy;
     if (f100 != null) {
-      w.writeInt64(100, f100);
+      w.writeInt64(100, int.parse(f100));
     }
     // field 101: updatedBy
     final f101 = updatedBy;
     if (f101 != null) {
-      w.writeInt64(101, f101);
+      w.writeInt64(101, int.parse(f101));
     }
     // field 102: deletedBy
     final f102 = deletedBy;
     if (f102 != null) {
-      w.writeInt64(102, f102);
+      w.writeInt64(102, int.parse(f102));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -16060,7 +16119,7 @@ class OaServiceV1WorkflowTask {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: nodeId
@@ -16070,7 +16129,7 @@ class OaServiceV1WorkflowTask {
         }
         // field 3: assigneeUserId
         case 3: {
-          m.assigneeUserId = r.readInt64();
+          m.assigneeUserId = r.readInt64().toString();
           break;
         }
         // field 4: taskStatus
@@ -16080,22 +16139,22 @@ class OaServiceV1WorkflowTask {
         }
         // field 40: tenantId
         case 40: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 100: createdBy
         case 100: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 101: updatedBy
         case 101: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 102: deletedBy
         case 102: {
-          m.deletedBy = r.readInt64();
+          m.deletedBy = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -16147,17 +16206,17 @@ enum OaServiceV1WorkflowTask$TaskStatus {
 class OaServiceV1WorkflowLog {
   String? comment;
   String? createdAt;
-  int? createdBy;
+  String? createdBy;
   String? deletedAt;
-  int? deletedBy;
+  String? deletedBy;
   ///
   /// Behaviors: OPTIONAL
-  int? id;
+  String? id;
   OaServiceV1WorkflowLog$LogAction? logAction;
   String? nodeId;
-  int? tenantId;
+  String? tenantId;
   String? updatedAt;
-  int? updatedBy;
+  String? updatedBy;
 
   OaServiceV1WorkflowLog({
     this.comment,
@@ -16177,15 +16236,15 @@ class OaServiceV1WorkflowLog {
     return OaServiceV1WorkflowLog(
       comment: json['comment'] as String?,
       createdAt: json['createdAt'] as String?,
-      createdBy: json['createdBy'] != null ? int.parse(json['createdBy'].toString()) : null,
+      createdBy: json['createdBy'] != null ? json['createdBy'].toString() : null,
       deletedAt: json['deletedAt'] as String?,
-      deletedBy: json['deletedBy'] != null ? int.parse(json['deletedBy'].toString()) : null,
-      id: json['id'] != null ? int.parse(json['id'].toString()) : null,
+      deletedBy: json['deletedBy'] != null ? json['deletedBy'].toString() : null,
+      id: json['id'] != null ? json['id'].toString() : null,
       logAction: json['logAction'] != null ? OaServiceV1WorkflowLog$LogAction.fromString(json['logAction'] as String) : null,
       nodeId: json['nodeId'] as String?,
-      tenantId: json['tenantId'] != null ? int.parse(json['tenantId'].toString()) : null,
+      tenantId: json['tenantId'] != null ? json['tenantId'].toString() : null,
       updatedAt: json['updatedAt'] as String?,
-      updatedBy: json['updatedBy'] != null ? int.parse(json['updatedBy'].toString()) : null,
+      updatedBy: json['updatedBy'] != null ? json['updatedBy'].toString() : null,
     );
   }
 
@@ -16193,15 +16252,15 @@ class OaServiceV1WorkflowLog {
     final json = <String, dynamic>{};
     if (comment != null) json['comment'] = comment;
     if (createdAt != null) json['createdAt'] = createdAt;
-    if (createdBy != null) json['createdBy'] = createdBy.toString();
+    if (createdBy != null) json['createdBy'] = createdBy;
     if (deletedAt != null) json['deletedAt'] = deletedAt;
-    if (deletedBy != null) json['deletedBy'] = deletedBy.toString();
-    if (id != null) json['id'] = id.toString();
+    if (deletedBy != null) json['deletedBy'] = deletedBy;
+    if (id != null) json['id'] = id;
     if (logAction != null) json['logAction'] = logAction!.value;
     if (nodeId != null) json['nodeId'] = nodeId;
-    if (tenantId != null) json['tenantId'] = tenantId.toString();
+    if (tenantId != null) json['tenantId'] = tenantId;
     if (updatedAt != null) json['updatedAt'] = updatedAt;
-    if (updatedBy != null) json['updatedBy'] = updatedBy.toString();
+    if (updatedBy != null) json['updatedBy'] = updatedBy;
     return json;
   }
 
@@ -16246,15 +16305,15 @@ class OaServiceV1WorkflowLog {
   OaServiceV1WorkflowLog copyWith({
     String? comment,
     String? createdAt,
-    int? createdBy,
+    String? createdBy,
     String? deletedAt,
-    int? deletedBy,
-    int? id,
+    String? deletedBy,
+    String? id,
     OaServiceV1WorkflowLog$LogAction? logAction,
     String? nodeId,
-    int? tenantId,
+    String? tenantId,
     String? updatedAt,
-    int? updatedBy,
+    String? updatedBy,
   }) {
     return OaServiceV1WorkflowLog(
       comment: comment ?? this.comment,
@@ -16282,7 +16341,7 @@ class OaServiceV1WorkflowLog {
     // field 1: id
     final f1 = id;
     if (f1 != null) {
-      w.writeInt64(1, f1);
+      w.writeInt64(1, int.parse(f1));
     }
     // field 2: nodeId
     final f2 = nodeId;
@@ -16302,22 +16361,22 @@ class OaServiceV1WorkflowLog {
     // field 40: tenantId
     final f40 = tenantId;
     if (f40 != null) {
-      w.writeInt64(40, f40);
+      w.writeInt64(40, int.parse(f40));
     }
     // field 100: createdBy
     final f100 = createdBy;
     if (f100 != null) {
-      w.writeInt64(100, f100);
+      w.writeInt64(100, int.parse(f100));
     }
     // field 101: updatedBy
     final f101 = updatedBy;
     if (f101 != null) {
-      w.writeInt64(101, f101);
+      w.writeInt64(101, int.parse(f101));
     }
     // field 102: deletedBy
     final f102 = deletedBy;
     if (f102 != null) {
-      w.writeInt64(102, f102);
+      w.writeInt64(102, int.parse(f102));
     }
     // field 200: createdAt
     final f200 = createdAt;
@@ -16346,7 +16405,7 @@ class OaServiceV1WorkflowLog {
       switch (r.fieldNumber) {
         // field 1: id
         case 1: {
-          m.id = r.readInt64();
+          m.id = r.readInt64().toString();
           break;
         }
         // field 2: nodeId
@@ -16366,22 +16425,22 @@ class OaServiceV1WorkflowLog {
         }
         // field 40: tenantId
         case 40: {
-          m.tenantId = r.readInt64();
+          m.tenantId = r.readInt64().toString();
           break;
         }
         // field 100: createdBy
         case 100: {
-          m.createdBy = r.readInt64();
+          m.createdBy = r.readInt64().toString();
           break;
         }
         // field 101: updatedBy
         case 101: {
-          m.updatedBy = r.readInt64();
+          m.updatedBy = r.readInt64().toString();
           break;
         }
         // field 102: deletedBy
         case 102: {
-          m.deletedBy = r.readInt64();
+          m.deletedBy = r.readInt64().toString();
           break;
         }
         // field 200: createdAt
@@ -16397,6 +16456,480 @@ class OaServiceV1WorkflowLog {
         // field 202: deletedAt
         case 202: {
           m.deletedAt = r.readTimestampIso();
+          break;
+        }
+        default: {
+          r.skip();
+        }
+      }
+    }
+    return m;
+  }
+
+}
+
+/// 手动催办 - 请求
+class OaServiceV1RemindTaskRequest {
+  String? taskId;
+
+  OaServiceV1RemindTaskRequest({
+    this.taskId,
+  });
+
+  factory OaServiceV1RemindTaskRequest.fromJson(Map<String, dynamic> json) {
+    return OaServiceV1RemindTaskRequest(
+      taskId: json['taskId'] != null ? json['taskId'].toString() : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    final json = <String, dynamic>{};
+    if (taskId != null) json['taskId'] = taskId;
+    return json;
+  }
+
+  @override
+  String toString() {
+    return 'OaServiceV1RemindTaskRequest(taskId: $taskId)';
+  }
+
+  @override
+  bool operator ==(Object other) =>
+    identical(this, other) ||
+    other is OaServiceV1RemindTaskRequest &&
+      runtimeType == other.runtimeType
+      && taskId == other.taskId
+    ;
+
+  @override
+  int get hashCode => Object.hashAll([
+    taskId,
+  ]);
+
+  OaServiceV1RemindTaskRequest copyWith({
+    String? taskId,
+  }) {
+    return OaServiceV1RemindTaskRequest(
+      taskId: taskId ?? this.taskId,
+    );
+  }
+
+  /// 二进制 proto 编码（MQTT 等二进制传输用；字段按编号升序写出）
+  Uint8List writeToBuffer() {
+    final w = ProtoWireWriter();
+    _writeTo(w);
+    return w.toBuffer();
+  }
+
+  void _writeTo(ProtoWireWriter w) {
+    // field 1: taskId
+    final f1 = taskId;
+    if (f1 != null) {
+      w.writeInt64(1, int.parse(f1));
+    }
+  }
+
+  factory OaServiceV1RemindTaskRequest.fromBuffer(List<int> bytes) {
+    return OaServiceV1RemindTaskRequest._readFrom(ProtoWireReader(bytes));
+  }
+
+  static OaServiceV1RemindTaskRequest _readFrom(ProtoWireReader r) {
+    final m = OaServiceV1RemindTaskRequest();
+    while (r.next()) {
+      switch (r.fieldNumber) {
+        // field 1: taskId
+        case 1: {
+          m.taskId = r.readInt64().toString();
+          break;
+        }
+        default: {
+          r.skip();
+        }
+      }
+    }
+    return m;
+  }
+
+}
+
+/// 退回重走 - 请求
+class OaServiceV1ReturnTaskRequest {
+  String? comment;
+  String? targetNodeId;
+  String? taskId;
+
+  OaServiceV1ReturnTaskRequest({
+    this.comment,
+    this.targetNodeId,
+    this.taskId,
+  });
+
+  factory OaServiceV1ReturnTaskRequest.fromJson(Map<String, dynamic> json) {
+    return OaServiceV1ReturnTaskRequest(
+      comment: json['comment'] as String?,
+      targetNodeId: json['targetNodeId'] as String?,
+      taskId: json['taskId'] != null ? json['taskId'].toString() : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    final json = <String, dynamic>{};
+    if (comment != null) json['comment'] = comment;
+    if (targetNodeId != null) json['targetNodeId'] = targetNodeId;
+    if (taskId != null) json['taskId'] = taskId;
+    return json;
+  }
+
+  @override
+  String toString() {
+    return 'OaServiceV1ReturnTaskRequest(comment: $comment, targetNodeId: $targetNodeId, taskId: $taskId)';
+  }
+
+  @override
+  bool operator ==(Object other) =>
+    identical(this, other) ||
+    other is OaServiceV1ReturnTaskRequest &&
+      runtimeType == other.runtimeType
+      && comment == other.comment
+      && targetNodeId == other.targetNodeId
+      && taskId == other.taskId
+    ;
+
+  @override
+  int get hashCode => Object.hashAll([
+    comment,
+    targetNodeId,
+    taskId,
+  ]);
+
+  OaServiceV1ReturnTaskRequest copyWith({
+    String? comment,
+    String? targetNodeId,
+    String? taskId,
+  }) {
+    return OaServiceV1ReturnTaskRequest(
+      comment: comment ?? this.comment,
+      targetNodeId: targetNodeId ?? this.targetNodeId,
+      taskId: taskId ?? this.taskId,
+    );
+  }
+
+  /// 二进制 proto 编码（MQTT 等二进制传输用；字段按编号升序写出）
+  Uint8List writeToBuffer() {
+    final w = ProtoWireWriter();
+    _writeTo(w);
+    return w.toBuffer();
+  }
+
+  void _writeTo(ProtoWireWriter w) {
+    // field 1: taskId
+    final f1 = taskId;
+    if (f1 != null) {
+      w.writeInt64(1, int.parse(f1));
+    }
+    // field 2: targetNodeId
+    final f2 = targetNodeId;
+    if (f2 != null) {
+      w.writeString(2, f2);
+    }
+    // field 3: comment
+    final f3 = comment;
+    if (f3 != null) {
+      w.writeString(3, f3);
+    }
+  }
+
+  factory OaServiceV1ReturnTaskRequest.fromBuffer(List<int> bytes) {
+    return OaServiceV1ReturnTaskRequest._readFrom(ProtoWireReader(bytes));
+  }
+
+  static OaServiceV1ReturnTaskRequest _readFrom(ProtoWireReader r) {
+    final m = OaServiceV1ReturnTaskRequest();
+    while (r.next()) {
+      switch (r.fieldNumber) {
+        // field 1: taskId
+        case 1: {
+          m.taskId = r.readInt64().toString();
+          break;
+        }
+        // field 2: targetNodeId
+        case 2: {
+          m.targetNodeId = r.readString();
+          break;
+        }
+        // field 3: comment
+        case 3: {
+          m.comment = r.readString();
+          break;
+        }
+        default: {
+          r.skip();
+        }
+      }
+    }
+    return m;
+  }
+
+}
+
+/// 查询可退回节点 - 请求
+class OaServiceV1ListReturnableNodesRequest {
+  String? taskId;
+
+  OaServiceV1ListReturnableNodesRequest({
+    this.taskId,
+  });
+
+  factory OaServiceV1ListReturnableNodesRequest.fromJson(Map<String, dynamic> json) {
+    return OaServiceV1ListReturnableNodesRequest(
+      taskId: json['taskId'] != null ? json['taskId'].toString() : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    final json = <String, dynamic>{};
+    if (taskId != null) json['taskId'] = taskId;
+    return json;
+  }
+
+  @override
+  String toString() {
+    return 'OaServiceV1ListReturnableNodesRequest(taskId: $taskId)';
+  }
+
+  @override
+  bool operator ==(Object other) =>
+    identical(this, other) ||
+    other is OaServiceV1ListReturnableNodesRequest &&
+      runtimeType == other.runtimeType
+      && taskId == other.taskId
+    ;
+
+  @override
+  int get hashCode => Object.hashAll([
+    taskId,
+  ]);
+
+  OaServiceV1ListReturnableNodesRequest copyWith({
+    String? taskId,
+  }) {
+    return OaServiceV1ListReturnableNodesRequest(
+      taskId: taskId ?? this.taskId,
+    );
+  }
+
+  /// 二进制 proto 编码（MQTT 等二进制传输用；字段按编号升序写出）
+  Uint8List writeToBuffer() {
+    final w = ProtoWireWriter();
+    _writeTo(w);
+    return w.toBuffer();
+  }
+
+  void _writeTo(ProtoWireWriter w) {
+    // field 1: taskId
+    final f1 = taskId;
+    if (f1 != null) {
+      w.writeInt64(1, int.parse(f1));
+    }
+  }
+
+  factory OaServiceV1ListReturnableNodesRequest.fromBuffer(List<int> bytes) {
+    return OaServiceV1ListReturnableNodesRequest._readFrom(ProtoWireReader(bytes));
+  }
+
+  static OaServiceV1ListReturnableNodesRequest _readFrom(ProtoWireReader r) {
+    final m = OaServiceV1ListReturnableNodesRequest();
+    while (r.next()) {
+      switch (r.fieldNumber) {
+        // field 1: taskId
+        case 1: {
+          m.taskId = r.readInt64().toString();
+          break;
+        }
+        default: {
+          r.skip();
+        }
+      }
+    }
+    return m;
+  }
+
+}
+
+/// 查询可退回节点 - 回应
+class OaServiceV1ListReturnableNodesResponse {
+  List<OaServiceV1ReturnableNode>? items;
+
+  OaServiceV1ListReturnableNodesResponse({
+    this.items,
+  });
+
+  factory OaServiceV1ListReturnableNodesResponse.fromJson(Map<String, dynamic> json) {
+    return OaServiceV1ListReturnableNodesResponse(
+      items: (json['items'] as List<dynamic>?)?.map((e) => OaServiceV1ReturnableNode.fromJson(e as Map<String, dynamic>)).toList(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    final json = <String, dynamic>{};
+    if (items != null) json['items'] = items!.map((e) => e.toJson()).toList();
+    return json;
+  }
+
+  @override
+  String toString() {
+    return 'OaServiceV1ListReturnableNodesResponse(items: $items)';
+  }
+
+  @override
+  bool operator ==(Object other) =>
+    identical(this, other) ||
+    other is OaServiceV1ListReturnableNodesResponse &&
+      runtimeType == other.runtimeType
+      && items == other.items
+    ;
+
+  @override
+  int get hashCode => Object.hashAll([
+    items,
+  ]);
+
+  OaServiceV1ListReturnableNodesResponse copyWith({
+    List<OaServiceV1ReturnableNode>? items,
+  }) {
+    return OaServiceV1ListReturnableNodesResponse(
+      items: items ?? this.items,
+    );
+  }
+
+  /// 二进制 proto 编码（MQTT 等二进制传输用；字段按编号升序写出）
+  Uint8List writeToBuffer() {
+    final w = ProtoWireWriter();
+    _writeTo(w);
+    return w.toBuffer();
+  }
+
+  void _writeTo(ProtoWireWriter w) {
+    // field 1: items
+    final f1 = items;
+    if (f1 != null) {
+      for (final e in f1) { final cw = ProtoWireWriter(); e._writeTo(cw); w.writeRaw(1, cw.toBuffer()); }
+    }
+  }
+
+  factory OaServiceV1ListReturnableNodesResponse.fromBuffer(List<int> bytes) {
+    return OaServiceV1ListReturnableNodesResponse._readFrom(ProtoWireReader(bytes));
+  }
+
+  static OaServiceV1ListReturnableNodesResponse _readFrom(ProtoWireReader r) {
+    final m = OaServiceV1ListReturnableNodesResponse();
+    while (r.next()) {
+      switch (r.fieldNumber) {
+        // field 1: items
+        case 1: {
+          m.items = r.readNestedList().map(OaServiceV1ReturnableNode._readFrom).toList();
+          break;
+        }
+        default: {
+          r.skip();
+        }
+      }
+    }
+    return m;
+  }
+
+}
+
+/// 可退回节点
+class OaServiceV1ReturnableNode {
+  String? nodeId;
+  String? nodeName;
+
+  OaServiceV1ReturnableNode({
+    this.nodeId,
+    this.nodeName,
+  });
+
+  factory OaServiceV1ReturnableNode.fromJson(Map<String, dynamic> json) {
+    return OaServiceV1ReturnableNode(
+      nodeId: json['nodeId'] as String?,
+      nodeName: json['nodeName'] as String?,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    final json = <String, dynamic>{};
+    if (nodeId != null) json['nodeId'] = nodeId;
+    if (nodeName != null) json['nodeName'] = nodeName;
+    return json;
+  }
+
+  @override
+  String toString() {
+    return 'OaServiceV1ReturnableNode(nodeId: $nodeId, nodeName: $nodeName)';
+  }
+
+  @override
+  bool operator ==(Object other) =>
+    identical(this, other) ||
+    other is OaServiceV1ReturnableNode &&
+      runtimeType == other.runtimeType
+      && nodeId == other.nodeId
+      && nodeName == other.nodeName
+    ;
+
+  @override
+  int get hashCode => Object.hashAll([
+    nodeId,
+    nodeName,
+  ]);
+
+  OaServiceV1ReturnableNode copyWith({
+    String? nodeId,
+    String? nodeName,
+  }) {
+    return OaServiceV1ReturnableNode(
+      nodeId: nodeId ?? this.nodeId,
+      nodeName: nodeName ?? this.nodeName,
+    );
+  }
+
+  /// 二进制 proto 编码（MQTT 等二进制传输用；字段按编号升序写出）
+  Uint8List writeToBuffer() {
+    final w = ProtoWireWriter();
+    _writeTo(w);
+    return w.toBuffer();
+  }
+
+  void _writeTo(ProtoWireWriter w) {
+    // field 1: nodeId
+    final f1 = nodeId;
+    if (f1 != null) {
+      w.writeString(1, f1);
+    }
+    // field 2: nodeName
+    final f2 = nodeName;
+    if (f2 != null) {
+      w.writeString(2, f2);
+    }
+  }
+
+  factory OaServiceV1ReturnableNode.fromBuffer(List<int> bytes) {
+    return OaServiceV1ReturnableNode._readFrom(ProtoWireReader(bytes));
+  }
+
+  static OaServiceV1ReturnableNode _readFrom(ProtoWireReader r) {
+    final m = OaServiceV1ReturnableNode();
+    while (r.next()) {
+      switch (r.fieldNumber) {
+        // field 1: nodeId
+        case 1: {
+          m.nodeId = r.readString();
+          break;
+        }
+        // field 2: nodeName
+        case 2: {
+          m.nodeName = r.readString();
           break;
         }
         default: {

@@ -8,6 +8,9 @@ class _StorageKey {
 
   /// 最后一个登录的密码
   static const String lastLoginPassword = 'LAST_LOGIN_PASSWORD';
+
+  /// 最后一个登录的租户编号（留空=平台登录）
+  static const String lastTenantCode = 'LAST_TENANT_CODE';
 }
 
 /// 本地存储
@@ -33,3 +36,12 @@ class UserLoginCache {
     await _prefs.setString(_StorageKey.lastLoginPassword, password);
   }
 }
+
+  /// 最后一个登录的租户编号
+  String get lastTenantCode {
+    return _prefs.getString(_StorageKey.lastTenantCode) ?? "";
+  }
+
+  Future<void> setLastTenantCode(String tenantCode) async {
+    await _prefs.setString(_StorageKey.lastTenantCode, tenantCode);
+  }

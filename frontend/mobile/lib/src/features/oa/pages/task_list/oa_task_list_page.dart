@@ -133,7 +133,24 @@ class _OaTaskListPageState extends State<OaTaskListPage>
     }
   }
 
-  Future<void> _withdraw(int instanceId) async {
+  /// 手动催办：立即提醒当前审批人（仅进行中的申请显示入口）。
+  Future<void> _remind(String taskId) async {
+    if (taskId.isEmpty) return;
+    final result = await _service.remind(taskId: taskId);
+    if (!mounted) return;
+    final loc = S.of(context);
+    if (result is Status) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(result.message ?? loc.errorOccurred)));
+    } else {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(loc.oaTaskRemindDone)));
+    }
+  }
+
+  Future<void> _withdraw(String instanceId) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -274,10 +291,21 @@ class _OaTaskListPageState extends State<OaTaskListPage>
               style: const TextStyle(fontSize: 12),
             ),
             trailing: active
-                ? TextButton.icon(
-                    onPressed: () => _withdraw(row.instanceId ?? 0),
-                    icon: const Icon(Icons.undo, size: 16),
-                    label: const Text('撤回'),
+                ? Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TextButton.icon(
+                        onPressed: () => _remind(row.taskId ?? ''),
+                        icon: const Icon(Icons.notifications_active_outlined,
+                            size: 16),
+                        label: Text(loc.oaTaskRemind),
+                      ),
+                      TextButton.icon(
+                        onPressed: () => _withdraw(row.instanceId ?? ''),
+                        icon: const Icon(Icons.undo, size: 16),
+                        label: const Text('撤回'),
+                      ),
+                    ],
                   )
                 : Text(
                     DateTimeUtils.formatDateTime(row.createdAt),
@@ -317,7 +345,7 @@ class _OaTaskListPageState extends State<OaTaskListPage>
             return _buildListFooter(tab);
           }
           final row = tab.items[i];
-          final int taskId = row.taskId ?? 0;
+          final String taskId = row.taskId ?? '';
           // 已办 Tab 的动作走枚举本地化，待办保持服务端“待办”文案
           final statusText = switch (row.auditAction) {
             oaApi.OaServiceV1WorkflowLog$LogAction.submit => loc.oaLogActionSubmit,
@@ -337,10 +365,10 @@ class _OaTaskListPageState extends State<OaTaskListPage>
               DateTimeUtils.formatDateTime(row.createdAt),
               style: const TextStyle(fontSize: 11),
             ),
-            onTap: tappable && taskId > 0
+            onTap: tappable && taskId.isNotEmpty
                 ? () {
                     GoRouter.of(context).goNamed(RouteNames.oaTaskDetail,
-                        pathParameters: {'id': taskId.toString()});
+                        pathParameters: {'id': taskId});
                   }
                 : null,
           );

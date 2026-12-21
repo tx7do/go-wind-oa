@@ -224,7 +224,7 @@ class _ItemDraft {
   final category = TextEditingController();
   final amount = TextEditingController();
   final description = TextEditingController();
-  int? invoiceFileId;
+  String? invoiceFileId;
   bool invoiceUploading = false;
 
   void dispose() {

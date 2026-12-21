@@ -95,7 +95,7 @@ class _OaLeavePageState extends State<OaLeavePage> {
     }
     setState(() => _submitting = true);
     final result = await _service.submit(
-      leaveTypeId: _selectedType!.id ?? 0,
+      leaveTypeId: _selectedType!.id ?? '',
       startDate: _startDate!,
       endDate: _endDate!,
       reason: _reasonCtrl.text,

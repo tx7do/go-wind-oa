@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:cached_query/cached_query.dart' show MutationSuccess;
 
 import 'package:flutter_app/generated/l10n.dart';
+import 'package:flutter_app/src/core/repositories/index.dart';
 import 'package:flutter_app/src/core/utils/responsive_utils.dart';
 import 'package:flutter_app/src/features/auth/services/authentication_service.dart';
 import 'package:flutter_app/generated/api/app/service/v1/index.dart'
@@ -21,13 +22,25 @@ class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _tenantCodeController = TextEditingController();
   final _authService = AuthenticationService();
+  final _loginCache = UserLoginCache();
   bool _obscurePassword = true;
+
+  @override
+  void initState() {
+    super.initState();
+    // 回填上次登录的账号/密码/租户编号（UserLoginCache 此前无消费方，接线启用）
+    _usernameController.text = _loginCache.lastLoginAccount;
+    _passwordController.text = _loginCache.lastLoginPassword;
+    _tenantCodeController.text = _loginCache.lastTenantCode;
+  }
 
   @override
   void dispose() {
     _usernameController.dispose();
     _passwordController.dispose();
+    _tenantCodeController.dispose();
     super.dispose();
   }
 
@@ -40,6 +53,7 @@ class _LoginPageState extends State<LoginPage> {
         LoginParams(
           username: _usernameController.text.trim(),
           password: _passwordController.text,
+          tenantCode: _tenantCodeController.text.trim(),
         ),
       );
 
@@ -47,6 +61,10 @@ class _LoginPageState extends State<LoginPage> {
 
       if (result is MutationSuccess<AuthenticationServiceV1LoginResponse?> &&
           result.data != null) {
+        // 记住本次登录的账号/密码/租户编号，下次打开自动回填
+        _loginCache.setLastLoginAccount(_usernameController.text.trim());
+        _loginCache.setLastLoginPassword(_passwordController.text);
+        _loginCache.setLastTenantCode(_tenantCodeController.text.trim());
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(S.of(context).loginSuccess),
@@ -183,6 +201,22 @@ class _LoginPageState extends State<LoginPage> {
                               }
                               return null;
                             },
+                          ),
+                          SizedBox(height: isMobile ? 16.h : 18),
+
+                          // Tenant code（可选，留空=平台登录）
+                          TextFormField(
+                            controller: _tenantCodeController,
+                            decoration: InputDecoration(
+                              labelText: loc.tenantCode,
+                              hintText: loc.tenantCodeHint,
+                              prefixIcon: const Icon(Icons.corporate_fare),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(
+                                  isMobile ? 12.r : 14,
+                                ),
+                              ),
+                            ),
                           ),
                           SizedBox(height: isMobile ? 16.h : 18),
 

@@ -36,7 +36,7 @@ class LeaveService extends BaseService {
   /// 提交请假申请（服务端校验额度并创建 LEAVE 工作流实例）。
   /// start_half=PM 表示首日只请下午；end_half=AM 表示末日只请上午。
   Future<dynamic> submit({
-    required int leaveTypeId,
+    required String leaveTypeId,
     required DateTime startDate,
     required DateTime endDate,
     required String reason,

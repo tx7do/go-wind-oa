@@ -107,10 +107,13 @@ class AuthenticationService extends AuthService {
           grant_type: AuthenticationServiceV1GrantType.password,
           username: params.username,
           password: encryptedPassword,
+          tenant_code: params.tenantCode.isEmpty ? null : params.tenantCode,
         );
         final response = await _api.login(request);
         // 确保 token 被保存到缓存
         await doLoginSuccess(response);
+        // 令牌就绪后启动站内信 SSE 实时订阅
+        NotificationStreamService.instance.restart();
         return response;
       },
     );
@@ -179,5 +182,12 @@ class LoginParams {
   final String username;
   final String password;
 
-  const LoginParams({required this.username, required this.password});
+  /// 租户编号（可选）：留空为平台登录（平台超管）；租户员工填所属租户编号。
+  final String tenantCode;
+
+  const LoginParams({
+    required this.username,
+    required this.password,
+    this.tenantCode = '',
+  });
 }
