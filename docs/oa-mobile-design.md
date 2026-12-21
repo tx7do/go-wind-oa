@@ -88,8 +88,8 @@ cd backend/api && buf generate --template buf.app.dart.gen.yaml
 
 ### 4.2 站内信通知 ✅
 
-- 通知列表页从后端 `GET /app/v1/internal-message/my-messages` 拉取收件箱（core `ListMyMessages`，收件人过滤、排除已删除/已撤销）。`NotificationService`（`services/notification_service.dart`）封装 `listMessages`；页面在 `initState` 单次加载收件箱，并提供 `RefreshIndicator` 下拉刷新——**无定时轮询**（无 `Timer`/周期拉取）。
-- **无 SSE 实时推送**：app-service 的 `sse_server.go` 虽存在（持 `AuthenticationServiceClient` 验 token 后允许订阅），但 `InternalMessagePublisher` 只在 admin-service 注册、且仅对 admin 自身 HTTP `SendMessage` 路径触发。core 是 gRPC-only 无 SSE server，工作流通知经 core 进程内 `SendMessage` 落库后**不会**推 SSE。故移动端通知无实时推送，仅靠上述 REST 轮询延迟可见。详见 [oa-workflow-design.md](./oa-workflow-design.md) §5.5 与 §12。
+- 通知列表页从后端 `GET /app/v1/internal-message/my-messages` 拉取收件箱（core `ListMyMessages`，收件人过滤、排除已删除/已撤销）。`NotificationService`（`services/notification_service.dart`）封装 `listMessages`；页面在 `initState` 单次加载收件箱，并提供 `RefreshIndicator` 下拉刷新兜底。
+- **SSE 实时推送**：`NotificationStreamService`（`services/notification_stream_service.dart`）订阅 app SSE（`Environments.sseUrl`，`?stream=<访问令牌>` + Bearer，协议与 admin 网页端一致）。core 落库的站内信经 Redis 总线（`go-utils/pubsub`）广播到 app-service，其 SSE publisher 向对应流推送 `notification` 事件；页面监听该流收到即刷新收件箱。断线指数退避重连（2s→30s），无令牌不连接，登录成功后 `restart()`。详见 [oa-workflow-design.md](./oa-workflow-design.md) §5.5 与 §12。
 
 ### 4.3 考勤打卡 ✅
 
@@ -156,4 +156,4 @@ cd frontend/mobile && flutter run
 ## 7. 已知边界
 
 - 通知仅文本，无富媒体附件。
-- **移动端通知无 SSE 实时推送**：`InternalMessagePublisher`（SSE 推送）只在 admin-service 注册且仅对 admin 自身 `SendMessage` 路径生效；core gRPC-only 无 SSE server，app-service 的 `internal_message_service.go` 无 publisher。故工作流审批通知经 core 落库后不触发任何 SSE，移动端仅靠 REST 轮询 `listMyMessages` 延迟可见。机制与跨端影响详见 [oa-workflow-design.md](./oa-workflow-design.md) §5.5 与 §12。
+- **通知实时投递**：core 落库后经 Redis 总线（`go-utils/pubsub`，频道 `oa:notify:app`）扇出，app-service SSE publisher 按流（=访问令牌）推送，Flutter 端 `NotificationStreamService` 订阅并触发收件箱刷新。投递失败不回滚落库，下拉刷新兜底。详见 [oa-workflow-design.md](./oa-workflow-design.md) §5.8 与 §12。

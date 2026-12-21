@@ -39,15 +39,15 @@ The backend is built on the [go-kratos](https://go-kratos.dev/) microservice fra
 | Module | Description | Status |
 |------|------|------|
 | Workflow Engine | Linear state machine, countersign/or-sign, withdrawal, leader/position resolver, business hook | ✅ |
-| Approval Center | Pending/done/initiated lists, detail approval & forwarding, visual process-definition editor | ✅ |
+| Approval Center | Pending/done/my-applications lists, web-side submission (generic dynamic forms + dedicated leave form), withdraw, remind, forwarding, additional approver, return & rerun, delegation, visual process-definition editor, definition import/export | ✅ |
 | HR Attendance | GPS/Wi-Fi check-in, late/early-leave/absence/leave-aware settlement, holiday calendar, daily scheduled settlement | ✅ |
-| Leave Management | Types & quotas, half-day granularity, auto quota deduction on approval, auto-guided process definition | ✅ |
+| Leave Management | Types & quotas (with yearly carryover cap), half-day granularity, auto quota deduction on approval, auto-guided process definition | ✅ |
 | Expense Management | Multi-line items, invoice photo direct upload, auto-guided process definition | ✅ |
 | Business Trip / Overtime / Seal / Outing | Four same-shape approval documents; each creates a document and submits the matching v1 workflow (auto-guided definition). Terminal state only syncs document status — no quota side effects | ✅ |
-| Internal Messaging | Approval notifications persisted, inbox query. SSE push is effective only for admin's own SendMessage path; workflow notifications written via core do not trigger SSE | ✅ |
+| Internal Messaging | Approval notifications persisted + realtime delivery over a Redis bus (core fans out after persist; admin/app edge services push SSE to online sessions; mobile auto-reconnects), inbox query with polling fallback | ✅ |
 | Announcement Publishing | Reuses internal_message SendMessage fan-out (target_all for broadcast, ListUserIDsByOrgUnitIDs to expand org units into target_user_ids). No dedicated table | ✅ |
 | Directory | App-side read-only wrapper (with redact masking) + admin/mobile dual-end org-tree browsing and member lists | ✅ |
-| Form Engine | Field-schema-based dynamic form rendering (mobile generation, approval-side key-value display) | ✅ |
+| Form Engine | Field-schema-based dynamic form rendering (web submission, mobile submission, approval-side key-value display) + visual field editor (text/textarea/number/date/select, required, options, ordering) | ✅ |
 
 > The workflow engine is a subsystem of the collaborative office system, driving approval flows; it is not the system's identity.
 

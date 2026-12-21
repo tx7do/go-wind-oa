@@ -51,13 +51,13 @@
 
 ### Swagger UI
 
-- [Admin Swagger UI](http://localhost:6600/docs/)
-- [App Swagger UI](http://localhost:6700/docs/)
+- [Admin Swagger UI](http://localhost:6680/docs/)
+- [App Swagger UI](http://localhost:6780/docs/)
 
 ### openapi.yaml
 
-- [Admin openapi.yaml](http://localhost:6600/docs/openapi.yaml)
-- [App openapi.yaml](http://localhost:6700/docs/openapi.yaml)
+- [Admin openapi.yaml](http://localhost:6680/docs/openapi.yaml)
+- [App openapi.yaml](http://localhost:6780/docs/openapi.yaml)
 
 > core-service 为纯 gRPC 后端，不暴露 HTTP 文档，故无 Swagger 入口。
 

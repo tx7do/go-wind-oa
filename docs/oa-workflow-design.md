@@ -214,7 +214,7 @@ Mixin 均为 AutoIncrementId / TimeAt / OperatorID / TenantID（部分含 Remark
 
 `notifyManyAsync` 用 `context.WithoutCancel(ctx)` + 5s 超时 + `recover`，fire-and-forget 调用同进程 `InternalMessageService` 的 `SendMessage`。`context.WithoutCancel` 保留 viewer（SendMessage 从 viewer 推导发送者，防伪造），脱离已返回的 gRPC 请求生命周期。通知落 `internal_message_recipient` 表。
 
-> **SSE 投递的局限**：`InternalMessagePublisher`（SSE 推送）只在 admin-service 的 `internal_message_service.go` 里注册，且仅 admin-service 自身经 HTTP 暴露的 `SendMessage` 路径会触发它（写 recipient 后查收件人的 admin 会话 access token 并 Publish）。core 是 gRPC-only、无 SSE server；工作流通知走的是 core 进程内 `SendMessage`，因此**不会触发任何 SSE 推送**。该限制的接收端影响见 §12。通知失败不回滚状态机。
+> **SSE 实时投递链路**：站内信落库（写 recipient）与实时投递解耦。core 的 `sendNotification` 落库后按客户端类型（admin/app）查收件人的在线会话访问令牌，经 Redis Pub/Sub 总线（`github.com/tx7do/go-utils/pubsub`，OA 频道常量在 `pkg/notifybus`：`oa:notify:admin` / `oa:notify:app`）扇出事件（流名=令牌本体）；admin/app 边缘服务启动时各自订阅频道，收到事件后经本服务的 SSE publisher 向对应流推送。工作流通知、超时催办/升级、公告等一切经 core `SendMessage` 的通知均走此链路实时到达。投递失败不回滚落库，客户端以轮询/手动刷新兜底。
 
 ---
 
@@ -353,8 +353,8 @@ Composables（`src/api/composables/`）将上述 client 封装为 Vue Query hook
 ## 12. 已知边界与后续工作
 
 - **引擎入口全量包事务，定义管理仍无事务**：`SubmitApply` / `AuditTask`（通过/驳回/转办/加签）/ `WithdrawApply` 均经 `FlowStore.WithTx` 把引擎的整段状态迁移（实例/令牌/任务/日志落库）包入单一 `ent.Tx`，原子提交/回滚——中途失败不再残留半死实例（旧引擎 walker 在事务外推进，存在孤儿 PENDING 实例的暴露面）。仍无事务的：`WorkflowDefinition` CRUD（定义管理，单表操作）、列表查询。
-- **请假额度无过期/结转机制**：半天粒度已支持；天数计算已扣除休息日（委托 `AttendanceService.isRestDay`，节假日表优先否则按周末，与考勤结算一致）。但额度按年度 total/used 无过期清理、无跨年结转。
-- **工作流通知无 SSE 实时投递，admin 端有轮询兜底**。经 §5.8 所述，工作流引擎经 core 进程内 `SendMessage` 落库的通知不会触发 SSE（SSE publisher 只存在于 admin-service 且只对 admin 自身 HTTP `SendMessage` 路径生效）。各端实际表现：
-  - **移动端**：app-service 的 `internal_message_service.go` 无 SSE publisher，也无 `SendMessage`；通知页经 REST `GET /app/v1/internal-message/my-messages` 轮询拉取收件箱。core 落库的工作流通知因此**延迟可见、不丢失**（取决于下次轮询时机），但无实时推送。
-  - **管理后台**：`NoticeDropdown/useNotice.ts` 经 `InternalMessageRecipientService.ListUserInbox` 拉取收件箱，订阅 `globalSSEClient` 的 `"notification"` 事件（admin 自身 `SendMessage` 产生的新收件行实时到达），并以 30s 间隔定时轮询 `ListUserInbox` 兜底刷新。core 落库的工作流通知经此轮询在 ≤30s 内可见，不再需要手动重载；但仍非实时推送。
+- **请假额度跨年结转**：半天粒度已支持；天数计算已扣除休息日（委托 `AttendanceService.isRestDay`，节假日表优先否则按周末，与考勤结算一致）。跨年结转：类型可配 `carryover_days`（0=年底清零），考勤每日结算任务顺带执行结转——上年剩余额度按上限写入次年额度行（`carried_at` 幂等戳保证只结转一次），超上限部分作废；存量行保持可追溯。
+- **工作流通知经 Redis 总线实时投递**。core `SendMessage` 落库后经 `go-utils/pubsub` 广播，admin/app 边缘服务订阅后向各自 SSE 流推送（见 §5.8）。各端实际表现：
+  - **移动端**：`NotificationStreamService` 订阅 app SSE（`?stream=<access token>`，事件 `notification`），收到通知即刷新收件箱；断线指数退避重连（2s→30s），无令牌/未登录不连接。通知页另保留下拉刷新兜底。
+  - **管理后台**：admin 边缘服务订阅 `oa:notify:admin` 后向在线网页会话实时推送；`NoticeDropdown/useNotice.ts` 订阅 `"notification"` 事件整体重拉收件箱，另有 5 分钟轮询兜底 SSE 失联场景。
 - **通讯录无 DataScope 授权收敛**：app 只读通讯录 wrapper（`i_org_unit`/`i_user`）与 admin 侧 user/org_unit 端点均按租户隔离暴露，但未做按数据范围（DataScope）的可见性收敛。目录页展示全体租户用户及其部门标注，未做按部门过滤。留后续。
