@@ -298,6 +298,7 @@ const (
 	WorkflowLog_REJECT   WorkflowLog_LogAction = 2 // 驳回
 	WorkflowLog_FORWARD  WorkflowLog_LogAction = 3 // 转办
 	WorkflowLog_WITHDRAW WorkflowLog_LogAction = 4 // 撤回
+	WorkflowLog_RETURN   WorkflowLog_LogAction = 5 // 退回重走
 )
 
 // Enum value maps for WorkflowLog_LogAction.
@@ -308,6 +309,7 @@ var (
 		2: "REJECT",
 		3: "FORWARD",
 		4: "WITHDRAW",
+		5: "RETURN",
 	}
 	WorkflowLog_LogAction_value = map[string]int32{
 		"SUBMIT":   0,
@@ -315,6 +317,7 @@ var (
 		"REJECT":   2,
 		"FORWARD":  3,
 		"WITHDRAW": 4,
+		"RETURN":   5,
 	}
 )
 
@@ -1469,6 +1472,345 @@ func (x *WithdrawApplyRequest) GetInstanceId() int64 {
 	return 0
 }
 
+// 手动催办 - 请求
+type RemindTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TaskId        int64                  `protobuf:"varint,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"` // 任务ID
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemindTaskRequest) Reset() {
+	*x = RemindTaskRequest{}
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemindTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemindTaskRequest) ProtoMessage() {}
+
+func (x *RemindTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemindTaskRequest.ProtoReflect.Descriptor instead.
+func (*RemindTaskRequest) Descriptor() ([]byte, []int) {
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *RemindTaskRequest) GetTaskId() int64 {
+	if x != nil {
+		return x.TaskId
+	}
+	return 0
+}
+
+// 退回重走 - 请求
+type ReturnTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TaskId        int64                  `protobuf:"varint,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`                    // 任务ID
+	TargetNodeId  string                 `protobuf:"bytes,2,opt,name=target_node_id,json=targetNodeId,proto3" json:"target_node_id,omitempty"` // 退回目标节点ID
+	Comment       *string                `protobuf:"bytes,3,opt,name=comment,proto3,oneof" json:"comment,omitempty"`                           // 退回原因
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnTaskRequest) Reset() {
+	*x = ReturnTaskRequest{}
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnTaskRequest) ProtoMessage() {}
+
+func (x *ReturnTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnTaskRequest.ProtoReflect.Descriptor instead.
+func (*ReturnTaskRequest) Descriptor() ([]byte, []int) {
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ReturnTaskRequest) GetTaskId() int64 {
+	if x != nil {
+		return x.TaskId
+	}
+	return 0
+}
+
+func (x *ReturnTaskRequest) GetTargetNodeId() string {
+	if x != nil {
+		return x.TargetNodeId
+	}
+	return ""
+}
+
+func (x *ReturnTaskRequest) GetComment() string {
+	if x != nil && x.Comment != nil {
+		return *x.Comment
+	}
+	return ""
+}
+
+// 查询可退回节点 - 请求
+type ListReturnableNodesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TaskId        int64                  `protobuf:"varint,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"` // 任务ID
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListReturnableNodesRequest) Reset() {
+	*x = ListReturnableNodesRequest{}
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListReturnableNodesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListReturnableNodesRequest) ProtoMessage() {}
+
+func (x *ListReturnableNodesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListReturnableNodesRequest.ProtoReflect.Descriptor instead.
+func (*ListReturnableNodesRequest) Descriptor() ([]byte, []int) {
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ListReturnableNodesRequest) GetTaskId() int64 {
+	if x != nil {
+		return x.TaskId
+	}
+	return 0
+}
+
+// 可退回节点
+type ReturnableNode struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	NodeId        string                 `protobuf:"bytes,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`       // 图节点ID
+	NodeName      string                 `protobuf:"bytes,2,opt,name=node_name,json=nodeName,proto3" json:"node_name,omitempty"` // 节点名称
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnableNode) Reset() {
+	*x = ReturnableNode{}
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnableNode) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnableNode) ProtoMessage() {}
+
+func (x *ReturnableNode) ProtoReflect() protoreflect.Message {
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnableNode.ProtoReflect.Descriptor instead.
+func (*ReturnableNode) Descriptor() ([]byte, []int) {
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ReturnableNode) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *ReturnableNode) GetNodeName() string {
+	if x != nil {
+		return x.NodeName
+	}
+	return ""
+}
+
+// 查询可退回节点 - 回应
+type ListReturnableNodesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*ReturnableNode      `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListReturnableNodesResponse) Reset() {
+	*x = ListReturnableNodesResponse{}
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListReturnableNodesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListReturnableNodesResponse) ProtoMessage() {}
+
+func (x *ListReturnableNodesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListReturnableNodesResponse.ProtoReflect.Descriptor instead.
+func (*ListReturnableNodesResponse) Descriptor() ([]byte, []int) {
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ListReturnableNodesResponse) GetItems() []*ReturnableNode {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+// 导出流程定义 - 回应
+type ExportWorkflowDefinitionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Content       string                 `protobuf:"bytes,1,opt,name=content,proto3" json:"content,omitempty"` // 定义文件内容
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExportWorkflowDefinitionResponse) Reset() {
+	*x = ExportWorkflowDefinitionResponse{}
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExportWorkflowDefinitionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExportWorkflowDefinitionResponse) ProtoMessage() {}
+
+func (x *ExportWorkflowDefinitionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExportWorkflowDefinitionResponse.ProtoReflect.Descriptor instead.
+func (*ExportWorkflowDefinitionResponse) Descriptor() ([]byte, []int) {
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *ExportWorkflowDefinitionResponse) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+// 导入流程定义 - 请求
+type ImportWorkflowDefinitionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Content       string                 `protobuf:"bytes,1,opt,name=content,proto3" json:"content,omitempty"` // 定义文件内容
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ImportWorkflowDefinitionRequest) Reset() {
+	*x = ImportWorkflowDefinitionRequest{}
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImportWorkflowDefinitionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImportWorkflowDefinitionRequest) ProtoMessage() {}
+
+func (x *ImportWorkflowDefinitionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImportWorkflowDefinitionRequest.ProtoReflect.Descriptor instead.
+func (*ImportWorkflowDefinitionRequest) Descriptor() ([]byte, []int) {
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ImportWorkflowDefinitionRequest) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
 // 审批任务 - 请求
 type AuditTaskRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
@@ -1483,7 +1825,7 @@ type AuditTaskRequest struct {
 
 func (x *AuditTaskRequest) Reset() {
 	*x = AuditTaskRequest{}
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[14]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1495,7 +1837,7 @@ func (x *AuditTaskRequest) String() string {
 func (*AuditTaskRequest) ProtoMessage() {}
 
 func (x *AuditTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[14]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1508,7 +1850,7 @@ func (x *AuditTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuditTaskRequest.ProtoReflect.Descriptor instead.
 func (*AuditTaskRequest) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{14}
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *AuditTaskRequest) GetTaskId() int64 {
@@ -1558,7 +1900,7 @@ type GetMyTasksRequest struct {
 
 func (x *GetMyTasksRequest) Reset() {
 	*x = GetMyTasksRequest{}
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[15]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1570,7 +1912,7 @@ func (x *GetMyTasksRequest) String() string {
 func (*GetMyTasksRequest) ProtoMessage() {}
 
 func (x *GetMyTasksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[15]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1583,7 +1925,7 @@ func (x *GetMyTasksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyTasksRequest.ProtoReflect.Descriptor instead.
 func (*GetMyTasksRequest) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{15}
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *GetMyTasksRequest) GetListType() ListType {
@@ -1618,7 +1960,7 @@ type GetMyTasksResponse struct {
 
 func (x *GetMyTasksResponse) Reset() {
 	*x = GetMyTasksResponse{}
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[16]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1630,7 +1972,7 @@ func (x *GetMyTasksResponse) String() string {
 func (*GetMyTasksResponse) ProtoMessage() {}
 
 func (x *GetMyTasksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[16]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1643,7 +1985,7 @@ func (x *GetMyTasksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyTasksResponse.ProtoReflect.Descriptor instead.
 func (*GetMyTasksResponse) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{16}
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetMyTasksResponse) GetItems() []*MyTaskItem {
@@ -1673,7 +2015,7 @@ type GetTaskRequest struct {
 
 func (x *GetTaskRequest) Reset() {
 	*x = GetTaskRequest{}
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[17]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1685,7 +2027,7 @@ func (x *GetTaskRequest) String() string {
 func (*GetTaskRequest) ProtoMessage() {}
 
 func (x *GetTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[17]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1698,7 +2040,7 @@ func (x *GetTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTaskRequest.ProtoReflect.Descriptor instead.
 func (*GetTaskRequest) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{17}
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *GetTaskRequest) GetQueryBy() isGetTaskRequest_QueryBy {
@@ -1739,7 +2081,7 @@ type GetTaskResponse struct {
 
 func (x *GetTaskResponse) Reset() {
 	*x = GetTaskResponse{}
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[18]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1751,7 +2093,7 @@ func (x *GetTaskResponse) String() string {
 func (*GetTaskResponse) ProtoMessage() {}
 
 func (x *GetTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[18]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1764,7 +2106,7 @@ func (x *GetTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTaskResponse.ProtoReflect.Descriptor instead.
 func (*GetTaskResponse) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{18}
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *GetTaskResponse) GetTask() *WorkflowTask {
@@ -1802,7 +2144,7 @@ type WorkflowDelegation struct {
 
 func (x *WorkflowDelegation) Reset() {
 	*x = WorkflowDelegation{}
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[19]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1814,7 +2156,7 @@ func (x *WorkflowDelegation) String() string {
 func (*WorkflowDelegation) ProtoMessage() {}
 
 func (x *WorkflowDelegation) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[19]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1827,7 +2169,7 @@ func (x *WorkflowDelegation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkflowDelegation.ProtoReflect.Descriptor instead.
 func (*WorkflowDelegation) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{19}
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *WorkflowDelegation) GetId() int64 {
@@ -1875,7 +2217,7 @@ type SetWorkflowDelegationRequest struct {
 
 func (x *SetWorkflowDelegationRequest) Reset() {
 	*x = SetWorkflowDelegationRequest{}
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[20]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1887,7 +2229,7 @@ func (x *SetWorkflowDelegationRequest) String() string {
 func (*SetWorkflowDelegationRequest) ProtoMessage() {}
 
 func (x *SetWorkflowDelegationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[20]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1900,7 +2242,7 @@ func (x *SetWorkflowDelegationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWorkflowDelegationRequest.ProtoReflect.Descriptor instead.
 func (*SetWorkflowDelegationRequest) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{20}
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *SetWorkflowDelegationRequest) GetData() *WorkflowDelegation {
@@ -1921,7 +2263,7 @@ type ListWorkflowDelegationResponse struct {
 
 func (x *ListWorkflowDelegationResponse) Reset() {
 	*x = ListWorkflowDelegationResponse{}
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[21]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1933,7 +2275,7 @@ func (x *ListWorkflowDelegationResponse) String() string {
 func (*ListWorkflowDelegationResponse) ProtoMessage() {}
 
 func (x *ListWorkflowDelegationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[21]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1946,7 +2288,7 @@ func (x *ListWorkflowDelegationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListWorkflowDelegationResponse.ProtoReflect.Descriptor instead.
 func (*ListWorkflowDelegationResponse) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{21}
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ListWorkflowDelegationResponse) GetItems() []*WorkflowDelegation {
@@ -1973,7 +2315,7 @@ type DeleteWorkflowDelegationRequest struct {
 
 func (x *DeleteWorkflowDelegationRequest) Reset() {
 	*x = DeleteWorkflowDelegationRequest{}
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[22]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1985,7 +2327,7 @@ func (x *DeleteWorkflowDelegationRequest) String() string {
 func (*DeleteWorkflowDelegationRequest) ProtoMessage() {}
 
 func (x *DeleteWorkflowDelegationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_workflow_proto_msgTypes[22]
+	mi := &file_oa_service_v1_workflow_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1998,7 +2340,7 @@ func (x *DeleteWorkflowDelegationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteWorkflowDelegationRequest.ProtoReflect.Descriptor instead.
 func (*DeleteWorkflowDelegationRequest) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{22}
+	return file_oa_service_v1_workflow_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *DeleteWorkflowDelegationRequest) GetId() int64 {
@@ -2136,7 +2478,7 @@ const file_oa_service_v1_workflow_proto_rawDesc = "" +
 	"\v_deleted_byB\r\n" +
 	"\v_created_atB\r\n" +
 	"\v_updated_atB\r\n" +
-	"\v_deleted_at\"\xde\a\n" +
+	"\v_deleted_at\"\xea\a\n" +
 	"\vWorkflowLog\x12&\n" +
 	"\x02id\x18\x01 \x01(\x03B\x11\xe0A\x01\xbaG\v\x92\x02\b日志IDH\x00R\x02id\x88\x01\x01\x12/\n" +
 	"\anode_id\x18\x02 \x01(\tB\x11\xbaG\x0e\x92\x02\v图节点IDH\x01R\x06nodeId\x88\x01\x01\x12\\\n" +
@@ -2156,7 +2498,7 @@ const file_oa_service_v1_workflow_proto_rawDesc = "" +
 	"updated_at\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x12\xbaG\x0f\x92\x02\f更新时间H\tR\tupdatedAt\x88\x01\x01\x12S\n" +
 	"\n" +
 	"deleted_at\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x12\xbaG\x0f\x92\x02\f删除时间H\n" +
-	"R\tdeletedAt\x88\x01\x01\"K\n" +
+	"R\tdeletedAt\x88\x01\x01\"W\n" +
 	"\tLogAction\x12\n" +
 	"\n" +
 	"\x06SUBMIT\x10\x00\x12\v\n" +
@@ -2164,7 +2506,9 @@ const file_oa_service_v1_workflow_proto_rawDesc = "" +
 	"\n" +
 	"\x06REJECT\x10\x02\x12\v\n" +
 	"\aFORWARD\x10\x03\x12\f\n" +
-	"\bWITHDRAW\x10\x04B\x05\n" +
+	"\bWITHDRAW\x10\x04\x12\n" +
+	"\n" +
+	"\x06RETURN\x10\x05B\x05\n" +
 	"\x03_idB\n" +
 	"\n" +
 	"\b_node_idB\r\n" +
@@ -2236,7 +2580,26 @@ const file_oa_service_v1_workflow_proto_rawDesc = "" +
 	"formSchema\"G\n" +
 	"\x14WithdrawApplyRequest\x12/\n" +
 	"\vinstance_id\x18\x01 \x01(\x03B\x0e\xbaG\v\x92\x02\b实例IDR\n" +
-	"instanceId\"\xb9\x02\n" +
+	"instanceId\"<\n" +
+	"\x11RemindTaskRequest\x12'\n" +
+	"\atask_id\x18\x01 \x01(\x03B\x0e\xbaG\v\x92\x02\b任务IDR\x06taskId\"\xe8\x01\n" +
+	"\x11ReturnTaskRequest\x12'\n" +
+	"\atask_id\x18\x01 \x01(\x03B\x0e\xbaG\v\x92\x02\b任务IDR\x06taskId\x12k\n" +
+	"\x0etarget_node_id\x18\x02 \x01(\tBE\xbaGB\x92\x02?退回目标节点ID（须为当前节点的 userTask 祖先）R\ftargetNodeId\x121\n" +
+	"\acomment\x18\x03 \x01(\tB\x12\xbaG\x0f\x92\x02\f退回原因H\x00R\acomment\x88\x01\x01B\n" +
+	"\n" +
+	"\b_comment\"E\n" +
+	"\x1aListReturnableNodesRequest\x12'\n" +
+	"\atask_id\x18\x01 \x01(\x03B\x0e\xbaG\v\x92\x02\b任务IDR\x06taskId\"m\n" +
+	"\x0eReturnableNode\x12*\n" +
+	"\anode_id\x18\x01 \x01(\tB\x11\xbaG\x0e\x92\x02\v图节点IDR\x06nodeId\x12/\n" +
+	"\tnode_name\x18\x02 \x01(\tB\x12\xbaG\x0f\x92\x02\f节点名称R\bnodeName\"R\n" +
+	"\x1bListReturnableNodesResponse\x123\n" +
+	"\x05items\x18\x01 \x03(\v2\x1d.oa.service.v1.ReturnableNodeR\x05items\"\x8c\x01\n" +
+	" ExportWorkflowDefinitionResponse\x12h\n" +
+	"\acontent\x18\x01 \x01(\tBN\xbaGK\x92\x02H定义文件内容（JSON：code/version/nodeConfig/formSchema/remark）R\acontent\"n\n" +
+	"\x1fImportWorkflowDefinitionRequest\x12K\n" +
+	"\acontent\x18\x01 \x01(\tB1\xbaG.\x92\x02+定义文件内容（JSON，导出格式）R\acontent\"\xb9\x02\n" +
 	"\x10AuditTaskRequest\x12'\n" +
 	"\atask_id\x18\x01 \x01(\x03B\x0e\xbaG\v\x92\x02\b任务IDR\x06taskId\x12F\n" +
 	"\x06action\x18\x02 \x01(\x0e2\x1a.oa.service.v1.AuditActionB\x12\xbaG\x0f\x92\x02\f审批动作R\x06action\x129\n" +
@@ -2296,7 +2659,7 @@ const file_oa_service_v1_workflow_proto_rawDesc = "" +
 	"\bListType\x12\v\n" +
 	"\aPENDING\x10\x00\x12\b\n" +
 	"\x04DONE\x10\x01\x12\r\n" +
-	"\tSUBMITTED\x10\x022\xdc\t\n" +
+	"\tSUBMITTED\x10\x022\xcd\r\n" +
 	"\x0fWorkflowService\x12o\n" +
 	"\x18CreateWorkflowDefinition\x12..oa.service.v1.CreateWorkflowDefinitionRequest\x1a!.oa.service.v1.WorkflowDefinition\"\x00\x12d\n" +
 	"\x16ListWorkflowDefinition\x12\x19.pagination.PagingRequest\x1a-.oa.service.v1.ListWorkflowDefinitionResponse\"\x00\x12d\n" +
@@ -2308,7 +2671,14 @@ const file_oa_service_v1_workflow_proto_rawDesc = "" +
 	"\fGetApplyForm\x12\".oa.service.v1.GetApplyFormRequest\x1a#.oa.service.v1.GetApplyFormResponse\"\x00\x12S\n" +
 	"\n" +
 	"GetMyTasks\x12 .oa.service.v1.GetMyTasksRequest\x1a!.oa.service.v1.GetMyTasksResponse\"\x00\x12J\n" +
-	"\aGetTask\x12\x1d.oa.service.v1.GetTaskRequest\x1a\x1e.oa.service.v1.GetTaskResponse\"\x00\x12i\n" +
+	"\aGetTask\x12\x1d.oa.service.v1.GetTaskRequest\x1a\x1e.oa.service.v1.GetTaskResponse\"\x00\x12H\n" +
+	"\n" +
+	"RemindTask\x12 .oa.service.v1.RemindTaskRequest\x1a\x16.google.protobuf.Empty\"\x00\x12H\n" +
+	"\n" +
+	"ReturnTask\x12 .oa.service.v1.ReturnTaskRequest\x1a\x16.google.protobuf.Empty\"\x00\x12n\n" +
+	"\x13ListReturnableNodes\x12).oa.service.v1.ListReturnableNodesRequest\x1a*.oa.service.v1.ListReturnableNodesResponse\"\x00\x12z\n" +
+	"\x18ExportWorkflowDefinition\x12+.oa.service.v1.GetWorkflowDefinitionRequest\x1a/.oa.service.v1.ExportWorkflowDefinitionResponse\"\x00\x12o\n" +
+	"\x18ImportWorkflowDefinition\x12..oa.service.v1.ImportWorkflowDefinitionRequest\x1a!.oa.service.v1.WorkflowDefinition\"\x00\x12i\n" +
 	"\x15SetWorkflowDelegation\x12+.oa.service.v1.SetWorkflowDelegationRequest\x1a!.oa.service.v1.WorkflowDelegation\"\x00\x12d\n" +
 	"\x16ListWorkflowDelegation\x12\x19.pagination.PagingRequest\x1a-.oa.service.v1.ListWorkflowDelegationResponse\"\x00\x12d\n" +
 	"\x18DeleteWorkflowDelegation\x12..oa.service.v1.DeleteWorkflowDelegationRequest\x1a\x16.google.protobuf.Empty\"\x00B\xa2\x01\n" +
@@ -2327,7 +2697,7 @@ func file_oa_service_v1_workflow_proto_rawDescGZIP() []byte {
 }
 
 var file_oa_service_v1_workflow_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
-var file_oa_service_v1_workflow_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_oa_service_v1_workflow_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_oa_service_v1_workflow_proto_goTypes = []any{
 	(AuditAction)(0),                         // 0: oa.service.v1.AuditAction
 	(ListType)(0),                            // 1: oa.service.v1.ListType
@@ -2349,84 +2719,102 @@ var file_oa_service_v1_workflow_proto_goTypes = []any{
 	(*GetApplyFormRequest)(nil),              // 17: oa.service.v1.GetApplyFormRequest
 	(*GetApplyFormResponse)(nil),             // 18: oa.service.v1.GetApplyFormResponse
 	(*WithdrawApplyRequest)(nil),             // 19: oa.service.v1.WithdrawApplyRequest
-	(*AuditTaskRequest)(nil),                 // 20: oa.service.v1.AuditTaskRequest
-	(*GetMyTasksRequest)(nil),                // 21: oa.service.v1.GetMyTasksRequest
-	(*GetMyTasksResponse)(nil),               // 22: oa.service.v1.GetMyTasksResponse
-	(*GetTaskRequest)(nil),                   // 23: oa.service.v1.GetTaskRequest
-	(*GetTaskResponse)(nil),                  // 24: oa.service.v1.GetTaskResponse
-	(*WorkflowDelegation)(nil),               // 25: oa.service.v1.WorkflowDelegation
-	(*SetWorkflowDelegationRequest)(nil),     // 26: oa.service.v1.SetWorkflowDelegationRequest
-	(*ListWorkflowDelegationResponse)(nil),   // 27: oa.service.v1.ListWorkflowDelegationResponse
-	(*DeleteWorkflowDelegationRequest)(nil),  // 28: oa.service.v1.DeleteWorkflowDelegationRequest
-	(*timestamppb.Timestamp)(nil),            // 29: google.protobuf.Timestamp
-	(*fieldmaskpb.FieldMask)(nil),            // 30: google.protobuf.FieldMask
-	(*v1.PagingRequest)(nil),                 // 31: pagination.PagingRequest
-	(*emptypb.Empty)(nil),                    // 32: google.protobuf.Empty
+	(*RemindTaskRequest)(nil),                // 20: oa.service.v1.RemindTaskRequest
+	(*ReturnTaskRequest)(nil),                // 21: oa.service.v1.ReturnTaskRequest
+	(*ListReturnableNodesRequest)(nil),       // 22: oa.service.v1.ListReturnableNodesRequest
+	(*ReturnableNode)(nil),                   // 23: oa.service.v1.ReturnableNode
+	(*ListReturnableNodesResponse)(nil),      // 24: oa.service.v1.ListReturnableNodesResponse
+	(*ExportWorkflowDefinitionResponse)(nil), // 25: oa.service.v1.ExportWorkflowDefinitionResponse
+	(*ImportWorkflowDefinitionRequest)(nil),  // 26: oa.service.v1.ImportWorkflowDefinitionRequest
+	(*AuditTaskRequest)(nil),                 // 27: oa.service.v1.AuditTaskRequest
+	(*GetMyTasksRequest)(nil),                // 28: oa.service.v1.GetMyTasksRequest
+	(*GetMyTasksResponse)(nil),               // 29: oa.service.v1.GetMyTasksResponse
+	(*GetTaskRequest)(nil),                   // 30: oa.service.v1.GetTaskRequest
+	(*GetTaskResponse)(nil),                  // 31: oa.service.v1.GetTaskResponse
+	(*WorkflowDelegation)(nil),               // 32: oa.service.v1.WorkflowDelegation
+	(*SetWorkflowDelegationRequest)(nil),     // 33: oa.service.v1.SetWorkflowDelegationRequest
+	(*ListWorkflowDelegationResponse)(nil),   // 34: oa.service.v1.ListWorkflowDelegationResponse
+	(*DeleteWorkflowDelegationRequest)(nil),  // 35: oa.service.v1.DeleteWorkflowDelegationRequest
+	(*timestamppb.Timestamp)(nil),            // 36: google.protobuf.Timestamp
+	(*fieldmaskpb.FieldMask)(nil),            // 37: google.protobuf.FieldMask
+	(*v1.PagingRequest)(nil),                 // 38: pagination.PagingRequest
+	(*emptypb.Empty)(nil),                    // 39: google.protobuf.Empty
 }
 var file_oa_service_v1_workflow_proto_depIdxs = []int32{
 	2,  // 0: oa.service.v1.WorkflowDefinition.definition_status:type_name -> oa.service.v1.WorkflowDefinition.DefinitionStatus
-	29, // 1: oa.service.v1.WorkflowDefinition.created_at:type_name -> google.protobuf.Timestamp
-	29, // 2: oa.service.v1.WorkflowDefinition.updated_at:type_name -> google.protobuf.Timestamp
-	29, // 3: oa.service.v1.WorkflowDefinition.deleted_at:type_name -> google.protobuf.Timestamp
+	36, // 1: oa.service.v1.WorkflowDefinition.created_at:type_name -> google.protobuf.Timestamp
+	36, // 2: oa.service.v1.WorkflowDefinition.updated_at:type_name -> google.protobuf.Timestamp
+	36, // 3: oa.service.v1.WorkflowDefinition.deleted_at:type_name -> google.protobuf.Timestamp
 	3,  // 4: oa.service.v1.WorkflowInstance.instance_status:type_name -> oa.service.v1.WorkflowInstance.InstanceStatus
-	29, // 5: oa.service.v1.WorkflowInstance.created_at:type_name -> google.protobuf.Timestamp
-	29, // 6: oa.service.v1.WorkflowInstance.updated_at:type_name -> google.protobuf.Timestamp
-	29, // 7: oa.service.v1.WorkflowInstance.deleted_at:type_name -> google.protobuf.Timestamp
+	36, // 5: oa.service.v1.WorkflowInstance.created_at:type_name -> google.protobuf.Timestamp
+	36, // 6: oa.service.v1.WorkflowInstance.updated_at:type_name -> google.protobuf.Timestamp
+	36, // 7: oa.service.v1.WorkflowInstance.deleted_at:type_name -> google.protobuf.Timestamp
 	4,  // 8: oa.service.v1.WorkflowTask.task_status:type_name -> oa.service.v1.WorkflowTask.TaskStatus
-	29, // 9: oa.service.v1.WorkflowTask.created_at:type_name -> google.protobuf.Timestamp
-	29, // 10: oa.service.v1.WorkflowTask.updated_at:type_name -> google.protobuf.Timestamp
-	29, // 11: oa.service.v1.WorkflowTask.deleted_at:type_name -> google.protobuf.Timestamp
+	36, // 9: oa.service.v1.WorkflowTask.created_at:type_name -> google.protobuf.Timestamp
+	36, // 10: oa.service.v1.WorkflowTask.updated_at:type_name -> google.protobuf.Timestamp
+	36, // 11: oa.service.v1.WorkflowTask.deleted_at:type_name -> google.protobuf.Timestamp
 	5,  // 12: oa.service.v1.WorkflowLog.log_action:type_name -> oa.service.v1.WorkflowLog.LogAction
-	29, // 13: oa.service.v1.WorkflowLog.created_at:type_name -> google.protobuf.Timestamp
-	29, // 14: oa.service.v1.WorkflowLog.updated_at:type_name -> google.protobuf.Timestamp
-	29, // 15: oa.service.v1.WorkflowLog.deleted_at:type_name -> google.protobuf.Timestamp
-	29, // 16: oa.service.v1.MyTaskItem.created_at:type_name -> google.protobuf.Timestamp
+	36, // 13: oa.service.v1.WorkflowLog.created_at:type_name -> google.protobuf.Timestamp
+	36, // 14: oa.service.v1.WorkflowLog.updated_at:type_name -> google.protobuf.Timestamp
+	36, // 15: oa.service.v1.WorkflowLog.deleted_at:type_name -> google.protobuf.Timestamp
+	36, // 16: oa.service.v1.MyTaskItem.created_at:type_name -> google.protobuf.Timestamp
 	5,  // 17: oa.service.v1.MyTaskItem.audit_action:type_name -> oa.service.v1.WorkflowLog.LogAction
 	3,  // 18: oa.service.v1.MyTaskItem.instance_status:type_name -> oa.service.v1.WorkflowInstance.InstanceStatus
 	6,  // 19: oa.service.v1.ListWorkflowDefinitionResponse.items:type_name -> oa.service.v1.WorkflowDefinition
-	30, // 20: oa.service.v1.GetWorkflowDefinitionRequest.view_mask:type_name -> google.protobuf.FieldMask
+	37, // 20: oa.service.v1.GetWorkflowDefinitionRequest.view_mask:type_name -> google.protobuf.FieldMask
 	6,  // 21: oa.service.v1.CreateWorkflowDefinitionRequest.data:type_name -> oa.service.v1.WorkflowDefinition
 	6,  // 22: oa.service.v1.UpdateWorkflowDefinitionRequest.data:type_name -> oa.service.v1.WorkflowDefinition
-	30, // 23: oa.service.v1.UpdateWorkflowDefinitionRequest.update_mask:type_name -> google.protobuf.FieldMask
-	0,  // 24: oa.service.v1.AuditTaskRequest.action:type_name -> oa.service.v1.AuditAction
-	1,  // 25: oa.service.v1.GetMyTasksRequest.list_type:type_name -> oa.service.v1.ListType
-	10, // 26: oa.service.v1.GetMyTasksResponse.items:type_name -> oa.service.v1.MyTaskItem
-	8,  // 27: oa.service.v1.GetTaskResponse.task:type_name -> oa.service.v1.WorkflowTask
-	9,  // 28: oa.service.v1.GetTaskResponse.logs:type_name -> oa.service.v1.WorkflowLog
-	29, // 29: oa.service.v1.WorkflowDelegation.created_at:type_name -> google.protobuf.Timestamp
-	25, // 30: oa.service.v1.SetWorkflowDelegationRequest.data:type_name -> oa.service.v1.WorkflowDelegation
-	25, // 31: oa.service.v1.ListWorkflowDelegationResponse.items:type_name -> oa.service.v1.WorkflowDelegation
-	13, // 32: oa.service.v1.WorkflowService.CreateWorkflowDefinition:input_type -> oa.service.v1.CreateWorkflowDefinitionRequest
-	31, // 33: oa.service.v1.WorkflowService.ListWorkflowDefinition:input_type -> pagination.PagingRequest
-	14, // 34: oa.service.v1.WorkflowService.UpdateWorkflowDefinition:input_type -> oa.service.v1.UpdateWorkflowDefinitionRequest
-	12, // 35: oa.service.v1.WorkflowService.GetWorkflowDefinition:input_type -> oa.service.v1.GetWorkflowDefinitionRequest
-	15, // 36: oa.service.v1.WorkflowService.SubmitApply:input_type -> oa.service.v1.SubmitApplyRequest
-	20, // 37: oa.service.v1.WorkflowService.AuditTask:input_type -> oa.service.v1.AuditTaskRequest
-	19, // 38: oa.service.v1.WorkflowService.WithdrawApply:input_type -> oa.service.v1.WithdrawApplyRequest
-	17, // 39: oa.service.v1.WorkflowService.GetApplyForm:input_type -> oa.service.v1.GetApplyFormRequest
-	21, // 40: oa.service.v1.WorkflowService.GetMyTasks:input_type -> oa.service.v1.GetMyTasksRequest
-	23, // 41: oa.service.v1.WorkflowService.GetTask:input_type -> oa.service.v1.GetTaskRequest
-	26, // 42: oa.service.v1.WorkflowService.SetWorkflowDelegation:input_type -> oa.service.v1.SetWorkflowDelegationRequest
-	31, // 43: oa.service.v1.WorkflowService.ListWorkflowDelegation:input_type -> pagination.PagingRequest
-	28, // 44: oa.service.v1.WorkflowService.DeleteWorkflowDelegation:input_type -> oa.service.v1.DeleteWorkflowDelegationRequest
-	6,  // 45: oa.service.v1.WorkflowService.CreateWorkflowDefinition:output_type -> oa.service.v1.WorkflowDefinition
-	11, // 46: oa.service.v1.WorkflowService.ListWorkflowDefinition:output_type -> oa.service.v1.ListWorkflowDefinitionResponse
-	32, // 47: oa.service.v1.WorkflowService.UpdateWorkflowDefinition:output_type -> google.protobuf.Empty
-	6,  // 48: oa.service.v1.WorkflowService.GetWorkflowDefinition:output_type -> oa.service.v1.WorkflowDefinition
-	16, // 49: oa.service.v1.WorkflowService.SubmitApply:output_type -> oa.service.v1.SubmitApplyResponse
-	32, // 50: oa.service.v1.WorkflowService.AuditTask:output_type -> google.protobuf.Empty
-	32, // 51: oa.service.v1.WorkflowService.WithdrawApply:output_type -> google.protobuf.Empty
-	18, // 52: oa.service.v1.WorkflowService.GetApplyForm:output_type -> oa.service.v1.GetApplyFormResponse
-	22, // 53: oa.service.v1.WorkflowService.GetMyTasks:output_type -> oa.service.v1.GetMyTasksResponse
-	24, // 54: oa.service.v1.WorkflowService.GetTask:output_type -> oa.service.v1.GetTaskResponse
-	25, // 55: oa.service.v1.WorkflowService.SetWorkflowDelegation:output_type -> oa.service.v1.WorkflowDelegation
-	27, // 56: oa.service.v1.WorkflowService.ListWorkflowDelegation:output_type -> oa.service.v1.ListWorkflowDelegationResponse
-	32, // 57: oa.service.v1.WorkflowService.DeleteWorkflowDelegation:output_type -> google.protobuf.Empty
-	45, // [45:58] is the sub-list for method output_type
-	32, // [32:45] is the sub-list for method input_type
-	32, // [32:32] is the sub-list for extension type_name
-	32, // [32:32] is the sub-list for extension extendee
-	0,  // [0:32] is the sub-list for field type_name
+	37, // 23: oa.service.v1.UpdateWorkflowDefinitionRequest.update_mask:type_name -> google.protobuf.FieldMask
+	23, // 24: oa.service.v1.ListReturnableNodesResponse.items:type_name -> oa.service.v1.ReturnableNode
+	0,  // 25: oa.service.v1.AuditTaskRequest.action:type_name -> oa.service.v1.AuditAction
+	1,  // 26: oa.service.v1.GetMyTasksRequest.list_type:type_name -> oa.service.v1.ListType
+	10, // 27: oa.service.v1.GetMyTasksResponse.items:type_name -> oa.service.v1.MyTaskItem
+	8,  // 28: oa.service.v1.GetTaskResponse.task:type_name -> oa.service.v1.WorkflowTask
+	9,  // 29: oa.service.v1.GetTaskResponse.logs:type_name -> oa.service.v1.WorkflowLog
+	36, // 30: oa.service.v1.WorkflowDelegation.created_at:type_name -> google.protobuf.Timestamp
+	32, // 31: oa.service.v1.SetWorkflowDelegationRequest.data:type_name -> oa.service.v1.WorkflowDelegation
+	32, // 32: oa.service.v1.ListWorkflowDelegationResponse.items:type_name -> oa.service.v1.WorkflowDelegation
+	13, // 33: oa.service.v1.WorkflowService.CreateWorkflowDefinition:input_type -> oa.service.v1.CreateWorkflowDefinitionRequest
+	38, // 34: oa.service.v1.WorkflowService.ListWorkflowDefinition:input_type -> pagination.PagingRequest
+	14, // 35: oa.service.v1.WorkflowService.UpdateWorkflowDefinition:input_type -> oa.service.v1.UpdateWorkflowDefinitionRequest
+	12, // 36: oa.service.v1.WorkflowService.GetWorkflowDefinition:input_type -> oa.service.v1.GetWorkflowDefinitionRequest
+	15, // 37: oa.service.v1.WorkflowService.SubmitApply:input_type -> oa.service.v1.SubmitApplyRequest
+	27, // 38: oa.service.v1.WorkflowService.AuditTask:input_type -> oa.service.v1.AuditTaskRequest
+	19, // 39: oa.service.v1.WorkflowService.WithdrawApply:input_type -> oa.service.v1.WithdrawApplyRequest
+	17, // 40: oa.service.v1.WorkflowService.GetApplyForm:input_type -> oa.service.v1.GetApplyFormRequest
+	28, // 41: oa.service.v1.WorkflowService.GetMyTasks:input_type -> oa.service.v1.GetMyTasksRequest
+	30, // 42: oa.service.v1.WorkflowService.GetTask:input_type -> oa.service.v1.GetTaskRequest
+	20, // 43: oa.service.v1.WorkflowService.RemindTask:input_type -> oa.service.v1.RemindTaskRequest
+	21, // 44: oa.service.v1.WorkflowService.ReturnTask:input_type -> oa.service.v1.ReturnTaskRequest
+	22, // 45: oa.service.v1.WorkflowService.ListReturnableNodes:input_type -> oa.service.v1.ListReturnableNodesRequest
+	12, // 46: oa.service.v1.WorkflowService.ExportWorkflowDefinition:input_type -> oa.service.v1.GetWorkflowDefinitionRequest
+	26, // 47: oa.service.v1.WorkflowService.ImportWorkflowDefinition:input_type -> oa.service.v1.ImportWorkflowDefinitionRequest
+	33, // 48: oa.service.v1.WorkflowService.SetWorkflowDelegation:input_type -> oa.service.v1.SetWorkflowDelegationRequest
+	38, // 49: oa.service.v1.WorkflowService.ListWorkflowDelegation:input_type -> pagination.PagingRequest
+	35, // 50: oa.service.v1.WorkflowService.DeleteWorkflowDelegation:input_type -> oa.service.v1.DeleteWorkflowDelegationRequest
+	6,  // 51: oa.service.v1.WorkflowService.CreateWorkflowDefinition:output_type -> oa.service.v1.WorkflowDefinition
+	11, // 52: oa.service.v1.WorkflowService.ListWorkflowDefinition:output_type -> oa.service.v1.ListWorkflowDefinitionResponse
+	39, // 53: oa.service.v1.WorkflowService.UpdateWorkflowDefinition:output_type -> google.protobuf.Empty
+	6,  // 54: oa.service.v1.WorkflowService.GetWorkflowDefinition:output_type -> oa.service.v1.WorkflowDefinition
+	16, // 55: oa.service.v1.WorkflowService.SubmitApply:output_type -> oa.service.v1.SubmitApplyResponse
+	39, // 56: oa.service.v1.WorkflowService.AuditTask:output_type -> google.protobuf.Empty
+	39, // 57: oa.service.v1.WorkflowService.WithdrawApply:output_type -> google.protobuf.Empty
+	18, // 58: oa.service.v1.WorkflowService.GetApplyForm:output_type -> oa.service.v1.GetApplyFormResponse
+	29, // 59: oa.service.v1.WorkflowService.GetMyTasks:output_type -> oa.service.v1.GetMyTasksResponse
+	31, // 60: oa.service.v1.WorkflowService.GetTask:output_type -> oa.service.v1.GetTaskResponse
+	39, // 61: oa.service.v1.WorkflowService.RemindTask:output_type -> google.protobuf.Empty
+	39, // 62: oa.service.v1.WorkflowService.ReturnTask:output_type -> google.protobuf.Empty
+	24, // 63: oa.service.v1.WorkflowService.ListReturnableNodes:output_type -> oa.service.v1.ListReturnableNodesResponse
+	25, // 64: oa.service.v1.WorkflowService.ExportWorkflowDefinition:output_type -> oa.service.v1.ExportWorkflowDefinitionResponse
+	6,  // 65: oa.service.v1.WorkflowService.ImportWorkflowDefinition:output_type -> oa.service.v1.WorkflowDefinition
+	32, // 66: oa.service.v1.WorkflowService.SetWorkflowDelegation:output_type -> oa.service.v1.WorkflowDelegation
+	34, // 67: oa.service.v1.WorkflowService.ListWorkflowDelegation:output_type -> oa.service.v1.ListWorkflowDelegationResponse
+	39, // 68: oa.service.v1.WorkflowService.DeleteWorkflowDelegation:output_type -> google.protobuf.Empty
+	51, // [51:69] is the sub-list for method output_type
+	33, // [33:51] is the sub-list for method input_type
+	33, // [33:33] is the sub-list for extension type_name
+	33, // [33:33] is the sub-list for extension extendee
+	0,  // [0:33] is the sub-list for field type_name
 }
 
 func init() { file_oa_service_v1_workflow_proto_init() }
@@ -2445,18 +2833,19 @@ func file_oa_service_v1_workflow_proto_init() {
 	file_oa_service_v1_workflow_proto_msgTypes[8].OneofWrappers = []any{}
 	file_oa_service_v1_workflow_proto_msgTypes[9].OneofWrappers = []any{}
 	file_oa_service_v1_workflow_proto_msgTypes[15].OneofWrappers = []any{}
-	file_oa_service_v1_workflow_proto_msgTypes[17].OneofWrappers = []any{
+	file_oa_service_v1_workflow_proto_msgTypes[22].OneofWrappers = []any{}
+	file_oa_service_v1_workflow_proto_msgTypes[24].OneofWrappers = []any{
 		(*GetTaskRequest_Id)(nil),
 	}
-	file_oa_service_v1_workflow_proto_msgTypes[18].OneofWrappers = []any{}
-	file_oa_service_v1_workflow_proto_msgTypes[19].OneofWrappers = []any{}
+	file_oa_service_v1_workflow_proto_msgTypes[25].OneofWrappers = []any{}
+	file_oa_service_v1_workflow_proto_msgTypes[26].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_oa_service_v1_workflow_proto_rawDesc), len(file_oa_service_v1_workflow_proto_rawDesc)),
 			NumEnums:      6,
-			NumMessages:   23,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

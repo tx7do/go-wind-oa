@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"encoding/json"
+	"math"
 	"time"
 
 	"github.com/go-kratos/kratos/v2/log"
@@ -93,7 +94,19 @@ func (s *LeaveService) CreateLeaveType(ctx context.Context, req *oaV1.CreateLeav
 	if req.GetData() == nil || req.GetData().GetCode() == "" || req.GetData().GetName() == "" {
 		return nil, oaV1.ErrorBadRequest("invalid parameter")
 	}
-	return s.typeRepo.Create(ctx, tid, uid, req.GetData().GetCode(), req.GetData().GetName())
+	return s.typeRepo.Create(ctx, tid, uid, req.GetData().GetCode(), req.GetData().GetName(), req.GetData().GetCarryoverDays())
+}
+
+// UpdateLeaveType 更新请假类型（名称/结转策略）。
+func (s *LeaveService) UpdateLeaveType(ctx context.Context, req *oaV1.UpdateLeaveTypeRequest) (*oaV1.LeaveType, error) {
+	tid, uid, ok := callerFromContext(ctx)
+	if !ok {
+		return nil, oaV1.ErrorForbidden("missing viewer context")
+	}
+	if req.GetData() == nil || req.GetData().GetName() == "" {
+		return nil, oaV1.ErrorBadRequest("invalid parameter")
+	}
+	return s.typeRepo.Update(ctx, tid, uid, req.GetId(), req.GetData().GetName(), req.GetData().GetCarryoverDays())
 }
 
 func (s *LeaveService) ListLeaveTypes(ctx context.Context, req *paginationV1.PagingRequest) (*oaV1.ListLeaveTypesResponse, error) {
@@ -371,4 +384,42 @@ func (s *LeaveService) onInstanceTerminal(ctx context.Context, tenantID, instanc
 			s.log.Errorf("leave hook withdraw application %d failed: %s", businessID, err.Error())
 		}
 	}
+}
+
+// CarryOverLeaveBalances 跨年结转：把 fromYear（= toYear-1）年度未结转的剩余额度
+// 按类型上限（carryover_days）结转至 toYear 年度行，超上限部分作废；
+// carried_at 幂等戳保证每行只结转一次（重复调度无害）。返回结转的行数。
+func (s *LeaveService) CarryOverLeaveBalances(ctx context.Context, tid, operatorID int64, toYear int) (int, error) {
+	fromYear := toYear - 1
+	typesResp, err := s.typeRepo.List(ctx, tid, nil)
+	if err != nil {
+		return 0, err
+	}
+	carried := 0
+	for _, lt := range typesResp.GetItems() {
+		carryover := lt.GetCarryoverDays()
+		if carryover <= 0 {
+			continue
+		}
+		rows, err := s.balanceRepo.ListUnCarriedByType(ctx, tid, lt.GetId(), fromYear)
+		if err != nil {
+			continue
+		}
+		for _, row := range rows {
+			remaining := row.TotalDays - row.UsedDays
+			if remaining > 0 {
+				days := math.Min(remaining, carryover)
+				if err := s.balanceRepo.AddTotalDays(ctx, tid, operatorID, row.UserID, lt.GetId(), toYear, days); err != nil {
+					s.log.Errorf("carryover add balance user %d type %d failed: %s", row.UserID, lt.GetId(), err.Error())
+					continue
+				}
+			}
+			// 无余额也要打幂等戳，避免每日重复扫描
+			if err := s.balanceRepo.MarkCarried(ctx, tid, row.ID); err != nil {
+				continue
+			}
+			carried++
+		}
+	}
+	return carried, nil
 }

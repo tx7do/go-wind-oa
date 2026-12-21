@@ -44,6 +44,7 @@ func (WorkflowLog) Fields() []ent.Field {
 				"Reject", "REJECT",
 				"Forward", "FORWARD",
 				"Withdraw", "WITHDRAW",
+				"Return", "RETURN",
 			).
 			Default("SUBMIT").
 			Optional().

@@ -37,8 +37,10 @@ type LeaveType struct {
 	// 类型代码（如 ANNUAL/SICK/PERSONAL）
 	Code string `json:"code,omitempty"`
 	// 类型名称
-	Name         string `json:"name,omitempty"`
-	selectValues sql.SelectValues
+	Name string `json:"name,omitempty"`
+	// 跨年结转天数上限（0=年底清零不结转；结转至次年额度，超上限部分作废）
+	CarryoverDays float64 `json:"carryover_days,omitempty"`
+	selectValues  sql.SelectValues
 }
 
 // scanValues returns the types for scanning values from sql.Rows.
@@ -46,6 +48,8 @@ func (*LeaveType) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
+		case leavetype.FieldCarryoverDays:
+			values[i] = new(sql.NullFloat64)
 		case leavetype.FieldID, leavetype.FieldCreatedBy, leavetype.FieldUpdatedBy, leavetype.FieldDeletedBy, leavetype.FieldTenantID:
 			values[i] = new(sql.NullInt64)
 		case leavetype.FieldRemark, leavetype.FieldCode, leavetype.FieldName:
@@ -141,6 +145,12 @@ func (_m *LeaveType) assignValues(columns []string, values []any) error {
 			} else if value.Valid {
 				_m.Name = value.String
 			}
+		case leavetype.FieldCarryoverDays:
+			if value, ok := values[i].(*sql.NullFloat64); !ok {
+				return fmt.Errorf("unexpected type %T for field carryover_days", values[i])
+			} else if value.Valid {
+				_m.CarryoverDays = value.Float64
+			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
 		}
@@ -222,6 +232,9 @@ func (_m *LeaveType) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("name=")
 	builder.WriteString(_m.Name)
+	builder.WriteString(", ")
+	builder.WriteString("carryover_days=")
+	builder.WriteString(fmt.Sprintf("%v", _m.CarryoverDays))
 	builder.WriteByte(')')
 	return builder.String()
 }

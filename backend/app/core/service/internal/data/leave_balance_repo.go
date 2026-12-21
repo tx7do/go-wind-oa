@@ -167,3 +167,83 @@ func (r *LeaveBalanceRepo) List(ctx context.Context, tid, userID int64, year int
 	}
 	return items, total, nil
 }
+
+// ListUnCarriedByType 查某类型某年度尚未结转的额度行（carried_at 为空）。
+func (r *LeaveBalanceRepo) ListUnCarriedByType(ctx context.Context, tid, typeID int64, year int) ([]*ent.LeaveBalance, error) {
+	rows, err := r.entClient.Client().LeaveBalance.Query().
+		Where(
+			leavebalance.TenantIDEQ(tid),
+			leavebalance.LeaveTypeIDEQ(typeID),
+			leavebalance.YearEQ(year),
+			leavebalance.CarriedAtIsNil(),
+		).
+		All(ctx)
+	if err != nil {
+		r.log.Errorf("list uncarried leave balances failed: %s", err.Error())
+		return nil, oaV1.ErrorInternalServerError("list uncarried leave balances failed")
+	}
+	return rows, nil
+}
+
+// MarkCarried 标记某额度行已完成结转（幂等戳）。
+func (r *LeaveBalanceRepo) MarkCarried(ctx context.Context, tid, id int64) error {
+	if _, err := r.entClient.Client().LeaveBalance.Update().
+		Where(
+			leavebalance.TenantIDEQ(tid),
+			leavebalance.IDEQ(id),
+		).
+		SetCarriedAt(time.Now()).
+		SetUpdatedAt(time.Now()).
+		Save(ctx); err != nil {
+		r.log.Errorf("mark leave balance carried failed: %s", err.Error())
+		return oaV1.ErrorInternalServerError("mark leave balance carried failed")
+	}
+	return nil
+}
+
+// AddTotalDays 在指定年度额度上叠加天数：存在则累加，不存在则创建（结转写入用）。
+func (r *LeaveBalanceRepo) AddTotalDays(ctx context.Context, tid, operatorID, userID, typeID int64, year int, days float64) error {
+	_, err := r.entClient.Client().LeaveBalance.Query().
+		Where(
+			leavebalance.TenantIDEQ(tid),
+			leavebalance.UserIDEQ(userID),
+			leavebalance.LeaveTypeIDEQ(typeID),
+			leavebalance.YearEQ(year),
+		).
+		Only(ctx)
+	if ent.IsNotFound(err) {
+		if _, err := r.entClient.Client().LeaveBalance.Create().
+			SetUserID(userID).
+			SetLeaveTypeID(typeID).
+			SetYear(year).
+			SetTotalDays(days).
+			SetUsedDays(0).
+			SetTenantID(tid).
+			SetCreatedBy(operatorID).
+			SetCreatedAt(time.Now()).
+			Save(ctx); err != nil {
+			r.log.Errorf("insert carryover leave balance failed: %s", err.Error())
+			return oaV1.ErrorInternalServerError("insert carryover leave balance failed")
+		}
+		return nil
+	}
+	if err != nil {
+		r.log.Errorf("query leave balance for carryover failed: %s", err.Error())
+		return oaV1.ErrorInternalServerError("query leave balance for carryover failed")
+	}
+	if _, err := r.entClient.Client().LeaveBalance.Update().
+		Where(
+			leavebalance.TenantIDEQ(tid),
+			leavebalance.UserIDEQ(userID),
+			leavebalance.LeaveTypeIDEQ(typeID),
+			leavebalance.YearEQ(year),
+		).
+		AddTotalDays(days).
+		SetUpdatedAt(time.Now()).
+		SetUpdatedBy(operatorID).
+		Save(ctx); err != nil {
+		r.log.Errorf("add carryover leave balance failed: %s", err.Error())
+		return oaV1.ErrorInternalServerError("add carryover leave balance failed")
+	}
+	return nil
+}

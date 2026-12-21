@@ -22,18 +22,44 @@ const _ = http.SupportPackageIsVersion1
 
 const OperationBusinessTripServiceGetBusinessTripApplication = "/admin.service.v1.BusinessTripService/GetBusinessTripApplication"
 const OperationBusinessTripServiceListBusinessTripApplications = "/admin.service.v1.BusinessTripService/ListBusinessTripApplications"
+const OperationBusinessTripServiceSubmitBusinessTripApplication = "/admin.service.v1.BusinessTripService/SubmitBusinessTripApplication"
 
 type BusinessTripServiceHTTPServer interface {
 	// GetBusinessTripApplication 查询出差申请详情
 	GetBusinessTripApplication(context.Context, *v1.GetBusinessTripApplicationRequest) (*v1.BusinessTripApplication, error)
-	// ListBusinessTripApplications 查询出差申请列表
 	ListBusinessTripApplications(context.Context, *v1.ListBusinessTripApplicationsRequest) (*v1.ListBusinessTripApplicationsResponse, error)
+	// SubmitBusinessTripApplication 查询出差申请列表
+	// 提交出差申请（网页端发起）
+	SubmitBusinessTripApplication(context.Context, *v1.SubmitBusinessTripApplicationRequest) (*v1.SubmitBusinessTripApplicationResponse, error)
 }
 
 func RegisterBusinessTripServiceHTTPServer(s *http.Server, srv BusinessTripServiceHTTPServer) {
 	r := s.Route("/")
+	r.POST("/admin/v1/oa/business-trip/applications", _BusinessTripService_SubmitBusinessTripApplication0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/business-trip/applications", _BusinessTripService_ListBusinessTripApplications0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/business-trip/applications/{id}", _BusinessTripService_GetBusinessTripApplication0_HTTP_Handler(srv))
+}
+
+func _BusinessTripService_SubmitBusinessTripApplication0_HTTP_Handler(srv BusinessTripServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.SubmitBusinessTripApplicationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessTripServiceSubmitBusinessTripApplication)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitBusinessTripApplication(ctx, req.(*v1.SubmitBusinessTripApplicationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.SubmitBusinessTripApplicationResponse)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _BusinessTripService_ListBusinessTripApplications0_HTTP_Handler(srv BusinessTripServiceHTTPServer) func(ctx http.Context) error {
@@ -80,8 +106,10 @@ func _BusinessTripService_GetBusinessTripApplication0_HTTP_Handler(srv BusinessT
 type BusinessTripServiceHTTPClient interface {
 	// GetBusinessTripApplication 查询出差申请详情
 	GetBusinessTripApplication(ctx context.Context, req *v1.GetBusinessTripApplicationRequest, opts ...http.CallOption) (rsp *v1.BusinessTripApplication, err error)
-	// ListBusinessTripApplications 查询出差申请列表
 	ListBusinessTripApplications(ctx context.Context, req *v1.ListBusinessTripApplicationsRequest, opts ...http.CallOption) (rsp *v1.ListBusinessTripApplicationsResponse, err error)
+	// SubmitBusinessTripApplication 查询出差申请列表
+	// 提交出差申请（网页端发起）
+	SubmitBusinessTripApplication(ctx context.Context, req *v1.SubmitBusinessTripApplicationRequest, opts ...http.CallOption) (rsp *v1.SubmitBusinessTripApplicationResponse, err error)
 }
 
 type BusinessTripServiceHTTPClientImpl struct {
@@ -106,7 +134,6 @@ func (c *BusinessTripServiceHTTPClientImpl) GetBusinessTripApplication(ctx conte
 	return &out, nil
 }
 
-// ListBusinessTripApplications 查询出差申请列表
 func (c *BusinessTripServiceHTTPClientImpl) ListBusinessTripApplications(ctx context.Context, in *v1.ListBusinessTripApplicationsRequest, opts ...http.CallOption) (*v1.ListBusinessTripApplicationsResponse, error) {
 	var out v1.ListBusinessTripApplicationsResponse
 	pattern := "/admin/v1/oa/business-trip/applications"
@@ -114,6 +141,21 @@ func (c *BusinessTripServiceHTTPClientImpl) ListBusinessTripApplications(ctx con
 	opts = append(opts, http.Operation(OperationBusinessTripServiceListBusinessTripApplications))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitBusinessTripApplication 查询出差申请列表
+// 提交出差申请（网页端发起）
+func (c *BusinessTripServiceHTTPClientImpl) SubmitBusinessTripApplication(ctx context.Context, in *v1.SubmitBusinessTripApplicationRequest, opts ...http.CallOption) (*v1.SubmitBusinessTripApplicationResponse, error) {
+	var out v1.SubmitBusinessTripApplicationResponse
+	pattern := "/admin/v1/oa/business-trip/applications"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationBusinessTripServiceSubmitBusinessTripApplication))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

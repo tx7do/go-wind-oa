@@ -22,18 +22,44 @@ const _ = http.SupportPackageIsVersion1
 
 const OperationExpenseServiceGetExpenseApplication = "/admin.service.v1.ExpenseService/GetExpenseApplication"
 const OperationExpenseServiceListExpenseApplications = "/admin.service.v1.ExpenseService/ListExpenseApplications"
+const OperationExpenseServiceSubmitExpenseApplication = "/admin.service.v1.ExpenseService/SubmitExpenseApplication"
 
 type ExpenseServiceHTTPServer interface {
 	// GetExpenseApplication 查询报销申请详情
 	GetExpenseApplication(context.Context, *v1.GetExpenseApplicationRequest) (*v1.ExpenseApplication, error)
-	// ListExpenseApplications 查询报销申请列表
 	ListExpenseApplications(context.Context, *v1.ListExpenseApplicationsRequest) (*v1.ListExpenseApplicationsResponse, error)
+	// SubmitExpenseApplication 查询报销申请列表
+	// 提交报销申请（网页端发起，多行明细）
+	SubmitExpenseApplication(context.Context, *v1.SubmitExpenseApplicationRequest) (*v1.SubmitExpenseApplicationResponse, error)
 }
 
 func RegisterExpenseServiceHTTPServer(s *http.Server, srv ExpenseServiceHTTPServer) {
 	r := s.Route("/")
+	r.POST("/admin/v1/oa/expense/applications", _ExpenseService_SubmitExpenseApplication0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/expense/applications", _ExpenseService_ListExpenseApplications0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/expense/applications/{id}", _ExpenseService_GetExpenseApplication0_HTTP_Handler(srv))
+}
+
+func _ExpenseService_SubmitExpenseApplication0_HTTP_Handler(srv ExpenseServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.SubmitExpenseApplicationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationExpenseServiceSubmitExpenseApplication)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitExpenseApplication(ctx, req.(*v1.SubmitExpenseApplicationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.SubmitExpenseApplicationResponse)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _ExpenseService_ListExpenseApplications0_HTTP_Handler(srv ExpenseServiceHTTPServer) func(ctx http.Context) error {
@@ -80,8 +106,10 @@ func _ExpenseService_GetExpenseApplication0_HTTP_Handler(srv ExpenseServiceHTTPS
 type ExpenseServiceHTTPClient interface {
 	// GetExpenseApplication 查询报销申请详情
 	GetExpenseApplication(ctx context.Context, req *v1.GetExpenseApplicationRequest, opts ...http.CallOption) (rsp *v1.ExpenseApplication, err error)
-	// ListExpenseApplications 查询报销申请列表
 	ListExpenseApplications(ctx context.Context, req *v1.ListExpenseApplicationsRequest, opts ...http.CallOption) (rsp *v1.ListExpenseApplicationsResponse, err error)
+	// SubmitExpenseApplication 查询报销申请列表
+	// 提交报销申请（网页端发起，多行明细）
+	SubmitExpenseApplication(ctx context.Context, req *v1.SubmitExpenseApplicationRequest, opts ...http.CallOption) (rsp *v1.SubmitExpenseApplicationResponse, err error)
 }
 
 type ExpenseServiceHTTPClientImpl struct {
@@ -106,7 +134,6 @@ func (c *ExpenseServiceHTTPClientImpl) GetExpenseApplication(ctx context.Context
 	return &out, nil
 }
 
-// ListExpenseApplications 查询报销申请列表
 func (c *ExpenseServiceHTTPClientImpl) ListExpenseApplications(ctx context.Context, in *v1.ListExpenseApplicationsRequest, opts ...http.CallOption) (*v1.ListExpenseApplicationsResponse, error) {
 	var out v1.ListExpenseApplicationsResponse
 	pattern := "/admin/v1/oa/expense/applications"
@@ -114,6 +141,21 @@ func (c *ExpenseServiceHTTPClientImpl) ListExpenseApplications(ctx context.Conte
 	opts = append(opts, http.Operation(OperationExpenseServiceListExpenseApplications))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitExpenseApplication 查询报销申请列表
+// 提交报销申请（网页端发起，多行明细）
+func (c *ExpenseServiceHTTPClientImpl) SubmitExpenseApplication(ctx context.Context, in *v1.SubmitExpenseApplicationRequest, opts ...http.CallOption) (*v1.SubmitExpenseApplicationResponse, error) {
+	var out v1.SubmitExpenseApplicationResponse
+	pattern := "/admin/v1/oa/expense/applications"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationExpenseServiceSubmitExpenseApplication))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

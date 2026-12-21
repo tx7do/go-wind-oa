@@ -480,6 +480,8 @@ github.com/tx7do/go-utils/mapper v0.0.3 h1:Z7YoPVsa6I3lfWGSUoa9atujHWeF3kP+yKfS6
 github.com/tx7do/go-utils/mapper v0.0.3/go.mod h1:zziBbtoqCt8pRw+jmK9Ic9sRD7a2yCLWG40Hy2UCSCs=
 github.com/tx7do/go-utils/password v0.0.2 h1:9zQhPgLefoZQjc8VCevY11rZAVzXCBuXBwf/1GR3yP4=
 github.com/tx7do/go-utils/password v0.0.2/go.mod h1:w5i/vuy8QYtqQGXkweltzjrvJxtUH7rEBzvwj59Lx8o=
+github.com/tx7do/go-utils/pubsub v0.0.1 h1:Cll7owHqmLuWPAeDeON8aiWkuml5GG9Ol9eN9C+klK4=
+github.com/tx7do/go-utils/pubsub v0.0.1/go.mod h1:OeCYcFirLbUJvY/fw0Zp16PaABmPmRwr+btswDOG7js=
 github.com/tx7do/go-wind v0.0.2 h1:kuI2QpwGacfROQpugPFWIcrtztv7qwFwQ4ts+LTsq2k=
 github.com/tx7do/go-wind v0.0.2/go.mod h1:BgeqjCLtGfTlT709176kd2KuLq7I1Am9tqQBrzYssc0=
 github.com/tx7do/go-wind-flow v0.2.0 h1:ZUfEUwTt8lLLEfQVpwojWJ67T7Cc2MFLlJzvMof8C04=

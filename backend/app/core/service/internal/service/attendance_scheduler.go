@@ -21,15 +21,18 @@ import (
 type AttendanceScheduler struct {
 	log        *log.Helper
 	attendance *AttendanceService
+	leave      *LeaveService
 }
 
 func NewAttendanceScheduler(
 	ctx *bootstrap.Context,
 	attendance *AttendanceService,
+	leave *LeaveService,
 ) *AttendanceScheduler {
 	return &AttendanceScheduler{
 		log:        ctx.NewLoggerHelper("attendance/scheduler/core-service"),
 		attendance: attendance,
+		leave:      leave,
 	}
 }
 
@@ -72,5 +75,27 @@ func (s *AttendanceScheduler) runSettlementForYesterday(now time.Time) {
 			continue
 		}
 		s.log.Infof("settlement tenant %d %s: %d records", tid, yesterday.Format("2006-01-02"), settled)
+	}
+
+	s.runLeaveCarryover(ctx, now, tenantIDs)
+}
+
+// runLeaveCarryover 假期额度跨年结转：每日随结算顺跑，carried_at 幂等戳
+// 保证每行只结转一次（对存量行零开销，仅在跨年首日实际写入）。
+func (s *AttendanceScheduler) runLeaveCarryover(ctx context.Context, now time.Time, tenantIDs []int64) {
+	defer func() {
+		if r := recover(); r != nil {
+			s.log.Errorf("leave carryover panic: %v", r)
+		}
+	}()
+	for _, tid := range tenantIDs {
+		carried, err := s.leave.CarryOverLeaveBalances(ctx, tid, 0, now.Year())
+		if err != nil {
+			s.log.Errorf("leave carryover tenant %d failed: %s", tid, err.Error())
+			continue
+		}
+		if carried > 0 {
+			s.log.Infof("leave carryover tenant %d year %d: %d rows", tid, now.Year(), carried)
+		}
 	}
 }

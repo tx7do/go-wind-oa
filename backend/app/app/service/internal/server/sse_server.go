@@ -13,12 +13,15 @@ import (
 	sseServer "github.com/tx7do/kratos-transport/transport/sse"
 
 	authenticationV1 "go-wind-oa/api/gen/go/authentication/service/v1"
+
+	"go-wind-oa/app/app/service/internal/service"
 )
 
 // NewSseServer creates a new SSE server.
 func NewSseServer(
 	ctx *bootstrap.Context,
 	authenticationServiceClient authenticationV1.AuthenticationServiceClient,
+	internalMessageService *service.InternalMessageService,
 ) *sseServer.Server {
 	cfg := ctx.GetConfig()
 
@@ -55,6 +58,8 @@ func NewSseServer(
 			return nil
 		}),
 	)
+
+	internalMessageService.RegisterInternalMessagePublisher(srv)
 
 	return srv
 }

@@ -11,6 +11,29 @@ import "oa/service/v1/workflow.proto";
 
 // OA 工作流定义管理服务（admin 边端）
 service WorkflowService {
+  // 提交申请（网页端发起审批）
+  rpc SubmitApply(oa.service.v1.SubmitApplyRequest) returns (oa.service.v1.SubmitApplyResponse) {
+    option (google.api.http) = {
+      post: "/admin/v1/oa/workflow/submit-apply"
+      body: "*"
+    };
+  }
+
+  // 撤回申请（仅申请人本人，仅进行中的实例）
+  rpc WithdrawApply(oa.service.v1.WithdrawApplyRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/admin/v1/oa/workflow/withdraw-apply"
+      body: "*"
+    };
+  }
+
+  // 获取申请表单定义（提交页动态渲染表单用）
+  rpc GetApplyForm(oa.service.v1.GetApplyFormRequest) returns (oa.service.v1.GetApplyFormResponse) {
+    option (google.api.http) = {
+      get: "/admin/v1/oa/workflow/apply-form"
+    };
+  }
+
   // 查询流程定义列表
   rpc ListWorkflowDefinition(pagination.PagingRequest) returns (oa.service.v1.ListWorkflowDefinitionResponse) {
     option (google.api.http) = {
@@ -60,6 +83,44 @@ service WorkflowService {
   rpc GetTask(oa.service.v1.GetTaskRequest) returns (oa.service.v1.GetTaskResponse) {
     option (google.api.http) = {
       get: "/admin/v1/oa/workflow/tasks/{id}"
+    };
+  }
+
+  // 手动催办（立即提醒当前审批人）
+  rpc RemindTask(oa.service.v1.RemindTaskRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/admin/v1/oa/workflow/remind-task"
+      body: "*"
+    };
+  }
+
+  // 退回重走（仅限退回至当前节点的 userTask 祖先）
+  rpc ReturnTask(oa.service.v1.ReturnTaskRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/admin/v1/oa/workflow/return-task"
+      body: "*"
+    };
+  }
+
+  // 查询可退回节点
+  rpc ListReturnableNodes(oa.service.v1.ListReturnableNodesRequest) returns (oa.service.v1.ListReturnableNodesResponse) {
+    option (google.api.http) = {
+      get: "/admin/v1/oa/workflow/returnable-nodes"
+    };
+  }
+
+  // 导出流程定义（JSON 文件内容）
+  rpc ExportWorkflowDefinition(oa.service.v1.GetWorkflowDefinitionRequest) returns (oa.service.v1.ExportWorkflowDefinitionResponse) {
+    option (google.api.http) = {
+      get: "/admin/v1/oa/workflow/definitions/{id}/export"
+    };
+  }
+
+  // 导入流程定义（落为草稿）
+  rpc ImportWorkflowDefinition(oa.service.v1.ImportWorkflowDefinitionRequest) returns (oa.service.v1.WorkflowDefinition) {
+    option (google.api.http) = {
+      post: "/admin/v1/oa/workflow/definitions/import"
+      body: "*"
     };
   }
 

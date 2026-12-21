@@ -2252,6 +2252,777 @@ var _ interface {
 	ErrorName() string
 } = WithdrawApplyRequestValidationError{}
 
+// Validate checks the field values on RemindTaskRequest with the rules defined
+// in the proto definition for this message. If any rules are violated, the
+// first error encountered is returned, or nil if there are no violations.
+func (m *RemindTaskRequest) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on RemindTaskRequest with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// RemindTaskRequestMultiError, or nil if none found.
+func (m *RemindTaskRequest) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *RemindTaskRequest) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	// no validation rules for TaskId
+
+	if len(errors) > 0 {
+		return RemindTaskRequestMultiError(errors)
+	}
+
+	return nil
+}
+
+// RemindTaskRequestMultiError is an error wrapping multiple validation errors
+// returned by RemindTaskRequest.ValidateAll() if the designated constraints
+// aren't met.
+type RemindTaskRequestMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m RemindTaskRequestMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m RemindTaskRequestMultiError) AllErrors() []error { return m }
+
+// RemindTaskRequestValidationError is the validation error returned by
+// RemindTaskRequest.Validate if the designated constraints aren't met.
+type RemindTaskRequestValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e RemindTaskRequestValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e RemindTaskRequestValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e RemindTaskRequestValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e RemindTaskRequestValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e RemindTaskRequestValidationError) ErrorName() string {
+	return "RemindTaskRequestValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e RemindTaskRequestValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sRemindTaskRequest.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = RemindTaskRequestValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = RemindTaskRequestValidationError{}
+
+// Validate checks the field values on ReturnTaskRequest with the rules defined
+// in the proto definition for this message. If any rules are violated, the
+// first error encountered is returned, or nil if there are no violations.
+func (m *ReturnTaskRequest) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on ReturnTaskRequest with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// ReturnTaskRequestMultiError, or nil if none found.
+func (m *ReturnTaskRequest) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *ReturnTaskRequest) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	// no validation rules for TaskId
+
+	// no validation rules for TargetNodeId
+
+	if m.Comment != nil {
+		// no validation rules for Comment
+	}
+
+	if len(errors) > 0 {
+		return ReturnTaskRequestMultiError(errors)
+	}
+
+	return nil
+}
+
+// ReturnTaskRequestMultiError is an error wrapping multiple validation errors
+// returned by ReturnTaskRequest.ValidateAll() if the designated constraints
+// aren't met.
+type ReturnTaskRequestMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m ReturnTaskRequestMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m ReturnTaskRequestMultiError) AllErrors() []error { return m }
+
+// ReturnTaskRequestValidationError is the validation error returned by
+// ReturnTaskRequest.Validate if the designated constraints aren't met.
+type ReturnTaskRequestValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e ReturnTaskRequestValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e ReturnTaskRequestValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e ReturnTaskRequestValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e ReturnTaskRequestValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e ReturnTaskRequestValidationError) ErrorName() string {
+	return "ReturnTaskRequestValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e ReturnTaskRequestValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sReturnTaskRequest.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = ReturnTaskRequestValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = ReturnTaskRequestValidationError{}
+
+// Validate checks the field values on ListReturnableNodesRequest with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *ListReturnableNodesRequest) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on ListReturnableNodesRequest with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// ListReturnableNodesRequestMultiError, or nil if none found.
+func (m *ListReturnableNodesRequest) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *ListReturnableNodesRequest) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	// no validation rules for TaskId
+
+	if len(errors) > 0 {
+		return ListReturnableNodesRequestMultiError(errors)
+	}
+
+	return nil
+}
+
+// ListReturnableNodesRequestMultiError is an error wrapping multiple
+// validation errors returned by ListReturnableNodesRequest.ValidateAll() if
+// the designated constraints aren't met.
+type ListReturnableNodesRequestMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m ListReturnableNodesRequestMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m ListReturnableNodesRequestMultiError) AllErrors() []error { return m }
+
+// ListReturnableNodesRequestValidationError is the validation error returned
+// by ListReturnableNodesRequest.Validate if the designated constraints aren't met.
+type ListReturnableNodesRequestValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e ListReturnableNodesRequestValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e ListReturnableNodesRequestValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e ListReturnableNodesRequestValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e ListReturnableNodesRequestValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e ListReturnableNodesRequestValidationError) ErrorName() string {
+	return "ListReturnableNodesRequestValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e ListReturnableNodesRequestValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sListReturnableNodesRequest.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = ListReturnableNodesRequestValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = ListReturnableNodesRequestValidationError{}
+
+// Validate checks the field values on ReturnableNode with the rules defined in
+// the proto definition for this message. If any rules are violated, the first
+// error encountered is returned, or nil if there are no violations.
+func (m *ReturnableNode) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on ReturnableNode with the rules defined
+// in the proto definition for this message. If any rules are violated, the
+// result is a list of violation errors wrapped in ReturnableNodeMultiError,
+// or nil if none found.
+func (m *ReturnableNode) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *ReturnableNode) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	// no validation rules for NodeId
+
+	// no validation rules for NodeName
+
+	if len(errors) > 0 {
+		return ReturnableNodeMultiError(errors)
+	}
+
+	return nil
+}
+
+// ReturnableNodeMultiError is an error wrapping multiple validation errors
+// returned by ReturnableNode.ValidateAll() if the designated constraints
+// aren't met.
+type ReturnableNodeMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m ReturnableNodeMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m ReturnableNodeMultiError) AllErrors() []error { return m }
+
+// ReturnableNodeValidationError is the validation error returned by
+// ReturnableNode.Validate if the designated constraints aren't met.
+type ReturnableNodeValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e ReturnableNodeValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e ReturnableNodeValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e ReturnableNodeValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e ReturnableNodeValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e ReturnableNodeValidationError) ErrorName() string { return "ReturnableNodeValidationError" }
+
+// Error satisfies the builtin error interface
+func (e ReturnableNodeValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sReturnableNode.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = ReturnableNodeValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = ReturnableNodeValidationError{}
+
+// Validate checks the field values on ListReturnableNodesResponse with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *ListReturnableNodesResponse) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on ListReturnableNodesResponse with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// ListReturnableNodesResponseMultiError, or nil if none found.
+func (m *ListReturnableNodesResponse) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *ListReturnableNodesResponse) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	for idx, item := range m.GetItems() {
+		_, _ = idx, item
+
+		if all {
+			switch v := interface{}(item).(type) {
+			case interface{ ValidateAll() error }:
+				if err := v.ValidateAll(); err != nil {
+					errors = append(errors, ListReturnableNodesResponseValidationError{
+						field:  fmt.Sprintf("Items[%v]", idx),
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			case interface{ Validate() error }:
+				if err := v.Validate(); err != nil {
+					errors = append(errors, ListReturnableNodesResponseValidationError{
+						field:  fmt.Sprintf("Items[%v]", idx),
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			}
+		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+			if err := v.Validate(); err != nil {
+				return ListReturnableNodesResponseValidationError{
+					field:  fmt.Sprintf("Items[%v]", idx),
+					reason: "embedded message failed validation",
+					cause:  err,
+				}
+			}
+		}
+
+	}
+
+	if len(errors) > 0 {
+		return ListReturnableNodesResponseMultiError(errors)
+	}
+
+	return nil
+}
+
+// ListReturnableNodesResponseMultiError is an error wrapping multiple
+// validation errors returned by ListReturnableNodesResponse.ValidateAll() if
+// the designated constraints aren't met.
+type ListReturnableNodesResponseMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m ListReturnableNodesResponseMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m ListReturnableNodesResponseMultiError) AllErrors() []error { return m }
+
+// ListReturnableNodesResponseValidationError is the validation error returned
+// by ListReturnableNodesResponse.Validate if the designated constraints
+// aren't met.
+type ListReturnableNodesResponseValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e ListReturnableNodesResponseValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e ListReturnableNodesResponseValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e ListReturnableNodesResponseValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e ListReturnableNodesResponseValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e ListReturnableNodesResponseValidationError) ErrorName() string {
+	return "ListReturnableNodesResponseValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e ListReturnableNodesResponseValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sListReturnableNodesResponse.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = ListReturnableNodesResponseValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = ListReturnableNodesResponseValidationError{}
+
+// Validate checks the field values on ExportWorkflowDefinitionResponse with
+// the rules defined in the proto definition for this message. If any rules
+// are violated, the first error encountered is returned, or nil if there are
+// no violations.
+func (m *ExportWorkflowDefinitionResponse) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on ExportWorkflowDefinitionResponse with
+// the rules defined in the proto definition for this message. If any rules
+// are violated, the result is a list of violation errors wrapped in
+// ExportWorkflowDefinitionResponseMultiError, or nil if none found.
+func (m *ExportWorkflowDefinitionResponse) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *ExportWorkflowDefinitionResponse) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	// no validation rules for Content
+
+	if len(errors) > 0 {
+		return ExportWorkflowDefinitionResponseMultiError(errors)
+	}
+
+	return nil
+}
+
+// ExportWorkflowDefinitionResponseMultiError is an error wrapping multiple
+// validation errors returned by
+// ExportWorkflowDefinitionResponse.ValidateAll() if the designated
+// constraints aren't met.
+type ExportWorkflowDefinitionResponseMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m ExportWorkflowDefinitionResponseMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m ExportWorkflowDefinitionResponseMultiError) AllErrors() []error { return m }
+
+// ExportWorkflowDefinitionResponseValidationError is the validation error
+// returned by ExportWorkflowDefinitionResponse.Validate if the designated
+// constraints aren't met.
+type ExportWorkflowDefinitionResponseValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e ExportWorkflowDefinitionResponseValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e ExportWorkflowDefinitionResponseValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e ExportWorkflowDefinitionResponseValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e ExportWorkflowDefinitionResponseValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e ExportWorkflowDefinitionResponseValidationError) ErrorName() string {
+	return "ExportWorkflowDefinitionResponseValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e ExportWorkflowDefinitionResponseValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sExportWorkflowDefinitionResponse.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = ExportWorkflowDefinitionResponseValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = ExportWorkflowDefinitionResponseValidationError{}
+
+// Validate checks the field values on ImportWorkflowDefinitionRequest with the
+// rules defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *ImportWorkflowDefinitionRequest) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on ImportWorkflowDefinitionRequest with
+// the rules defined in the proto definition for this message. If any rules
+// are violated, the result is a list of violation errors wrapped in
+// ImportWorkflowDefinitionRequestMultiError, or nil if none found.
+func (m *ImportWorkflowDefinitionRequest) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *ImportWorkflowDefinitionRequest) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	// no validation rules for Content
+
+	if len(errors) > 0 {
+		return ImportWorkflowDefinitionRequestMultiError(errors)
+	}
+
+	return nil
+}
+
+// ImportWorkflowDefinitionRequestMultiError is an error wrapping multiple
+// validation errors returned by ImportWorkflowDefinitionRequest.ValidateAll()
+// if the designated constraints aren't met.
+type ImportWorkflowDefinitionRequestMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m ImportWorkflowDefinitionRequestMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m ImportWorkflowDefinitionRequestMultiError) AllErrors() []error { return m }
+
+// ImportWorkflowDefinitionRequestValidationError is the validation error
+// returned by ImportWorkflowDefinitionRequest.Validate if the designated
+// constraints aren't met.
+type ImportWorkflowDefinitionRequestValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e ImportWorkflowDefinitionRequestValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e ImportWorkflowDefinitionRequestValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e ImportWorkflowDefinitionRequestValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e ImportWorkflowDefinitionRequestValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e ImportWorkflowDefinitionRequestValidationError) ErrorName() string {
+	return "ImportWorkflowDefinitionRequestValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e ImportWorkflowDefinitionRequestValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sImportWorkflowDefinitionRequest.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = ImportWorkflowDefinitionRequestValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = ImportWorkflowDefinitionRequestValidationError{}
+
 // Validate checks the field values on AuditTaskRequest with the rules defined
 // in the proto definition for this message. If any rules are violated, the
 // first error encountered is returned, or nil if there are no violations.

@@ -26,25 +26,30 @@ var File_admin_service_v1_i_business_trip_proto protoreflect.FileDescriptor
 
 const file_admin_service_v1_i_business_trip_proto_rawDesc = "" +
 	"\n" +
-	"&admin/service/v1/i_business_trip.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a!oa/service/v1/business_trip.proto2\xff\x02\n" +
-	"\x13BusinessTripService\x12\xb8\x01\n" +
+	"&admin/service/v1/i_business_trip.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a!oa/service/v1/business_trip.proto2\xc0\x04\n" +
+	"\x13BusinessTripService\x12\xbe\x01\n" +
+	"\x1dSubmitBusinessTripApplication\x123.oa.service.v1.SubmitBusinessTripApplicationRequest\x1a4.oa.service.v1.SubmitBusinessTripApplicationResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/admin/v1/oa/business-trip/applications\x12\xb8\x01\n" +
 	"\x1cListBusinessTripApplications\x122.oa.service.v1.ListBusinessTripApplicationsRequest\x1a3.oa.service.v1.ListBusinessTripApplicationsResponse\"/\x82\xd3\xe4\x93\x02)\x12'/admin/v1/oa/business-trip/applications\x12\xac\x01\n" +
 	"\x1aGetBusinessTripApplication\x120.oa.service.v1.GetBusinessTripApplicationRequest\x1a&.oa.service.v1.BusinessTripApplication\"4\x82\xd3\xe4\x93\x02.\x12,/admin/v1/oa/business-trip/applications/{id}B\xbc\x01\n" +
 	"\x14com.admin.service.v1B\x12IBusinessTripProtoP\x01Z.go-wind-oa/api/gen/go/admin/service/v1;adminpb\xa2\x02\x03ASX\xaa\x02\x10Admin.Service.V1\xca\x02\x10Admin\\Service\\V1\xe2\x02\x1cAdmin\\Service\\V1\\GPBMetadata\xea\x02\x12Admin::Service::V1b\x06proto3"
 
 var file_admin_service_v1_i_business_trip_proto_goTypes = []any{
-	(*v1.ListBusinessTripApplicationsRequest)(nil),  // 0: oa.service.v1.ListBusinessTripApplicationsRequest
-	(*v1.GetBusinessTripApplicationRequest)(nil),    // 1: oa.service.v1.GetBusinessTripApplicationRequest
-	(*v1.ListBusinessTripApplicationsResponse)(nil), // 2: oa.service.v1.ListBusinessTripApplicationsResponse
-	(*v1.BusinessTripApplication)(nil),              // 3: oa.service.v1.BusinessTripApplication
+	(*v1.SubmitBusinessTripApplicationRequest)(nil),  // 0: oa.service.v1.SubmitBusinessTripApplicationRequest
+	(*v1.ListBusinessTripApplicationsRequest)(nil),   // 1: oa.service.v1.ListBusinessTripApplicationsRequest
+	(*v1.GetBusinessTripApplicationRequest)(nil),     // 2: oa.service.v1.GetBusinessTripApplicationRequest
+	(*v1.SubmitBusinessTripApplicationResponse)(nil), // 3: oa.service.v1.SubmitBusinessTripApplicationResponse
+	(*v1.ListBusinessTripApplicationsResponse)(nil),  // 4: oa.service.v1.ListBusinessTripApplicationsResponse
+	(*v1.BusinessTripApplication)(nil),               // 5: oa.service.v1.BusinessTripApplication
 }
 var file_admin_service_v1_i_business_trip_proto_depIdxs = []int32{
-	0, // 0: admin.service.v1.BusinessTripService.ListBusinessTripApplications:input_type -> oa.service.v1.ListBusinessTripApplicationsRequest
-	1, // 1: admin.service.v1.BusinessTripService.GetBusinessTripApplication:input_type -> oa.service.v1.GetBusinessTripApplicationRequest
-	2, // 2: admin.service.v1.BusinessTripService.ListBusinessTripApplications:output_type -> oa.service.v1.ListBusinessTripApplicationsResponse
-	3, // 3: admin.service.v1.BusinessTripService.GetBusinessTripApplication:output_type -> oa.service.v1.BusinessTripApplication
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	0, // 0: admin.service.v1.BusinessTripService.SubmitBusinessTripApplication:input_type -> oa.service.v1.SubmitBusinessTripApplicationRequest
+	1, // 1: admin.service.v1.BusinessTripService.ListBusinessTripApplications:input_type -> oa.service.v1.ListBusinessTripApplicationsRequest
+	2, // 2: admin.service.v1.BusinessTripService.GetBusinessTripApplication:input_type -> oa.service.v1.GetBusinessTripApplicationRequest
+	3, // 3: admin.service.v1.BusinessTripService.SubmitBusinessTripApplication:output_type -> oa.service.v1.SubmitBusinessTripApplicationResponse
+	4, // 4: admin.service.v1.BusinessTripService.ListBusinessTripApplications:output_type -> oa.service.v1.ListBusinessTripApplicationsResponse
+	5, // 5: admin.service.v1.BusinessTripService.GetBusinessTripApplication:output_type -> oa.service.v1.BusinessTripApplication
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

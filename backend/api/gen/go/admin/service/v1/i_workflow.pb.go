@@ -7,8 +7,8 @@
 package adminpb
 
 import (
-	v1 "github.com/tx7do/go-crud/api/gen/go/pagination/v1"
-	v11 "go-wind-oa/api/gen/go/oa/service/v1"
+	v11 "github.com/tx7do/go-crud/api/gen/go/pagination/v1"
+	v1 "go-wind-oa/api/gen/go/oa/service/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -28,8 +28,11 @@ var File_admin_service_v1_i_workflow_proto protoreflect.FileDescriptor
 
 const file_admin_service_v1_i_workflow_proto_rawDesc = "" +
 	"\n" +
-	"!admin/service/v1/i_workflow.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1epagination/v1/pagination.proto\x1a\x1coa/service/v1/workflow.proto2\x90\v\n" +
-	"\x0fWorkflowService\x12\x8d\x01\n" +
+	"!admin/service/v1/i_workflow.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1epagination/v1/pagination.proto\x1a\x1coa/service/v1/workflow.proto2\xfb\x13\n" +
+	"\x0fWorkflowService\x12\x83\x01\n" +
+	"\vSubmitApply\x12!.oa.service.v1.SubmitApplyRequest\x1a\".oa.service.v1.SubmitApplyResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/admin/v1/oa/workflow/submit-apply\x12}\n" +
+	"\rWithdrawApply\x12#.oa.service.v1.WithdrawApplyRequest\x1a\x16.google.protobuf.Empty\"/\x82\xd3\xe4\x93\x02):\x01*\"$/admin/v1/oa/workflow/withdraw-apply\x12\x81\x01\n" +
+	"\fGetApplyForm\x12\".oa.service.v1.GetApplyFormRequest\x1a#.oa.service.v1.GetApplyFormResponse\"(\x82\xd3\xe4\x93\x02\"\x12 /admin/v1/oa/workflow/apply-form\x12\x8d\x01\n" +
 	"\x16ListWorkflowDefinition\x12\x19.pagination.PagingRequest\x1a-.oa.service.v1.ListWorkflowDefinitionResponse\")\x82\xd3\xe4\x93\x02#\x12!/admin/v1/oa/workflow/definitions\x12\x97\x01\n" +
 	"\x15GetWorkflowDefinition\x12+.oa.service.v1.GetWorkflowDefinitionRequest\x1a!.oa.service.v1.WorkflowDefinition\".\x82\xd3\xe4\x93\x02(\x12&/admin/v1/oa/workflow/definitions/{id}\x12\x9b\x01\n" +
 	"\x18CreateWorkflowDefinition\x12..oa.service.v1.CreateWorkflowDefinitionRequest\x1a!.oa.service.v1.WorkflowDefinition\",\x82\xd3\xe4\x93\x02&:\x01*\"!/admin/v1/oa/workflow/definitions\x12\x95\x01\n" +
@@ -37,53 +40,87 @@ const file_admin_service_v1_i_workflow_proto_rawDesc = "" +
 	"\tAuditTask\x12\x1f.oa.service.v1.AuditTaskRequest\x1a\x16.google.protobuf.Empty\"+\x82\xd3\xe4\x93\x02%:\x01*\" /admin/v1/oa/workflow/audit-task\x12y\n" +
 	"\n" +
 	"GetMyTasks\x12 .oa.service.v1.GetMyTasksRequest\x1a!.oa.service.v1.GetMyTasksResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/admin/v1/oa/workflow/my-tasks\x12r\n" +
-	"\aGetTask\x12\x1d.oa.service.v1.GetTaskRequest\x1a\x1e.oa.service.v1.GetTaskResponse\"(\x82\xd3\xe4\x93\x02\"\x12 /admin/v1/oa/workflow/tasks/{id}\x12\x95\x01\n" +
+	"\aGetTask\x12\x1d.oa.service.v1.GetTaskRequest\x1a\x1e.oa.service.v1.GetTaskResponse\"(\x82\xd3\xe4\x93\x02\"\x12 /admin/v1/oa/workflow/tasks/{id}\x12t\n" +
+	"\n" +
+	"RemindTask\x12 .oa.service.v1.RemindTaskRequest\x1a\x16.google.protobuf.Empty\",\x82\xd3\xe4\x93\x02&:\x01*\"!/admin/v1/oa/workflow/remind-task\x12t\n" +
+	"\n" +
+	"ReturnTask\x12 .oa.service.v1.ReturnTaskRequest\x1a\x16.google.protobuf.Empty\",\x82\xd3\xe4\x93\x02&:\x01*\"!/admin/v1/oa/workflow/return-task\x12\x9c\x01\n" +
+	"\x13ListReturnableNodes\x12).oa.service.v1.ListReturnableNodesRequest\x1a*.oa.service.v1.ListReturnableNodesResponse\".\x82\xd3\xe4\x93\x02(\x12&/admin/v1/oa/workflow/returnable-nodes\x12\xaf\x01\n" +
+	"\x18ExportWorkflowDefinition\x12+.oa.service.v1.GetWorkflowDefinitionRequest\x1a/.oa.service.v1.ExportWorkflowDefinitionResponse\"5\x82\xd3\xe4\x93\x02/\x12-/admin/v1/oa/workflow/definitions/{id}/export\x12\xa2\x01\n" +
+	"\x18ImportWorkflowDefinition\x12..oa.service.v1.ImportWorkflowDefinitionRequest\x1a!.oa.service.v1.WorkflowDefinition\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/admin/v1/oa/workflow/definitions/import\x12\x95\x01\n" +
 	"\x15SetWorkflowDelegation\x12+.oa.service.v1.SetWorkflowDelegationRequest\x1a!.oa.service.v1.WorkflowDelegation\",\x82\xd3\xe4\x93\x02&:\x01*\"!/admin/v1/oa/workflow/delegations\x12\x8d\x01\n" +
 	"\x16ListWorkflowDelegation\x12\x19.pagination.PagingRequest\x1a-.oa.service.v1.ListWorkflowDelegationResponse\")\x82\xd3\xe4\x93\x02#\x12!/admin/v1/oa/workflow/delegations\x12\x92\x01\n" +
 	"\x18DeleteWorkflowDelegation\x12..oa.service.v1.DeleteWorkflowDelegationRequest\x1a\x16.google.protobuf.Empty\".\x82\xd3\xe4\x93\x02(*&/admin/v1/oa/workflow/delegations/{id}B\xb8\x01\n" +
 	"\x14com.admin.service.v1B\x0eIWorkflowProtoP\x01Z.go-wind-oa/api/gen/go/admin/service/v1;adminpb\xa2\x02\x03ASX\xaa\x02\x10Admin.Service.V1\xca\x02\x10Admin\\Service\\V1\xe2\x02\x1cAdmin\\Service\\V1\\GPBMetadata\xea\x02\x12Admin::Service::V1b\x06proto3"
 
 var file_admin_service_v1_i_workflow_proto_goTypes = []any{
-	(*v1.PagingRequest)(nil),                    // 0: pagination.PagingRequest
-	(*v11.GetWorkflowDefinitionRequest)(nil),    // 1: oa.service.v1.GetWorkflowDefinitionRequest
-	(*v11.CreateWorkflowDefinitionRequest)(nil), // 2: oa.service.v1.CreateWorkflowDefinitionRequest
-	(*v11.UpdateWorkflowDefinitionRequest)(nil), // 3: oa.service.v1.UpdateWorkflowDefinitionRequest
-	(*v11.AuditTaskRequest)(nil),                // 4: oa.service.v1.AuditTaskRequest
-	(*v11.GetMyTasksRequest)(nil),               // 5: oa.service.v1.GetMyTasksRequest
-	(*v11.GetTaskRequest)(nil),                  // 6: oa.service.v1.GetTaskRequest
-	(*v11.SetWorkflowDelegationRequest)(nil),    // 7: oa.service.v1.SetWorkflowDelegationRequest
-	(*v11.DeleteWorkflowDelegationRequest)(nil), // 8: oa.service.v1.DeleteWorkflowDelegationRequest
-	(*v11.ListWorkflowDefinitionResponse)(nil),  // 9: oa.service.v1.ListWorkflowDefinitionResponse
-	(*v11.WorkflowDefinition)(nil),              // 10: oa.service.v1.WorkflowDefinition
-	(*emptypb.Empty)(nil),                       // 11: google.protobuf.Empty
-	(*v11.GetMyTasksResponse)(nil),              // 12: oa.service.v1.GetMyTasksResponse
-	(*v11.GetTaskResponse)(nil),                 // 13: oa.service.v1.GetTaskResponse
-	(*v11.WorkflowDelegation)(nil),              // 14: oa.service.v1.WorkflowDelegation
-	(*v11.ListWorkflowDelegationResponse)(nil),  // 15: oa.service.v1.ListWorkflowDelegationResponse
+	(*v1.SubmitApplyRequest)(nil),               // 0: oa.service.v1.SubmitApplyRequest
+	(*v1.WithdrawApplyRequest)(nil),             // 1: oa.service.v1.WithdrawApplyRequest
+	(*v1.GetApplyFormRequest)(nil),              // 2: oa.service.v1.GetApplyFormRequest
+	(*v11.PagingRequest)(nil),                   // 3: pagination.PagingRequest
+	(*v1.GetWorkflowDefinitionRequest)(nil),     // 4: oa.service.v1.GetWorkflowDefinitionRequest
+	(*v1.CreateWorkflowDefinitionRequest)(nil),  // 5: oa.service.v1.CreateWorkflowDefinitionRequest
+	(*v1.UpdateWorkflowDefinitionRequest)(nil),  // 6: oa.service.v1.UpdateWorkflowDefinitionRequest
+	(*v1.AuditTaskRequest)(nil),                 // 7: oa.service.v1.AuditTaskRequest
+	(*v1.GetMyTasksRequest)(nil),                // 8: oa.service.v1.GetMyTasksRequest
+	(*v1.GetTaskRequest)(nil),                   // 9: oa.service.v1.GetTaskRequest
+	(*v1.RemindTaskRequest)(nil),                // 10: oa.service.v1.RemindTaskRequest
+	(*v1.ReturnTaskRequest)(nil),                // 11: oa.service.v1.ReturnTaskRequest
+	(*v1.ListReturnableNodesRequest)(nil),       // 12: oa.service.v1.ListReturnableNodesRequest
+	(*v1.ImportWorkflowDefinitionRequest)(nil),  // 13: oa.service.v1.ImportWorkflowDefinitionRequest
+	(*v1.SetWorkflowDelegationRequest)(nil),     // 14: oa.service.v1.SetWorkflowDelegationRequest
+	(*v1.DeleteWorkflowDelegationRequest)(nil),  // 15: oa.service.v1.DeleteWorkflowDelegationRequest
+	(*v1.SubmitApplyResponse)(nil),              // 16: oa.service.v1.SubmitApplyResponse
+	(*emptypb.Empty)(nil),                       // 17: google.protobuf.Empty
+	(*v1.GetApplyFormResponse)(nil),             // 18: oa.service.v1.GetApplyFormResponse
+	(*v1.ListWorkflowDefinitionResponse)(nil),   // 19: oa.service.v1.ListWorkflowDefinitionResponse
+	(*v1.WorkflowDefinition)(nil),               // 20: oa.service.v1.WorkflowDefinition
+	(*v1.GetMyTasksResponse)(nil),               // 21: oa.service.v1.GetMyTasksResponse
+	(*v1.GetTaskResponse)(nil),                  // 22: oa.service.v1.GetTaskResponse
+	(*v1.ListReturnableNodesResponse)(nil),      // 23: oa.service.v1.ListReturnableNodesResponse
+	(*v1.ExportWorkflowDefinitionResponse)(nil), // 24: oa.service.v1.ExportWorkflowDefinitionResponse
+	(*v1.WorkflowDelegation)(nil),               // 25: oa.service.v1.WorkflowDelegation
+	(*v1.ListWorkflowDelegationResponse)(nil),   // 26: oa.service.v1.ListWorkflowDelegationResponse
 }
 var file_admin_service_v1_i_workflow_proto_depIdxs = []int32{
-	0,  // 0: admin.service.v1.WorkflowService.ListWorkflowDefinition:input_type -> pagination.PagingRequest
-	1,  // 1: admin.service.v1.WorkflowService.GetWorkflowDefinition:input_type -> oa.service.v1.GetWorkflowDefinitionRequest
-	2,  // 2: admin.service.v1.WorkflowService.CreateWorkflowDefinition:input_type -> oa.service.v1.CreateWorkflowDefinitionRequest
-	3,  // 3: admin.service.v1.WorkflowService.UpdateWorkflowDefinition:input_type -> oa.service.v1.UpdateWorkflowDefinitionRequest
-	4,  // 4: admin.service.v1.WorkflowService.AuditTask:input_type -> oa.service.v1.AuditTaskRequest
-	5,  // 5: admin.service.v1.WorkflowService.GetMyTasks:input_type -> oa.service.v1.GetMyTasksRequest
-	6,  // 6: admin.service.v1.WorkflowService.GetTask:input_type -> oa.service.v1.GetTaskRequest
-	7,  // 7: admin.service.v1.WorkflowService.SetWorkflowDelegation:input_type -> oa.service.v1.SetWorkflowDelegationRequest
-	0,  // 8: admin.service.v1.WorkflowService.ListWorkflowDelegation:input_type -> pagination.PagingRequest
-	8,  // 9: admin.service.v1.WorkflowService.DeleteWorkflowDelegation:input_type -> oa.service.v1.DeleteWorkflowDelegationRequest
-	9,  // 10: admin.service.v1.WorkflowService.ListWorkflowDefinition:output_type -> oa.service.v1.ListWorkflowDefinitionResponse
-	10, // 11: admin.service.v1.WorkflowService.GetWorkflowDefinition:output_type -> oa.service.v1.WorkflowDefinition
-	10, // 12: admin.service.v1.WorkflowService.CreateWorkflowDefinition:output_type -> oa.service.v1.WorkflowDefinition
-	11, // 13: admin.service.v1.WorkflowService.UpdateWorkflowDefinition:output_type -> google.protobuf.Empty
-	11, // 14: admin.service.v1.WorkflowService.AuditTask:output_type -> google.protobuf.Empty
-	12, // 15: admin.service.v1.WorkflowService.GetMyTasks:output_type -> oa.service.v1.GetMyTasksResponse
-	13, // 16: admin.service.v1.WorkflowService.GetTask:output_type -> oa.service.v1.GetTaskResponse
-	14, // 17: admin.service.v1.WorkflowService.SetWorkflowDelegation:output_type -> oa.service.v1.WorkflowDelegation
-	15, // 18: admin.service.v1.WorkflowService.ListWorkflowDelegation:output_type -> oa.service.v1.ListWorkflowDelegationResponse
-	11, // 19: admin.service.v1.WorkflowService.DeleteWorkflowDelegation:output_type -> google.protobuf.Empty
-	10, // [10:20] is the sub-list for method output_type
-	0,  // [0:10] is the sub-list for method input_type
+	0,  // 0: admin.service.v1.WorkflowService.SubmitApply:input_type -> oa.service.v1.SubmitApplyRequest
+	1,  // 1: admin.service.v1.WorkflowService.WithdrawApply:input_type -> oa.service.v1.WithdrawApplyRequest
+	2,  // 2: admin.service.v1.WorkflowService.GetApplyForm:input_type -> oa.service.v1.GetApplyFormRequest
+	3,  // 3: admin.service.v1.WorkflowService.ListWorkflowDefinition:input_type -> pagination.PagingRequest
+	4,  // 4: admin.service.v1.WorkflowService.GetWorkflowDefinition:input_type -> oa.service.v1.GetWorkflowDefinitionRequest
+	5,  // 5: admin.service.v1.WorkflowService.CreateWorkflowDefinition:input_type -> oa.service.v1.CreateWorkflowDefinitionRequest
+	6,  // 6: admin.service.v1.WorkflowService.UpdateWorkflowDefinition:input_type -> oa.service.v1.UpdateWorkflowDefinitionRequest
+	7,  // 7: admin.service.v1.WorkflowService.AuditTask:input_type -> oa.service.v1.AuditTaskRequest
+	8,  // 8: admin.service.v1.WorkflowService.GetMyTasks:input_type -> oa.service.v1.GetMyTasksRequest
+	9,  // 9: admin.service.v1.WorkflowService.GetTask:input_type -> oa.service.v1.GetTaskRequest
+	10, // 10: admin.service.v1.WorkflowService.RemindTask:input_type -> oa.service.v1.RemindTaskRequest
+	11, // 11: admin.service.v1.WorkflowService.ReturnTask:input_type -> oa.service.v1.ReturnTaskRequest
+	12, // 12: admin.service.v1.WorkflowService.ListReturnableNodes:input_type -> oa.service.v1.ListReturnableNodesRequest
+	4,  // 13: admin.service.v1.WorkflowService.ExportWorkflowDefinition:input_type -> oa.service.v1.GetWorkflowDefinitionRequest
+	13, // 14: admin.service.v1.WorkflowService.ImportWorkflowDefinition:input_type -> oa.service.v1.ImportWorkflowDefinitionRequest
+	14, // 15: admin.service.v1.WorkflowService.SetWorkflowDelegation:input_type -> oa.service.v1.SetWorkflowDelegationRequest
+	3,  // 16: admin.service.v1.WorkflowService.ListWorkflowDelegation:input_type -> pagination.PagingRequest
+	15, // 17: admin.service.v1.WorkflowService.DeleteWorkflowDelegation:input_type -> oa.service.v1.DeleteWorkflowDelegationRequest
+	16, // 18: admin.service.v1.WorkflowService.SubmitApply:output_type -> oa.service.v1.SubmitApplyResponse
+	17, // 19: admin.service.v1.WorkflowService.WithdrawApply:output_type -> google.protobuf.Empty
+	18, // 20: admin.service.v1.WorkflowService.GetApplyForm:output_type -> oa.service.v1.GetApplyFormResponse
+	19, // 21: admin.service.v1.WorkflowService.ListWorkflowDefinition:output_type -> oa.service.v1.ListWorkflowDefinitionResponse
+	20, // 22: admin.service.v1.WorkflowService.GetWorkflowDefinition:output_type -> oa.service.v1.WorkflowDefinition
+	20, // 23: admin.service.v1.WorkflowService.CreateWorkflowDefinition:output_type -> oa.service.v1.WorkflowDefinition
+	17, // 24: admin.service.v1.WorkflowService.UpdateWorkflowDefinition:output_type -> google.protobuf.Empty
+	17, // 25: admin.service.v1.WorkflowService.AuditTask:output_type -> google.protobuf.Empty
+	21, // 26: admin.service.v1.WorkflowService.GetMyTasks:output_type -> oa.service.v1.GetMyTasksResponse
+	22, // 27: admin.service.v1.WorkflowService.GetTask:output_type -> oa.service.v1.GetTaskResponse
+	17, // 28: admin.service.v1.WorkflowService.RemindTask:output_type -> google.protobuf.Empty
+	17, // 29: admin.service.v1.WorkflowService.ReturnTask:output_type -> google.protobuf.Empty
+	23, // 30: admin.service.v1.WorkflowService.ListReturnableNodes:output_type -> oa.service.v1.ListReturnableNodesResponse
+	24, // 31: admin.service.v1.WorkflowService.ExportWorkflowDefinition:output_type -> oa.service.v1.ExportWorkflowDefinitionResponse
+	20, // 32: admin.service.v1.WorkflowService.ImportWorkflowDefinition:output_type -> oa.service.v1.WorkflowDefinition
+	25, // 33: admin.service.v1.WorkflowService.SetWorkflowDelegation:output_type -> oa.service.v1.WorkflowDelegation
+	26, // 34: admin.service.v1.WorkflowService.ListWorkflowDelegation:output_type -> oa.service.v1.ListWorkflowDelegationResponse
+	17, // 35: admin.service.v1.WorkflowService.DeleteWorkflowDelegation:output_type -> google.protobuf.Empty
+	18, // [18:36] is the sub-list for method output_type
+	0,  // [0:18] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

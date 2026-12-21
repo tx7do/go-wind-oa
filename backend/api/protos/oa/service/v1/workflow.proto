@@ -45,6 +45,21 @@ service WorkflowService {
   // 查询任务详情
   rpc GetTask(GetTaskRequest) returns (GetTaskResponse) {}
 
+  // 手动催办（立即向当前审批人发送提醒站内信，与超时自动催办相互独立）
+  rpc RemindTask(RemindTaskRequest) returns (google.protobuf.Empty) {}
+
+  // 退回重走（仅限退回至当前节点的 userTask 祖先，不支持向前跳转）
+  rpc ReturnTask(ReturnTaskRequest) returns (google.protobuf.Empty) {}
+
+  // 查询可退回节点（当前节点的 userTask 祖先列表）
+  rpc ListReturnableNodes(ListReturnableNodesRequest) returns (ListReturnableNodesResponse) {}
+
+  // 导出流程定义（含图定义与表单定义 JSON，用于备份/跨环境迁移）
+  rpc ExportWorkflowDefinition(GetWorkflowDefinitionRequest) returns (ExportWorkflowDefinitionResponse) {}
+
+  // 导入流程定义（落为草稿；code+version 冲突时报错，需调大版本）
+  rpc ImportWorkflowDefinition(ImportWorkflowDefinitionRequest) returns (WorkflowDefinition) {}
+
   // 设置审批委托（审批人指定代理人，待办自动转发）
   rpc SetWorkflowDelegation(SetWorkflowDelegationRequest) returns (WorkflowDelegation) {}
 
@@ -219,6 +234,7 @@ message WorkflowLog {
     REJECT = 2;    // 驳回
     FORWARD = 3;   // 转办
     WITHDRAW = 4;  // 撤回
+    RETURN = 5;    // 退回重走
   }
 
   optional int64 id = 1 [
@@ -397,6 +413,74 @@ message WithdrawApplyRequest {
     json_name = "instanceId",
     (gnostic.openapi.v3.property) = { description: "实例ID" }
   ]; // 实例ID
+}
+
+// 手动催办 - 请求
+message RemindTaskRequest {
+  int64 task_id = 1 [
+    json_name = "taskId",
+    (gnostic.openapi.v3.property) = { description: "任务ID" }
+  ]; // 任务ID
+}
+
+// 退回重走 - 请求
+message ReturnTaskRequest {
+  int64 task_id = 1 [
+    json_name = "taskId",
+    (gnostic.openapi.v3.property) = { description: "任务ID" }
+  ]; // 任务ID
+
+  string target_node_id = 2 [
+    json_name = "targetNodeId",
+    (gnostic.openapi.v3.property) = { description: "退回目标节点ID（须为当前节点的 userTask 祖先）" }
+  ]; // 退回目标节点ID
+
+  optional string comment = 3 [
+    json_name = "comment",
+    (gnostic.openapi.v3.property) = { description: "退回原因" }
+  ]; // 退回原因
+}
+
+// 查询可退回节点 - 请求
+message ListReturnableNodesRequest {
+  int64 task_id = 1 [
+    json_name = "taskId",
+    (gnostic.openapi.v3.property) = { description: "任务ID" }
+  ]; // 任务ID
+}
+
+// 可退回节点
+message ReturnableNode {
+  string node_id = 1 [
+    json_name = "nodeId",
+    (gnostic.openapi.v3.property) = { description: "图节点ID" }
+  ]; // 图节点ID
+
+  string node_name = 2 [
+    json_name = "nodeName",
+    (gnostic.openapi.v3.property) = { description: "节点名称" }
+  ]; // 节点名称
+}
+
+// 查询可退回节点 - 回应
+message ListReturnableNodesResponse {
+  repeated ReturnableNode items = 1;
+}
+
+// 导出流程定义 - 回应
+message ExportWorkflowDefinitionResponse {
+  string content = 1 [
+    json_name = "content",
+    (gnostic.openapi.v3.property) = { description: "定义文件内容（JSON：code/version/nodeConfig/formSchema/remark）" }
+  ]; // 定义文件内容
+}
+
+// 导入流程定义 - 请求
+message ImportWorkflowDefinitionRequest {
+  string content = 1 [
+    json_name = "content",
+    (gnostic.openapi.v3.property) = { description: "定义文件内容（JSON，导出格式）" }
+  ]; // 定义文件内容
 }
 
 // 审批动作

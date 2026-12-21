@@ -4,7 +4,6 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
 	"net/http"
 	"time"
 
@@ -15,6 +14,7 @@ import (
 	"github.com/tx7do/kratos-bootstrap/bootstrap"
 	"github.com/tx7do/kratos-transport/transport/sse"
 
+	"encoding/json"
 	"github.com/tx7do/go-utils/id"
 	"github.com/tx7do/go-utils/timeutil"
 	"github.com/tx7do/go-utils/trans"
@@ -294,14 +294,16 @@ func (s *InternalMessageService) sendNotification(ctx context.Context, messageId
 	}
 	recipient.Id = entity.Id
 
+	// admin 自身发起的消息（公告/站内信）不经过 core SendMessage，直推本服务的
+	// 在线网页会话；工作流通知则由 core 经总线广播、本服务订阅后转发（PublishSSE）。
+	// 两条路径互不重叠，不会双推。
 	recipientJson, _ := json.Marshal(recipient)
-
 	recipientStreamIds, err := s.authenticationServiceClient.GetAccessTokens(ctx, &authenticationV1.GetAccessTokensRequest{
 		UserId:     recipientUserId,
 		ClientType: authenticationV1.ClientType_admin,
 	})
 	if err != nil {
-		s.log.Errorf("send message failed, get user access tokens failed, %s", err)
+		s.log.Errorf("send message failed, get user access tokens failed, %s", err.Error())
 		return err
 	}
 	for _, streamId := range recipientStreamIds.AccessTokens {
@@ -313,4 +315,17 @@ func (s *InternalMessageService) sendNotification(ctx context.Context, messageId
 	}
 
 	return nil
+}
+
+// PublishSSE 向指定 SSE 流投递事件（由 go-utils/pubsub 订阅者调用：core 落库后
+// 广播到本服务的总线频道，这里按流转发给在线网页会话）。
+func (s *InternalMessageService) PublishSSE(ctx context.Context, streamId string, data []byte) {
+	if s.internalMessagePublisher == nil {
+		return
+	}
+	s.internalMessagePublisher.Publish(ctx, sse.StreamID(streamId), &sse.Event{
+		ID:    []byte(id.NewGUIDv7(false)),
+		Data:  data,
+		Event: []byte("notification"),
+	})
 }

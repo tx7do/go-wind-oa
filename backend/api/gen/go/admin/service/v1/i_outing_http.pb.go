@@ -22,18 +22,44 @@ const _ = http.SupportPackageIsVersion1
 
 const OperationOutingServiceGetOutingApplication = "/admin.service.v1.OutingService/GetOutingApplication"
 const OperationOutingServiceListOutingApplications = "/admin.service.v1.OutingService/ListOutingApplications"
+const OperationOutingServiceSubmitOutingApplication = "/admin.service.v1.OutingService/SubmitOutingApplication"
 
 type OutingServiceHTTPServer interface {
 	// GetOutingApplication 查询外出申请详情
 	GetOutingApplication(context.Context, *v1.GetOutingApplicationRequest) (*v1.OutingApplication, error)
-	// ListOutingApplications 查询外出申请列表
 	ListOutingApplications(context.Context, *v1.ListOutingApplicationsRequest) (*v1.ListOutingApplicationsResponse, error)
+	// SubmitOutingApplication 查询外出申请列表
+	// 提交外出申请（网页端发起）
+	SubmitOutingApplication(context.Context, *v1.SubmitOutingApplicationRequest) (*v1.SubmitOutingApplicationResponse, error)
 }
 
 func RegisterOutingServiceHTTPServer(s *http.Server, srv OutingServiceHTTPServer) {
 	r := s.Route("/")
+	r.POST("/admin/v1/oa/outing/applications", _OutingService_SubmitOutingApplication0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/outing/applications", _OutingService_ListOutingApplications0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/outing/applications/{id}", _OutingService_GetOutingApplication0_HTTP_Handler(srv))
+}
+
+func _OutingService_SubmitOutingApplication0_HTTP_Handler(srv OutingServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.SubmitOutingApplicationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationOutingServiceSubmitOutingApplication)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitOutingApplication(ctx, req.(*v1.SubmitOutingApplicationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.SubmitOutingApplicationResponse)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _OutingService_ListOutingApplications0_HTTP_Handler(srv OutingServiceHTTPServer) func(ctx http.Context) error {
@@ -80,8 +106,10 @@ func _OutingService_GetOutingApplication0_HTTP_Handler(srv OutingServiceHTTPServ
 type OutingServiceHTTPClient interface {
 	// GetOutingApplication 查询外出申请详情
 	GetOutingApplication(ctx context.Context, req *v1.GetOutingApplicationRequest, opts ...http.CallOption) (rsp *v1.OutingApplication, err error)
-	// ListOutingApplications 查询外出申请列表
 	ListOutingApplications(ctx context.Context, req *v1.ListOutingApplicationsRequest, opts ...http.CallOption) (rsp *v1.ListOutingApplicationsResponse, err error)
+	// SubmitOutingApplication 查询外出申请列表
+	// 提交外出申请（网页端发起）
+	SubmitOutingApplication(ctx context.Context, req *v1.SubmitOutingApplicationRequest, opts ...http.CallOption) (rsp *v1.SubmitOutingApplicationResponse, err error)
 }
 
 type OutingServiceHTTPClientImpl struct {
@@ -106,7 +134,6 @@ func (c *OutingServiceHTTPClientImpl) GetOutingApplication(ctx context.Context, 
 	return &out, nil
 }
 
-// ListOutingApplications 查询外出申请列表
 func (c *OutingServiceHTTPClientImpl) ListOutingApplications(ctx context.Context, in *v1.ListOutingApplicationsRequest, opts ...http.CallOption) (*v1.ListOutingApplicationsResponse, error) {
 	var out v1.ListOutingApplicationsResponse
 	pattern := "/admin/v1/oa/outing/applications"
@@ -114,6 +141,21 @@ func (c *OutingServiceHTTPClientImpl) ListOutingApplications(ctx context.Context
 	opts = append(opts, http.Operation(OperationOutingServiceListOutingApplications))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitOutingApplication 查询外出申请列表
+// 提交外出申请（网页端发起）
+func (c *OutingServiceHTTPClientImpl) SubmitOutingApplication(ctx context.Context, in *v1.SubmitOutingApplicationRequest, opts ...http.CallOption) (*v1.SubmitOutingApplicationResponse, error) {
+	var out v1.SubmitOutingApplicationResponse
+	pattern := "/admin/v1/oa/outing/applications"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationOutingServiceSubmitOutingApplication))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

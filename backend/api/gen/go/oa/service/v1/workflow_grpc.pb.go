@@ -31,6 +31,11 @@ const (
 	WorkflowService_GetApplyForm_FullMethodName             = "/oa.service.v1.WorkflowService/GetApplyForm"
 	WorkflowService_GetMyTasks_FullMethodName               = "/oa.service.v1.WorkflowService/GetMyTasks"
 	WorkflowService_GetTask_FullMethodName                  = "/oa.service.v1.WorkflowService/GetTask"
+	WorkflowService_RemindTask_FullMethodName               = "/oa.service.v1.WorkflowService/RemindTask"
+	WorkflowService_ReturnTask_FullMethodName               = "/oa.service.v1.WorkflowService/ReturnTask"
+	WorkflowService_ListReturnableNodes_FullMethodName      = "/oa.service.v1.WorkflowService/ListReturnableNodes"
+	WorkflowService_ExportWorkflowDefinition_FullMethodName = "/oa.service.v1.WorkflowService/ExportWorkflowDefinition"
+	WorkflowService_ImportWorkflowDefinition_FullMethodName = "/oa.service.v1.WorkflowService/ImportWorkflowDefinition"
 	WorkflowService_SetWorkflowDelegation_FullMethodName    = "/oa.service.v1.WorkflowService/SetWorkflowDelegation"
 	WorkflowService_ListWorkflowDelegation_FullMethodName   = "/oa.service.v1.WorkflowService/ListWorkflowDelegation"
 	WorkflowService_DeleteWorkflowDelegation_FullMethodName = "/oa.service.v1.WorkflowService/DeleteWorkflowDelegation"
@@ -62,6 +67,16 @@ type WorkflowServiceClient interface {
 	GetMyTasks(ctx context.Context, in *GetMyTasksRequest, opts ...grpc.CallOption) (*GetMyTasksResponse, error)
 	// 查询任务详情
 	GetTask(ctx context.Context, in *GetTaskRequest, opts ...grpc.CallOption) (*GetTaskResponse, error)
+	// 手动催办（立即向当前审批人发送提醒站内信，与超时自动催办相互独立）
+	RemindTask(ctx context.Context, in *RemindTaskRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 退回重走（仅限退回至当前节点的 userTask 祖先，不支持向前跳转）
+	ReturnTask(ctx context.Context, in *ReturnTaskRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 查询可退回节点（当前节点的 userTask 祖先列表）
+	ListReturnableNodes(ctx context.Context, in *ListReturnableNodesRequest, opts ...grpc.CallOption) (*ListReturnableNodesResponse, error)
+	// 导出流程定义（含图定义与表单定义 JSON，用于备份/跨环境迁移）
+	ExportWorkflowDefinition(ctx context.Context, in *GetWorkflowDefinitionRequest, opts ...grpc.CallOption) (*ExportWorkflowDefinitionResponse, error)
+	// 导入流程定义（落为草稿；code+version 冲突时报错，需调大版本）
+	ImportWorkflowDefinition(ctx context.Context, in *ImportWorkflowDefinitionRequest, opts ...grpc.CallOption) (*WorkflowDefinition, error)
 	// 设置审批委托（审批人指定代理人，待办自动转发）
 	SetWorkflowDelegation(ctx context.Context, in *SetWorkflowDelegationRequest, opts ...grpc.CallOption) (*WorkflowDelegation, error)
 	// 查询审批委托列表
@@ -178,6 +193,56 @@ func (c *workflowServiceClient) GetTask(ctx context.Context, in *GetTaskRequest,
 	return out, nil
 }
 
+func (c *workflowServiceClient) RemindTask(ctx context.Context, in *RemindTaskRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, WorkflowService_RemindTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowServiceClient) ReturnTask(ctx context.Context, in *ReturnTaskRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, WorkflowService_ReturnTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowServiceClient) ListReturnableNodes(ctx context.Context, in *ListReturnableNodesRequest, opts ...grpc.CallOption) (*ListReturnableNodesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListReturnableNodesResponse)
+	err := c.cc.Invoke(ctx, WorkflowService_ListReturnableNodes_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowServiceClient) ExportWorkflowDefinition(ctx context.Context, in *GetWorkflowDefinitionRequest, opts ...grpc.CallOption) (*ExportWorkflowDefinitionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ExportWorkflowDefinitionResponse)
+	err := c.cc.Invoke(ctx, WorkflowService_ExportWorkflowDefinition_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workflowServiceClient) ImportWorkflowDefinition(ctx context.Context, in *ImportWorkflowDefinitionRequest, opts ...grpc.CallOption) (*WorkflowDefinition, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WorkflowDefinition)
+	err := c.cc.Invoke(ctx, WorkflowService_ImportWorkflowDefinition_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *workflowServiceClient) SetWorkflowDelegation(ctx context.Context, in *SetWorkflowDelegationRequest, opts ...grpc.CallOption) (*WorkflowDelegation, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(WorkflowDelegation)
@@ -234,6 +299,16 @@ type WorkflowServiceServer interface {
 	GetMyTasks(context.Context, *GetMyTasksRequest) (*GetMyTasksResponse, error)
 	// 查询任务详情
 	GetTask(context.Context, *GetTaskRequest) (*GetTaskResponse, error)
+	// 手动催办（立即向当前审批人发送提醒站内信，与超时自动催办相互独立）
+	RemindTask(context.Context, *RemindTaskRequest) (*emptypb.Empty, error)
+	// 退回重走（仅限退回至当前节点的 userTask 祖先，不支持向前跳转）
+	ReturnTask(context.Context, *ReturnTaskRequest) (*emptypb.Empty, error)
+	// 查询可退回节点（当前节点的 userTask 祖先列表）
+	ListReturnableNodes(context.Context, *ListReturnableNodesRequest) (*ListReturnableNodesResponse, error)
+	// 导出流程定义（含图定义与表单定义 JSON，用于备份/跨环境迁移）
+	ExportWorkflowDefinition(context.Context, *GetWorkflowDefinitionRequest) (*ExportWorkflowDefinitionResponse, error)
+	// 导入流程定义（落为草稿；code+version 冲突时报错，需调大版本）
+	ImportWorkflowDefinition(context.Context, *ImportWorkflowDefinitionRequest) (*WorkflowDefinition, error)
 	// 设置审批委托（审批人指定代理人，待办自动转发）
 	SetWorkflowDelegation(context.Context, *SetWorkflowDelegationRequest) (*WorkflowDelegation, error)
 	// 查询审批委托列表
@@ -279,6 +354,21 @@ func (UnimplementedWorkflowServiceServer) GetMyTasks(context.Context, *GetMyTask
 }
 func (UnimplementedWorkflowServiceServer) GetTask(context.Context, *GetTaskRequest) (*GetTaskResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTask not implemented")
+}
+func (UnimplementedWorkflowServiceServer) RemindTask(context.Context, *RemindTaskRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method RemindTask not implemented")
+}
+func (UnimplementedWorkflowServiceServer) ReturnTask(context.Context, *ReturnTaskRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReturnTask not implemented")
+}
+func (UnimplementedWorkflowServiceServer) ListReturnableNodes(context.Context, *ListReturnableNodesRequest) (*ListReturnableNodesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListReturnableNodes not implemented")
+}
+func (UnimplementedWorkflowServiceServer) ExportWorkflowDefinition(context.Context, *GetWorkflowDefinitionRequest) (*ExportWorkflowDefinitionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ExportWorkflowDefinition not implemented")
+}
+func (UnimplementedWorkflowServiceServer) ImportWorkflowDefinition(context.Context, *ImportWorkflowDefinitionRequest) (*WorkflowDefinition, error) {
+	return nil, status.Error(codes.Unimplemented, "method ImportWorkflowDefinition not implemented")
 }
 func (UnimplementedWorkflowServiceServer) SetWorkflowDelegation(context.Context, *SetWorkflowDelegationRequest) (*WorkflowDelegation, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetWorkflowDelegation not implemented")
@@ -490,6 +580,96 @@ func _WorkflowService_GetTask_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WorkflowService_RemindTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemindTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowServiceServer).RemindTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowService_RemindTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowServiceServer).RemindTask(ctx, req.(*RemindTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowService_ReturnTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReturnTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowServiceServer).ReturnTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowService_ReturnTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowServiceServer).ReturnTask(ctx, req.(*ReturnTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowService_ListReturnableNodes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListReturnableNodesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowServiceServer).ListReturnableNodes(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowService_ListReturnableNodes_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowServiceServer).ListReturnableNodes(ctx, req.(*ListReturnableNodesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowService_ExportWorkflowDefinition_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetWorkflowDefinitionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowServiceServer).ExportWorkflowDefinition(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowService_ExportWorkflowDefinition_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowServiceServer).ExportWorkflowDefinition(ctx, req.(*GetWorkflowDefinitionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkflowService_ImportWorkflowDefinition_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ImportWorkflowDefinitionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkflowServiceServer).ImportWorkflowDefinition(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkflowService_ImportWorkflowDefinition_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkflowServiceServer).ImportWorkflowDefinition(ctx, req.(*ImportWorkflowDefinitionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _WorkflowService_SetWorkflowDelegation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SetWorkflowDelegationRequest)
 	if err := dec(in); err != nil {
@@ -590,6 +770,26 @@ var WorkflowService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetTask",
 			Handler:    _WorkflowService_GetTask_Handler,
+		},
+		{
+			MethodName: "RemindTask",
+			Handler:    _WorkflowService_RemindTask_Handler,
+		},
+		{
+			MethodName: "ReturnTask",
+			Handler:    _WorkflowService_ReturnTask_Handler,
+		},
+		{
+			MethodName: "ListReturnableNodes",
+			Handler:    _WorkflowService_ListReturnableNodes_Handler,
+		},
+		{
+			MethodName: "ExportWorkflowDefinition",
+			Handler:    _WorkflowService_ExportWorkflowDefinition_Handler,
+		},
+		{
+			MethodName: "ImportWorkflowDefinition",
+			Handler:    _WorkflowService_ImportWorkflowDefinition_Handler,
 		},
 		{
 			MethodName: "SetWorkflowDelegation",

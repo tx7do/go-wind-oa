@@ -20,8 +20,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BusinessTripService_ListBusinessTripApplications_FullMethodName = "/admin.service.v1.BusinessTripService/ListBusinessTripApplications"
-	BusinessTripService_GetBusinessTripApplication_FullMethodName   = "/admin.service.v1.BusinessTripService/GetBusinessTripApplication"
+	BusinessTripService_SubmitBusinessTripApplication_FullMethodName = "/admin.service.v1.BusinessTripService/SubmitBusinessTripApplication"
+	BusinessTripService_ListBusinessTripApplications_FullMethodName  = "/admin.service.v1.BusinessTripService/ListBusinessTripApplications"
+	BusinessTripService_GetBusinessTripApplication_FullMethodName    = "/admin.service.v1.BusinessTripService/GetBusinessTripApplication"
 )
 
 // BusinessTripServiceClient is the client API for BusinessTripService service.
@@ -31,6 +32,8 @@ const (
 // OA 出差申请管理服务（admin 边端）
 type BusinessTripServiceClient interface {
 	// 查询出差申请列表
+	// 提交出差申请（网页端发起）
+	SubmitBusinessTripApplication(ctx context.Context, in *v1.SubmitBusinessTripApplicationRequest, opts ...grpc.CallOption) (*v1.SubmitBusinessTripApplicationResponse, error)
 	ListBusinessTripApplications(ctx context.Context, in *v1.ListBusinessTripApplicationsRequest, opts ...grpc.CallOption) (*v1.ListBusinessTripApplicationsResponse, error)
 	// 查询出差申请详情
 	GetBusinessTripApplication(ctx context.Context, in *v1.GetBusinessTripApplicationRequest, opts ...grpc.CallOption) (*v1.BusinessTripApplication, error)
@@ -42,6 +45,16 @@ type businessTripServiceClient struct {
 
 func NewBusinessTripServiceClient(cc grpc.ClientConnInterface) BusinessTripServiceClient {
 	return &businessTripServiceClient{cc}
+}
+
+func (c *businessTripServiceClient) SubmitBusinessTripApplication(ctx context.Context, in *v1.SubmitBusinessTripApplicationRequest, opts ...grpc.CallOption) (*v1.SubmitBusinessTripApplicationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.SubmitBusinessTripApplicationResponse)
+	err := c.cc.Invoke(ctx, BusinessTripService_SubmitBusinessTripApplication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *businessTripServiceClient) ListBusinessTripApplications(ctx context.Context, in *v1.ListBusinessTripApplicationsRequest, opts ...grpc.CallOption) (*v1.ListBusinessTripApplicationsResponse, error) {
@@ -71,6 +84,8 @@ func (c *businessTripServiceClient) GetBusinessTripApplication(ctx context.Conte
 // OA 出差申请管理服务（admin 边端）
 type BusinessTripServiceServer interface {
 	// 查询出差申请列表
+	// 提交出差申请（网页端发起）
+	SubmitBusinessTripApplication(context.Context, *v1.SubmitBusinessTripApplicationRequest) (*v1.SubmitBusinessTripApplicationResponse, error)
 	ListBusinessTripApplications(context.Context, *v1.ListBusinessTripApplicationsRequest) (*v1.ListBusinessTripApplicationsResponse, error)
 	// 查询出差申请详情
 	GetBusinessTripApplication(context.Context, *v1.GetBusinessTripApplicationRequest) (*v1.BusinessTripApplication, error)
@@ -84,6 +99,9 @@ type BusinessTripServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBusinessTripServiceServer struct{}
 
+func (UnimplementedBusinessTripServiceServer) SubmitBusinessTripApplication(context.Context, *v1.SubmitBusinessTripApplicationRequest) (*v1.SubmitBusinessTripApplicationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitBusinessTripApplication not implemented")
+}
 func (UnimplementedBusinessTripServiceServer) ListBusinessTripApplications(context.Context, *v1.ListBusinessTripApplicationsRequest) (*v1.ListBusinessTripApplicationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListBusinessTripApplications not implemented")
 }
@@ -109,6 +127,24 @@ func RegisterBusinessTripServiceServer(s grpc.ServiceRegistrar, srv BusinessTrip
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BusinessTripService_ServiceDesc, srv)
+}
+
+func _BusinessTripService_SubmitBusinessTripApplication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.SubmitBusinessTripApplicationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BusinessTripServiceServer).SubmitBusinessTripApplication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BusinessTripService_SubmitBusinessTripApplication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BusinessTripServiceServer).SubmitBusinessTripApplication(ctx, req.(*v1.SubmitBusinessTripApplicationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BusinessTripService_ListBusinessTripApplications_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -154,6 +190,10 @@ var BusinessTripService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "admin.service.v1.BusinessTripService",
 	HandlerType: (*BusinessTripServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "SubmitBusinessTripApplication",
+			Handler:    _BusinessTripService_SubmitBusinessTripApplication_Handler,
+		},
 		{
 			MethodName: "ListBusinessTripApplications",
 			Handler:    _BusinessTripService_ListBusinessTripApplications_Handler,

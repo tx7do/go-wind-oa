@@ -30,6 +30,10 @@ func NewExpenseService(
 	}
 }
 
+func (s *ExpenseService) SubmitExpenseApplication(ctx context.Context, req *oaV1.SubmitExpenseApplicationRequest) (*oaV1.SubmitExpenseApplicationResponse, error) {
+	return s.expenseServiceClient.SubmitExpenseApplication(ctx, req)
+}
+
 func (s *ExpenseService) ListExpenseApplications(ctx context.Context, req *oaV1.ListExpenseApplicationsRequest) (*oaV1.ListExpenseApplicationsResponse, error) {
 	return s.expenseServiceClient.ListExpenseApplications(ctx, req)
 }

@@ -30,6 +30,10 @@ func NewOvertimeService(
 	}
 }
 
+func (s *OvertimeService) SubmitOvertimeApplication(ctx context.Context, req *oaV1.SubmitOvertimeApplicationRequest) (*oaV1.SubmitOvertimeApplicationResponse, error) {
+	return s.overtimeServiceClient.SubmitOvertimeApplication(ctx, req)
+}
+
 func (s *OvertimeService) ListOvertimeApplications(ctx context.Context, req *oaV1.ListOvertimeApplicationsRequest) (*oaV1.ListOvertimeApplicationsResponse, error) {
 	return s.overtimeServiceClient.ListOvertimeApplications(ctx, req)
 }

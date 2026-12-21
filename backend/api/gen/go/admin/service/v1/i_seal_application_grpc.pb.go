@@ -20,8 +20,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SealApplicationService_ListSealApplications_FullMethodName = "/admin.service.v1.SealApplicationService/ListSealApplications"
-	SealApplicationService_GetSealApplication_FullMethodName   = "/admin.service.v1.SealApplicationService/GetSealApplication"
+	SealApplicationService_SubmitSealApplication_FullMethodName = "/admin.service.v1.SealApplicationService/SubmitSealApplication"
+	SealApplicationService_ListSealApplications_FullMethodName  = "/admin.service.v1.SealApplicationService/ListSealApplications"
+	SealApplicationService_GetSealApplication_FullMethodName    = "/admin.service.v1.SealApplicationService/GetSealApplication"
 )
 
 // SealApplicationServiceClient is the client API for SealApplicationService service.
@@ -31,6 +32,8 @@ const (
 // OA 用印申请管理服务（admin 边端）
 type SealApplicationServiceClient interface {
 	// 查询用印申请列表
+	// 提交用印申请（网页端发起）
+	SubmitSealApplication(ctx context.Context, in *v1.SubmitSealApplicationRequest, opts ...grpc.CallOption) (*v1.SubmitSealApplicationResponse, error)
 	ListSealApplications(ctx context.Context, in *v1.ListSealApplicationsRequest, opts ...grpc.CallOption) (*v1.ListSealApplicationsResponse, error)
 	// 查询用印申请详情
 	GetSealApplication(ctx context.Context, in *v1.GetSealApplicationRequest, opts ...grpc.CallOption) (*v1.SealApplication, error)
@@ -42,6 +45,16 @@ type sealApplicationServiceClient struct {
 
 func NewSealApplicationServiceClient(cc grpc.ClientConnInterface) SealApplicationServiceClient {
 	return &sealApplicationServiceClient{cc}
+}
+
+func (c *sealApplicationServiceClient) SubmitSealApplication(ctx context.Context, in *v1.SubmitSealApplicationRequest, opts ...grpc.CallOption) (*v1.SubmitSealApplicationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.SubmitSealApplicationResponse)
+	err := c.cc.Invoke(ctx, SealApplicationService_SubmitSealApplication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sealApplicationServiceClient) ListSealApplications(ctx context.Context, in *v1.ListSealApplicationsRequest, opts ...grpc.CallOption) (*v1.ListSealApplicationsResponse, error) {
@@ -71,6 +84,8 @@ func (c *sealApplicationServiceClient) GetSealApplication(ctx context.Context, i
 // OA 用印申请管理服务（admin 边端）
 type SealApplicationServiceServer interface {
 	// 查询用印申请列表
+	// 提交用印申请（网页端发起）
+	SubmitSealApplication(context.Context, *v1.SubmitSealApplicationRequest) (*v1.SubmitSealApplicationResponse, error)
 	ListSealApplications(context.Context, *v1.ListSealApplicationsRequest) (*v1.ListSealApplicationsResponse, error)
 	// 查询用印申请详情
 	GetSealApplication(context.Context, *v1.GetSealApplicationRequest) (*v1.SealApplication, error)
@@ -84,6 +99,9 @@ type SealApplicationServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSealApplicationServiceServer struct{}
 
+func (UnimplementedSealApplicationServiceServer) SubmitSealApplication(context.Context, *v1.SubmitSealApplicationRequest) (*v1.SubmitSealApplicationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitSealApplication not implemented")
+}
 func (UnimplementedSealApplicationServiceServer) ListSealApplications(context.Context, *v1.ListSealApplicationsRequest) (*v1.ListSealApplicationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSealApplications not implemented")
 }
@@ -110,6 +128,24 @@ func RegisterSealApplicationServiceServer(s grpc.ServiceRegistrar, srv SealAppli
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SealApplicationService_ServiceDesc, srv)
+}
+
+func _SealApplicationService_SubmitSealApplication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.SubmitSealApplicationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SealApplicationServiceServer).SubmitSealApplication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SealApplicationService_SubmitSealApplication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SealApplicationServiceServer).SubmitSealApplication(ctx, req.(*v1.SubmitSealApplicationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SealApplicationService_ListSealApplications_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -155,6 +191,10 @@ var SealApplicationService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "admin.service.v1.SealApplicationService",
 	HandlerType: (*SealApplicationServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "SubmitSealApplication",
+			Handler:    _SealApplicationService_SubmitSealApplication_Handler,
+		},
 		{
 			MethodName: "ListSealApplications",
 			Handler:    _SealApplicationService_ListSealApplications_Handler,

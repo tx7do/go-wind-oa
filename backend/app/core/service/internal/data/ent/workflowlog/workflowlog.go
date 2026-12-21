@@ -111,6 +111,7 @@ const (
 	LogActionReject   LogAction = "REJECT"
 	LogActionForward  LogAction = "FORWARD"
 	LogActionWithdraw LogAction = "WITHDRAW"
+	LogActionReturn   LogAction = "RETURN"
 )
 
 func (la LogAction) String() string {
@@ -120,7 +121,7 @@ func (la LogAction) String() string {
 // LogActionValidator is a validator for the "log_action" field enum values. It is called by the builders before save.
 func LogActionValidator(la LogAction) error {
 	switch la {
-	case LogActionSubmit, LogActionApprove, LogActionReject, LogActionForward, LogActionWithdraw:
+	case LogActionSubmit, LogActionApprove, LogActionReject, LogActionForward, LogActionWithdraw, LogActionReturn:
 		return nil
 	default:
 		return fmt.Errorf("workflowlog: invalid enum value for log_action field: %q", la)

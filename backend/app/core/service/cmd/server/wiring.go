@@ -159,7 +159,7 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 	apiAuditLogService := service.NewApiAuditLogService(ctx, apiAuditLogRepo, apiRepo)
 	operationAuditLogService := service.NewOperationAuditLogService(ctx, operationAuditLogRepo)
 	dataAccessAuditLogService := service.NewDataAccessAuditLogService(ctx, dataAccessAuditLogRepo)
-	internalMessageService := service.NewInternalMessageService(ctx, internalMessageRepo, internalMessageCategoryRepo, internalMessageRecipientRepo, userRepo)
+	internalMessageService := service.NewInternalMessageService(ctx, internalMessageRepo, internalMessageCategoryRepo, internalMessageRecipientRepo, userRepo, authenticator, redisClient)
 	internalMessageCategoryService := service.NewInternalMessageCategoryService(ctx, internalMessageCategoryRepo)
 	internalMessageRecipientService := service.NewInternalMessageRecipientService(ctx, internalMessageRepo, internalMessageRecipientRepo)
 	workflowEventRegistry := service.NewWorkflowEventRegistry()
@@ -174,7 +174,7 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 	overtimeService := service.NewOvertimeService(ctx, overtimeApplicationRepo, workflowDefinitionRepo, workflowResolverRepo, workflowService, workflowEventRegistry)
 	sealApplicationService := service.NewSealApplicationService(ctx, sealApplicationRepo, workflowDefinitionRepo, workflowResolverRepo, workflowService, workflowEventRegistry)
 	workflowTimeoutScheduler := service.NewWorkflowTimeoutScheduler(ctx, workflowTaskRepo, workflowInstanceRepo, workflowResolverRepo, workflowLogRepo, internalMessageService, workflowFlowStore, workflowEngine)
-	attendanceScheduler := service.NewAttendanceScheduler(ctx, attendanceService)
+	attendanceScheduler := service.NewAttendanceScheduler(ctx, attendanceService, leaveService)
 
 	// ── register:service ── 新模块服务在此行后注册(make register 工具锚点,勿删)
 

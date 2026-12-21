@@ -1,10 +1,13 @@
 package main
 
 import (
+	"context"
 	"github.com/go-kratos/kratos/v2"
 	"github.com/tx7do/kratos-bootstrap/bootstrap"
 	"go-wind-oa/app/app/service/internal/data"
 	"go-wind-oa/app/app/service/internal/server"
+	"github.com/tx7do/go-utils/pubsub"
+	"go-wind-oa/pkg/notifybus"
 	"go-wind-oa/app/app/service/internal/service"
 	"go-wind-oa/pkg/middleware/auth"
 )
@@ -119,7 +122,21 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 		return nil, nil, err
 	}
 
-	sseServer := server.NewSseServer(ctx, authenticationServiceClient)
+	sseServer := server.NewSseServer(ctx, authenticationServiceClient, internalMessageService)
+
+	// 通知实时投递：订阅 core 经 Redis 总线广播的站内信事件，转发给在线 App 会话。
+	redisClient, cleanupRedis, err := data.NewRedisClient(ctx)
+	if err != nil {
+		rollback()
+		return nil, nil, err
+	}
+	// 注册进 cleanup 注册表（defer 会在 initApp 返回时立刻关闭连接，
+	// 导致总线订阅静默死亡——冒烟实测踩中过）。
+	cleanups = append(cleanups, cleanupRedis)
+	pubsub.Subscribe(context.Background(), redisClient, notifybus.ChannelApp,
+		func(ev *pubsub.Event) {
+			internalMessageService.PublishSSE(context.Background(), ev.Key, []byte(ev.Payload))
+		})
 
 	return newApp(ctx, httpServer, grpcServer, sseServer), rollback, nil
 }

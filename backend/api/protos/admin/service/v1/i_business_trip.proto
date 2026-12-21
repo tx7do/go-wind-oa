@@ -9,6 +9,14 @@ import "oa/service/v1/business_trip.proto";
 // OA 出差申请管理服务（admin 边端）
 service BusinessTripService {
   // 查询出差申请列表
+  // 提交出差申请（网页端发起）
+  rpc SubmitBusinessTripApplication(oa.service.v1.SubmitBusinessTripApplicationRequest) returns (oa.service.v1.SubmitBusinessTripApplicationResponse) {
+    option (google.api.http) = {
+      post: "/admin/v1/oa/business-trip/applications"
+      body: "*"
+    };
+  }
+
   rpc ListBusinessTripApplications(oa.service.v1.ListBusinessTripApplicationsRequest) returns (oa.service.v1.ListBusinessTripApplicationsResponse) {
     option (google.api.http) = {
       get: "/admin/v1/oa/business-trip/applications"

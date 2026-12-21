@@ -9,6 +9,14 @@ import "oa/service/v1/expense.proto";
 // OA 报销管理服务（admin 边端）
 service ExpenseService {
   // 查询报销申请列表
+  // 提交报销申请（网页端发起，多行明细）
+  rpc SubmitExpenseApplication(oa.service.v1.SubmitExpenseApplicationRequest) returns (oa.service.v1.SubmitExpenseApplicationResponse) {
+    option (google.api.http) = {
+      post: "/admin/v1/oa/expense/applications"
+      body: "*"
+    };
+  }
+
   rpc ListExpenseApplications(oa.service.v1.ListExpenseApplicationsRequest) returns (oa.service.v1.ListExpenseApplicationsResponse) {
     option (google.api.http) = {
       get: "/admin/v1/oa/expense/applications"

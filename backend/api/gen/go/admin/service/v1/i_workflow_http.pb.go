@@ -10,8 +10,8 @@ import (
 	context "context"
 	http "github.com/go-kratos/kratos/v2/transport/http"
 	binding "github.com/go-kratos/kratos/v2/transport/http/binding"
-	v1 "github.com/tx7do/go-crud/api/gen/go/pagination/v1"
-	v11 "go-wind-oa/api/gen/go/oa/service/v1"
+	v11 "github.com/tx7do/go-crud/api/gen/go/pagination/v1"
+	v1 "go-wind-oa/api/gen/go/oa/service/v1"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
@@ -25,39 +25,66 @@ const _ = http.SupportPackageIsVersion1
 const OperationWorkflowServiceAuditTask = "/admin.service.v1.WorkflowService/AuditTask"
 const OperationWorkflowServiceCreateWorkflowDefinition = "/admin.service.v1.WorkflowService/CreateWorkflowDefinition"
 const OperationWorkflowServiceDeleteWorkflowDelegation = "/admin.service.v1.WorkflowService/DeleteWorkflowDelegation"
+const OperationWorkflowServiceExportWorkflowDefinition = "/admin.service.v1.WorkflowService/ExportWorkflowDefinition"
+const OperationWorkflowServiceGetApplyForm = "/admin.service.v1.WorkflowService/GetApplyForm"
 const OperationWorkflowServiceGetMyTasks = "/admin.service.v1.WorkflowService/GetMyTasks"
 const OperationWorkflowServiceGetTask = "/admin.service.v1.WorkflowService/GetTask"
 const OperationWorkflowServiceGetWorkflowDefinition = "/admin.service.v1.WorkflowService/GetWorkflowDefinition"
+const OperationWorkflowServiceImportWorkflowDefinition = "/admin.service.v1.WorkflowService/ImportWorkflowDefinition"
+const OperationWorkflowServiceListReturnableNodes = "/admin.service.v1.WorkflowService/ListReturnableNodes"
 const OperationWorkflowServiceListWorkflowDefinition = "/admin.service.v1.WorkflowService/ListWorkflowDefinition"
 const OperationWorkflowServiceListWorkflowDelegation = "/admin.service.v1.WorkflowService/ListWorkflowDelegation"
+const OperationWorkflowServiceRemindTask = "/admin.service.v1.WorkflowService/RemindTask"
+const OperationWorkflowServiceReturnTask = "/admin.service.v1.WorkflowService/ReturnTask"
 const OperationWorkflowServiceSetWorkflowDelegation = "/admin.service.v1.WorkflowService/SetWorkflowDelegation"
+const OperationWorkflowServiceSubmitApply = "/admin.service.v1.WorkflowService/SubmitApply"
 const OperationWorkflowServiceUpdateWorkflowDefinition = "/admin.service.v1.WorkflowService/UpdateWorkflowDefinition"
+const OperationWorkflowServiceWithdrawApply = "/admin.service.v1.WorkflowService/WithdrawApply"
 
 type WorkflowServiceHTTPServer interface {
 	// AuditTask 审批任务（通过/驳回/转办）
-	AuditTask(context.Context, *v11.AuditTaskRequest) (*emptypb.Empty, error)
+	AuditTask(context.Context, *v1.AuditTaskRequest) (*emptypb.Empty, error)
 	// CreateWorkflowDefinition 创建流程定义
-	CreateWorkflowDefinition(context.Context, *v11.CreateWorkflowDefinitionRequest) (*v11.WorkflowDefinition, error)
+	CreateWorkflowDefinition(context.Context, *v1.CreateWorkflowDefinitionRequest) (*v1.WorkflowDefinition, error)
 	// DeleteWorkflowDelegation 删除审批委托
-	DeleteWorkflowDelegation(context.Context, *v11.DeleteWorkflowDelegationRequest) (*emptypb.Empty, error)
+	DeleteWorkflowDelegation(context.Context, *v1.DeleteWorkflowDelegationRequest) (*emptypb.Empty, error)
+	// ExportWorkflowDefinition 导出流程定义（JSON 文件内容）
+	ExportWorkflowDefinition(context.Context, *v1.GetWorkflowDefinitionRequest) (*v1.ExportWorkflowDefinitionResponse, error)
+	// GetApplyForm 获取申请表单定义（提交页动态渲染表单用）
+	GetApplyForm(context.Context, *v1.GetApplyFormRequest) (*v1.GetApplyFormResponse, error)
 	// GetMyTasks 查询我的任务（待办/已办/我的申请）
-	GetMyTasks(context.Context, *v11.GetMyTasksRequest) (*v11.GetMyTasksResponse, error)
+	GetMyTasks(context.Context, *v1.GetMyTasksRequest) (*v1.GetMyTasksResponse, error)
 	// GetTask 查询任务详情
-	GetTask(context.Context, *v11.GetTaskRequest) (*v11.GetTaskResponse, error)
+	GetTask(context.Context, *v1.GetTaskRequest) (*v1.GetTaskResponse, error)
 	// GetWorkflowDefinition 查询流程定义详情
-	GetWorkflowDefinition(context.Context, *v11.GetWorkflowDefinitionRequest) (*v11.WorkflowDefinition, error)
+	GetWorkflowDefinition(context.Context, *v1.GetWorkflowDefinitionRequest) (*v1.WorkflowDefinition, error)
+	// ImportWorkflowDefinition 导入流程定义（落为草稿）
+	ImportWorkflowDefinition(context.Context, *v1.ImportWorkflowDefinitionRequest) (*v1.WorkflowDefinition, error)
+	// ListReturnableNodes 查询可退回节点
+	ListReturnableNodes(context.Context, *v1.ListReturnableNodesRequest) (*v1.ListReturnableNodesResponse, error)
 	// ListWorkflowDefinition 查询流程定义列表
-	ListWorkflowDefinition(context.Context, *v1.PagingRequest) (*v11.ListWorkflowDefinitionResponse, error)
+	ListWorkflowDefinition(context.Context, *v11.PagingRequest) (*v1.ListWorkflowDefinitionResponse, error)
 	// ListWorkflowDelegation 查询审批委托列表
-	ListWorkflowDelegation(context.Context, *v1.PagingRequest) (*v11.ListWorkflowDelegationResponse, error)
+	ListWorkflowDelegation(context.Context, *v11.PagingRequest) (*v1.ListWorkflowDelegationResponse, error)
+	// RemindTask 手动催办（立即提醒当前审批人）
+	RemindTask(context.Context, *v1.RemindTaskRequest) (*emptypb.Empty, error)
+	// ReturnTask 退回重走（仅限退回至当前节点的 userTask 祖先）
+	ReturnTask(context.Context, *v1.ReturnTaskRequest) (*emptypb.Empty, error)
 	// SetWorkflowDelegation 设置审批委托
-	SetWorkflowDelegation(context.Context, *v11.SetWorkflowDelegationRequest) (*v11.WorkflowDelegation, error)
+	SetWorkflowDelegation(context.Context, *v1.SetWorkflowDelegationRequest) (*v1.WorkflowDelegation, error)
+	// SubmitApply 提交申请（网页端发起审批）
+	SubmitApply(context.Context, *v1.SubmitApplyRequest) (*v1.SubmitApplyResponse, error)
 	// UpdateWorkflowDefinition 更新流程定义（仅允许切换 definition_status）
-	UpdateWorkflowDefinition(context.Context, *v11.UpdateWorkflowDefinitionRequest) (*emptypb.Empty, error)
+	UpdateWorkflowDefinition(context.Context, *v1.UpdateWorkflowDefinitionRequest) (*emptypb.Empty, error)
+	// WithdrawApply 撤回申请（仅申请人本人，仅进行中的实例）
+	WithdrawApply(context.Context, *v1.WithdrawApplyRequest) (*emptypb.Empty, error)
 }
 
 func RegisterWorkflowServiceHTTPServer(s *http.Server, srv WorkflowServiceHTTPServer) {
 	r := s.Route("/")
+	r.POST("/admin/v1/oa/workflow/submit-apply", _WorkflowService_SubmitApply0_HTTP_Handler(srv))
+	r.POST("/admin/v1/oa/workflow/withdraw-apply", _WorkflowService_WithdrawApply0_HTTP_Handler(srv))
+	r.GET("/admin/v1/oa/workflow/apply-form", _WorkflowService_GetApplyForm0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/workflow/definitions", _WorkflowService_ListWorkflowDefinition0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/workflow/definitions/{id}", _WorkflowService_GetWorkflowDefinition0_HTTP_Handler(srv))
 	r.POST("/admin/v1/oa/workflow/definitions", _WorkflowService_CreateWorkflowDefinition0_HTTP_Handler(srv))
@@ -65,33 +92,101 @@ func RegisterWorkflowServiceHTTPServer(s *http.Server, srv WorkflowServiceHTTPSe
 	r.POST("/admin/v1/oa/workflow/audit-task", _WorkflowService_AuditTask0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/workflow/my-tasks", _WorkflowService_GetMyTasks0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/workflow/tasks/{id}", _WorkflowService_GetTask0_HTTP_Handler(srv))
+	r.POST("/admin/v1/oa/workflow/remind-task", _WorkflowService_RemindTask0_HTTP_Handler(srv))
+	r.POST("/admin/v1/oa/workflow/return-task", _WorkflowService_ReturnTask0_HTTP_Handler(srv))
+	r.GET("/admin/v1/oa/workflow/returnable-nodes", _WorkflowService_ListReturnableNodes0_HTTP_Handler(srv))
+	r.GET("/admin/v1/oa/workflow/definitions/{id}/export", _WorkflowService_ExportWorkflowDefinition0_HTTP_Handler(srv))
+	r.POST("/admin/v1/oa/workflow/definitions/import", _WorkflowService_ImportWorkflowDefinition0_HTTP_Handler(srv))
 	r.POST("/admin/v1/oa/workflow/delegations", _WorkflowService_SetWorkflowDelegation0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/workflow/delegations", _WorkflowService_ListWorkflowDelegation0_HTTP_Handler(srv))
 	r.DELETE("/admin/v1/oa/workflow/delegations/{id}", _WorkflowService_DeleteWorkflowDelegation0_HTTP_Handler(srv))
 }
 
-func _WorkflowService_ListWorkflowDefinition0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
+func _WorkflowService_SubmitApply0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.PagingRequest
+		var in v1.SubmitApplyRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationWorkflowServiceListWorkflowDefinition)
+		http.SetOperation(ctx, OperationWorkflowServiceSubmitApply)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListWorkflowDefinition(ctx, req.(*v1.PagingRequest))
+			return srv.SubmitApply(ctx, req.(*v1.SubmitApplyRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v11.ListWorkflowDefinitionResponse)
+		reply := out.(*v1.SubmitApplyResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowService_WithdrawApply0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.WithdrawApplyRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowServiceWithdrawApply)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.WithdrawApply(ctx, req.(*v1.WithdrawApplyRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowService_GetApplyForm0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.GetApplyFormRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowServiceGetApplyForm)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetApplyForm(ctx, req.(*v1.GetApplyFormRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.GetApplyFormResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowService_ListWorkflowDefinition0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v11.PagingRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowServiceListWorkflowDefinition)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListWorkflowDefinition(ctx, req.(*v11.PagingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.ListWorkflowDefinitionResponse)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _WorkflowService_GetWorkflowDefinition0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v11.GetWorkflowDefinitionRequest
+		var in v1.GetWorkflowDefinitionRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
@@ -100,20 +195,20 @@ func _WorkflowService_GetWorkflowDefinition0_HTTP_Handler(srv WorkflowServiceHTT
 		}
 		http.SetOperation(ctx, OperationWorkflowServiceGetWorkflowDefinition)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetWorkflowDefinition(ctx, req.(*v11.GetWorkflowDefinitionRequest))
+			return srv.GetWorkflowDefinition(ctx, req.(*v1.GetWorkflowDefinitionRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v11.WorkflowDefinition)
+		reply := out.(*v1.WorkflowDefinition)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _WorkflowService_CreateWorkflowDefinition0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v11.CreateWorkflowDefinitionRequest
+		var in v1.CreateWorkflowDefinitionRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -122,20 +217,20 @@ func _WorkflowService_CreateWorkflowDefinition0_HTTP_Handler(srv WorkflowService
 		}
 		http.SetOperation(ctx, OperationWorkflowServiceCreateWorkflowDefinition)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CreateWorkflowDefinition(ctx, req.(*v11.CreateWorkflowDefinitionRequest))
+			return srv.CreateWorkflowDefinition(ctx, req.(*v1.CreateWorkflowDefinitionRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v11.WorkflowDefinition)
+		reply := out.(*v1.WorkflowDefinition)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _WorkflowService_UpdateWorkflowDefinition0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v11.UpdateWorkflowDefinitionRequest
+		var in v1.UpdateWorkflowDefinitionRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -147,7 +242,7 @@ func _WorkflowService_UpdateWorkflowDefinition0_HTTP_Handler(srv WorkflowService
 		}
 		http.SetOperation(ctx, OperationWorkflowServiceUpdateWorkflowDefinition)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.UpdateWorkflowDefinition(ctx, req.(*v11.UpdateWorkflowDefinitionRequest))
+			return srv.UpdateWorkflowDefinition(ctx, req.(*v1.UpdateWorkflowDefinitionRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -160,7 +255,7 @@ func _WorkflowService_UpdateWorkflowDefinition0_HTTP_Handler(srv WorkflowService
 
 func _WorkflowService_AuditTask0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v11.AuditTaskRequest
+		var in v1.AuditTaskRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -169,7 +264,7 @@ func _WorkflowService_AuditTask0_HTTP_Handler(srv WorkflowServiceHTTPServer) fun
 		}
 		http.SetOperation(ctx, OperationWorkflowServiceAuditTask)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AuditTask(ctx, req.(*v11.AuditTaskRequest))
+			return srv.AuditTask(ctx, req.(*v1.AuditTaskRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -182,26 +277,26 @@ func _WorkflowService_AuditTask0_HTTP_Handler(srv WorkflowServiceHTTPServer) fun
 
 func _WorkflowService_GetMyTasks0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v11.GetMyTasksRequest
+		var in v1.GetMyTasksRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationWorkflowServiceGetMyTasks)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetMyTasks(ctx, req.(*v11.GetMyTasksRequest))
+			return srv.GetMyTasks(ctx, req.(*v1.GetMyTasksRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v11.GetMyTasksResponse)
+		reply := out.(*v1.GetMyTasksResponse)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _WorkflowService_GetTask0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v11.GetTaskRequest
+		var in v1.GetTaskRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
@@ -210,20 +305,127 @@ func _WorkflowService_GetTask0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(
 		}
 		http.SetOperation(ctx, OperationWorkflowServiceGetTask)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetTask(ctx, req.(*v11.GetTaskRequest))
+			return srv.GetTask(ctx, req.(*v1.GetTaskRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v11.GetTaskResponse)
+		reply := out.(*v1.GetTaskResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowService_RemindTask0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.RemindTaskRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowServiceRemindTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RemindTask(ctx, req.(*v1.RemindTaskRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowService_ReturnTask0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.ReturnTaskRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowServiceReturnTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReturnTask(ctx, req.(*v1.ReturnTaskRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowService_ListReturnableNodes0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.ListReturnableNodesRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowServiceListReturnableNodes)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListReturnableNodes(ctx, req.(*v1.ListReturnableNodesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.ListReturnableNodesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowService_ExportWorkflowDefinition0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.GetWorkflowDefinitionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowServiceExportWorkflowDefinition)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ExportWorkflowDefinition(ctx, req.(*v1.GetWorkflowDefinitionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.ExportWorkflowDefinitionResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowService_ImportWorkflowDefinition0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.ImportWorkflowDefinitionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowServiceImportWorkflowDefinition)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ImportWorkflowDefinition(ctx, req.(*v1.ImportWorkflowDefinitionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.WorkflowDefinition)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _WorkflowService_SetWorkflowDelegation0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v11.SetWorkflowDelegationRequest
+		var in v1.SetWorkflowDelegationRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -232,39 +434,39 @@ func _WorkflowService_SetWorkflowDelegation0_HTTP_Handler(srv WorkflowServiceHTT
 		}
 		http.SetOperation(ctx, OperationWorkflowServiceSetWorkflowDelegation)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetWorkflowDelegation(ctx, req.(*v11.SetWorkflowDelegationRequest))
+			return srv.SetWorkflowDelegation(ctx, req.(*v1.SetWorkflowDelegationRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v11.WorkflowDelegation)
+		reply := out.(*v1.WorkflowDelegation)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _WorkflowService_ListWorkflowDelegation0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.PagingRequest
+		var in v11.PagingRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationWorkflowServiceListWorkflowDelegation)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListWorkflowDelegation(ctx, req.(*v1.PagingRequest))
+			return srv.ListWorkflowDelegation(ctx, req.(*v11.PagingRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v11.ListWorkflowDelegationResponse)
+		reply := out.(*v1.ListWorkflowDelegationResponse)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _WorkflowService_DeleteWorkflowDelegation0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v11.DeleteWorkflowDelegationRequest
+		var in v1.DeleteWorkflowDelegationRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
@@ -273,7 +475,7 @@ func _WorkflowService_DeleteWorkflowDelegation0_HTTP_Handler(srv WorkflowService
 		}
 		http.SetOperation(ctx, OperationWorkflowServiceDeleteWorkflowDelegation)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DeleteWorkflowDelegation(ctx, req.(*v11.DeleteWorkflowDelegationRequest))
+			return srv.DeleteWorkflowDelegation(ctx, req.(*v1.DeleteWorkflowDelegationRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -286,25 +488,41 @@ func _WorkflowService_DeleteWorkflowDelegation0_HTTP_Handler(srv WorkflowService
 
 type WorkflowServiceHTTPClient interface {
 	// AuditTask 审批任务（通过/驳回/转办）
-	AuditTask(ctx context.Context, req *v11.AuditTaskRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	AuditTask(ctx context.Context, req *v1.AuditTaskRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// CreateWorkflowDefinition 创建流程定义
-	CreateWorkflowDefinition(ctx context.Context, req *v11.CreateWorkflowDefinitionRequest, opts ...http.CallOption) (rsp *v11.WorkflowDefinition, err error)
+	CreateWorkflowDefinition(ctx context.Context, req *v1.CreateWorkflowDefinitionRequest, opts ...http.CallOption) (rsp *v1.WorkflowDefinition, err error)
 	// DeleteWorkflowDelegation 删除审批委托
-	DeleteWorkflowDelegation(ctx context.Context, req *v11.DeleteWorkflowDelegationRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	DeleteWorkflowDelegation(ctx context.Context, req *v1.DeleteWorkflowDelegationRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	// ExportWorkflowDefinition 导出流程定义（JSON 文件内容）
+	ExportWorkflowDefinition(ctx context.Context, req *v1.GetWorkflowDefinitionRequest, opts ...http.CallOption) (rsp *v1.ExportWorkflowDefinitionResponse, err error)
+	// GetApplyForm 获取申请表单定义（提交页动态渲染表单用）
+	GetApplyForm(ctx context.Context, req *v1.GetApplyFormRequest, opts ...http.CallOption) (rsp *v1.GetApplyFormResponse, err error)
 	// GetMyTasks 查询我的任务（待办/已办/我的申请）
-	GetMyTasks(ctx context.Context, req *v11.GetMyTasksRequest, opts ...http.CallOption) (rsp *v11.GetMyTasksResponse, err error)
+	GetMyTasks(ctx context.Context, req *v1.GetMyTasksRequest, opts ...http.CallOption) (rsp *v1.GetMyTasksResponse, err error)
 	// GetTask 查询任务详情
-	GetTask(ctx context.Context, req *v11.GetTaskRequest, opts ...http.CallOption) (rsp *v11.GetTaskResponse, err error)
+	GetTask(ctx context.Context, req *v1.GetTaskRequest, opts ...http.CallOption) (rsp *v1.GetTaskResponse, err error)
 	// GetWorkflowDefinition 查询流程定义详情
-	GetWorkflowDefinition(ctx context.Context, req *v11.GetWorkflowDefinitionRequest, opts ...http.CallOption) (rsp *v11.WorkflowDefinition, err error)
+	GetWorkflowDefinition(ctx context.Context, req *v1.GetWorkflowDefinitionRequest, opts ...http.CallOption) (rsp *v1.WorkflowDefinition, err error)
+	// ImportWorkflowDefinition 导入流程定义（落为草稿）
+	ImportWorkflowDefinition(ctx context.Context, req *v1.ImportWorkflowDefinitionRequest, opts ...http.CallOption) (rsp *v1.WorkflowDefinition, err error)
+	// ListReturnableNodes 查询可退回节点
+	ListReturnableNodes(ctx context.Context, req *v1.ListReturnableNodesRequest, opts ...http.CallOption) (rsp *v1.ListReturnableNodesResponse, err error)
 	// ListWorkflowDefinition 查询流程定义列表
-	ListWorkflowDefinition(ctx context.Context, req *v1.PagingRequest, opts ...http.CallOption) (rsp *v11.ListWorkflowDefinitionResponse, err error)
+	ListWorkflowDefinition(ctx context.Context, req *v11.PagingRequest, opts ...http.CallOption) (rsp *v1.ListWorkflowDefinitionResponse, err error)
 	// ListWorkflowDelegation 查询审批委托列表
-	ListWorkflowDelegation(ctx context.Context, req *v1.PagingRequest, opts ...http.CallOption) (rsp *v11.ListWorkflowDelegationResponse, err error)
+	ListWorkflowDelegation(ctx context.Context, req *v11.PagingRequest, opts ...http.CallOption) (rsp *v1.ListWorkflowDelegationResponse, err error)
+	// RemindTask 手动催办（立即提醒当前审批人）
+	RemindTask(ctx context.Context, req *v1.RemindTaskRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	// ReturnTask 退回重走（仅限退回至当前节点的 userTask 祖先）
+	ReturnTask(ctx context.Context, req *v1.ReturnTaskRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// SetWorkflowDelegation 设置审批委托
-	SetWorkflowDelegation(ctx context.Context, req *v11.SetWorkflowDelegationRequest, opts ...http.CallOption) (rsp *v11.WorkflowDelegation, err error)
+	SetWorkflowDelegation(ctx context.Context, req *v1.SetWorkflowDelegationRequest, opts ...http.CallOption) (rsp *v1.WorkflowDelegation, err error)
+	// SubmitApply 提交申请（网页端发起审批）
+	SubmitApply(ctx context.Context, req *v1.SubmitApplyRequest, opts ...http.CallOption) (rsp *v1.SubmitApplyResponse, err error)
 	// UpdateWorkflowDefinition 更新流程定义（仅允许切换 definition_status）
-	UpdateWorkflowDefinition(ctx context.Context, req *v11.UpdateWorkflowDefinitionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	UpdateWorkflowDefinition(ctx context.Context, req *v1.UpdateWorkflowDefinitionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	// WithdrawApply 撤回申请（仅申请人本人，仅进行中的实例）
+	WithdrawApply(ctx context.Context, req *v1.WithdrawApplyRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 }
 
 type WorkflowServiceHTTPClientImpl struct {
@@ -316,7 +534,7 @@ func NewWorkflowServiceHTTPClient(client *http.Client) WorkflowServiceHTTPClient
 }
 
 // AuditTask 审批任务（通过/驳回/转办）
-func (c *WorkflowServiceHTTPClientImpl) AuditTask(ctx context.Context, in *v11.AuditTaskRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+func (c *WorkflowServiceHTTPClientImpl) AuditTask(ctx context.Context, in *v1.AuditTaskRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
 	pattern := "/admin/v1/oa/workflow/audit-task"
 	path := binding.EncodeURL(pattern, in, false)
@@ -330,8 +548,8 @@ func (c *WorkflowServiceHTTPClientImpl) AuditTask(ctx context.Context, in *v11.A
 }
 
 // CreateWorkflowDefinition 创建流程定义
-func (c *WorkflowServiceHTTPClientImpl) CreateWorkflowDefinition(ctx context.Context, in *v11.CreateWorkflowDefinitionRequest, opts ...http.CallOption) (*v11.WorkflowDefinition, error) {
-	var out v11.WorkflowDefinition
+func (c *WorkflowServiceHTTPClientImpl) CreateWorkflowDefinition(ctx context.Context, in *v1.CreateWorkflowDefinitionRequest, opts ...http.CallOption) (*v1.WorkflowDefinition, error) {
+	var out v1.WorkflowDefinition
 	pattern := "/admin/v1/oa/workflow/definitions"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationWorkflowServiceCreateWorkflowDefinition))
@@ -344,7 +562,7 @@ func (c *WorkflowServiceHTTPClientImpl) CreateWorkflowDefinition(ctx context.Con
 }
 
 // DeleteWorkflowDelegation 删除审批委托
-func (c *WorkflowServiceHTTPClientImpl) DeleteWorkflowDelegation(ctx context.Context, in *v11.DeleteWorkflowDelegationRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+func (c *WorkflowServiceHTTPClientImpl) DeleteWorkflowDelegation(ctx context.Context, in *v1.DeleteWorkflowDelegationRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
 	pattern := "/admin/v1/oa/workflow/delegations/{id}"
 	path := binding.EncodeURL(pattern, in, true)
@@ -357,9 +575,37 @@ func (c *WorkflowServiceHTTPClientImpl) DeleteWorkflowDelegation(ctx context.Con
 	return &out, nil
 }
 
+// ExportWorkflowDefinition 导出流程定义（JSON 文件内容）
+func (c *WorkflowServiceHTTPClientImpl) ExportWorkflowDefinition(ctx context.Context, in *v1.GetWorkflowDefinitionRequest, opts ...http.CallOption) (*v1.ExportWorkflowDefinitionResponse, error) {
+	var out v1.ExportWorkflowDefinitionResponse
+	pattern := "/admin/v1/oa/workflow/definitions/{id}/export"
+	path := binding.EncodeURL(pattern, in, true)
+	opts = append(opts, http.Operation(OperationWorkflowServiceExportWorkflowDefinition))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetApplyForm 获取申请表单定义（提交页动态渲染表单用）
+func (c *WorkflowServiceHTTPClientImpl) GetApplyForm(ctx context.Context, in *v1.GetApplyFormRequest, opts ...http.CallOption) (*v1.GetApplyFormResponse, error) {
+	var out v1.GetApplyFormResponse
+	pattern := "/admin/v1/oa/workflow/apply-form"
+	path := binding.EncodeURL(pattern, in, true)
+	opts = append(opts, http.Operation(OperationWorkflowServiceGetApplyForm))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetMyTasks 查询我的任务（待办/已办/我的申请）
-func (c *WorkflowServiceHTTPClientImpl) GetMyTasks(ctx context.Context, in *v11.GetMyTasksRequest, opts ...http.CallOption) (*v11.GetMyTasksResponse, error) {
-	var out v11.GetMyTasksResponse
+func (c *WorkflowServiceHTTPClientImpl) GetMyTasks(ctx context.Context, in *v1.GetMyTasksRequest, opts ...http.CallOption) (*v1.GetMyTasksResponse, error) {
+	var out v1.GetMyTasksResponse
 	pattern := "/admin/v1/oa/workflow/my-tasks"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationWorkflowServiceGetMyTasks))
@@ -372,8 +618,8 @@ func (c *WorkflowServiceHTTPClientImpl) GetMyTasks(ctx context.Context, in *v11.
 }
 
 // GetTask 查询任务详情
-func (c *WorkflowServiceHTTPClientImpl) GetTask(ctx context.Context, in *v11.GetTaskRequest, opts ...http.CallOption) (*v11.GetTaskResponse, error) {
-	var out v11.GetTaskResponse
+func (c *WorkflowServiceHTTPClientImpl) GetTask(ctx context.Context, in *v1.GetTaskRequest, opts ...http.CallOption) (*v1.GetTaskResponse, error) {
+	var out v1.GetTaskResponse
 	pattern := "/admin/v1/oa/workflow/tasks/{id}"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationWorkflowServiceGetTask))
@@ -386,8 +632,8 @@ func (c *WorkflowServiceHTTPClientImpl) GetTask(ctx context.Context, in *v11.Get
 }
 
 // GetWorkflowDefinition 查询流程定义详情
-func (c *WorkflowServiceHTTPClientImpl) GetWorkflowDefinition(ctx context.Context, in *v11.GetWorkflowDefinitionRequest, opts ...http.CallOption) (*v11.WorkflowDefinition, error) {
-	var out v11.WorkflowDefinition
+func (c *WorkflowServiceHTTPClientImpl) GetWorkflowDefinition(ctx context.Context, in *v1.GetWorkflowDefinitionRequest, opts ...http.CallOption) (*v1.WorkflowDefinition, error) {
+	var out v1.WorkflowDefinition
 	pattern := "/admin/v1/oa/workflow/definitions/{id}"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationWorkflowServiceGetWorkflowDefinition))
@@ -399,9 +645,37 @@ func (c *WorkflowServiceHTTPClientImpl) GetWorkflowDefinition(ctx context.Contex
 	return &out, nil
 }
 
+// ImportWorkflowDefinition 导入流程定义（落为草稿）
+func (c *WorkflowServiceHTTPClientImpl) ImportWorkflowDefinition(ctx context.Context, in *v1.ImportWorkflowDefinitionRequest, opts ...http.CallOption) (*v1.WorkflowDefinition, error) {
+	var out v1.WorkflowDefinition
+	pattern := "/admin/v1/oa/workflow/definitions/import"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationWorkflowServiceImportWorkflowDefinition))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListReturnableNodes 查询可退回节点
+func (c *WorkflowServiceHTTPClientImpl) ListReturnableNodes(ctx context.Context, in *v1.ListReturnableNodesRequest, opts ...http.CallOption) (*v1.ListReturnableNodesResponse, error) {
+	var out v1.ListReturnableNodesResponse
+	pattern := "/admin/v1/oa/workflow/returnable-nodes"
+	path := binding.EncodeURL(pattern, in, true)
+	opts = append(opts, http.Operation(OperationWorkflowServiceListReturnableNodes))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListWorkflowDefinition 查询流程定义列表
-func (c *WorkflowServiceHTTPClientImpl) ListWorkflowDefinition(ctx context.Context, in *v1.PagingRequest, opts ...http.CallOption) (*v11.ListWorkflowDefinitionResponse, error) {
-	var out v11.ListWorkflowDefinitionResponse
+func (c *WorkflowServiceHTTPClientImpl) ListWorkflowDefinition(ctx context.Context, in *v11.PagingRequest, opts ...http.CallOption) (*v1.ListWorkflowDefinitionResponse, error) {
+	var out v1.ListWorkflowDefinitionResponse
 	pattern := "/admin/v1/oa/workflow/definitions"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationWorkflowServiceListWorkflowDefinition))
@@ -414,8 +688,8 @@ func (c *WorkflowServiceHTTPClientImpl) ListWorkflowDefinition(ctx context.Conte
 }
 
 // ListWorkflowDelegation 查询审批委托列表
-func (c *WorkflowServiceHTTPClientImpl) ListWorkflowDelegation(ctx context.Context, in *v1.PagingRequest, opts ...http.CallOption) (*v11.ListWorkflowDelegationResponse, error) {
-	var out v11.ListWorkflowDelegationResponse
+func (c *WorkflowServiceHTTPClientImpl) ListWorkflowDelegation(ctx context.Context, in *v11.PagingRequest, opts ...http.CallOption) (*v1.ListWorkflowDelegationResponse, error) {
+	var out v1.ListWorkflowDelegationResponse
 	pattern := "/admin/v1/oa/workflow/delegations"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationWorkflowServiceListWorkflowDelegation))
@@ -427,9 +701,37 @@ func (c *WorkflowServiceHTTPClientImpl) ListWorkflowDelegation(ctx context.Conte
 	return &out, nil
 }
 
+// RemindTask 手动催办（立即提醒当前审批人）
+func (c *WorkflowServiceHTTPClientImpl) RemindTask(ctx context.Context, in *v1.RemindTaskRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/admin/v1/oa/workflow/remind-task"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationWorkflowServiceRemindTask))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReturnTask 退回重走（仅限退回至当前节点的 userTask 祖先）
+func (c *WorkflowServiceHTTPClientImpl) ReturnTask(ctx context.Context, in *v1.ReturnTaskRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/admin/v1/oa/workflow/return-task"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationWorkflowServiceReturnTask))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // SetWorkflowDelegation 设置审批委托
-func (c *WorkflowServiceHTTPClientImpl) SetWorkflowDelegation(ctx context.Context, in *v11.SetWorkflowDelegationRequest, opts ...http.CallOption) (*v11.WorkflowDelegation, error) {
-	var out v11.WorkflowDelegation
+func (c *WorkflowServiceHTTPClientImpl) SetWorkflowDelegation(ctx context.Context, in *v1.SetWorkflowDelegationRequest, opts ...http.CallOption) (*v1.WorkflowDelegation, error) {
+	var out v1.WorkflowDelegation
 	pattern := "/admin/v1/oa/workflow/delegations"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationWorkflowServiceSetWorkflowDelegation))
@@ -441,14 +743,42 @@ func (c *WorkflowServiceHTTPClientImpl) SetWorkflowDelegation(ctx context.Contex
 	return &out, nil
 }
 
+// SubmitApply 提交申请（网页端发起审批）
+func (c *WorkflowServiceHTTPClientImpl) SubmitApply(ctx context.Context, in *v1.SubmitApplyRequest, opts ...http.CallOption) (*v1.SubmitApplyResponse, error) {
+	var out v1.SubmitApplyResponse
+	pattern := "/admin/v1/oa/workflow/submit-apply"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationWorkflowServiceSubmitApply))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // UpdateWorkflowDefinition 更新流程定义（仅允许切换 definition_status）
-func (c *WorkflowServiceHTTPClientImpl) UpdateWorkflowDefinition(ctx context.Context, in *v11.UpdateWorkflowDefinitionRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+func (c *WorkflowServiceHTTPClientImpl) UpdateWorkflowDefinition(ctx context.Context, in *v1.UpdateWorkflowDefinitionRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
 	pattern := "/admin/v1/oa/workflow/definitions/{id}"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationWorkflowServiceUpdateWorkflowDefinition))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "PUT", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// WithdrawApply 撤回申请（仅申请人本人，仅进行中的实例）
+func (c *WorkflowServiceHTTPClientImpl) WithdrawApply(ctx context.Context, in *v1.WithdrawApplyRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/admin/v1/oa/workflow/withdraw-apply"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationWorkflowServiceWithdrawApply))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

@@ -37,10 +37,11 @@ func leaveTypeToDTO(e *ent.LeaveType) *oaV1.LeaveType {
 		return nil
 	}
 	dto := &oaV1.LeaveType{
-		Id:       trans.Ptr(e.ID),
-		Code:     trans.Ptr(e.Code),
-		Name:     trans.Ptr(e.Name),
-		TenantId: e.TenantID,
+		Id:            trans.Ptr(e.ID),
+		Code:          trans.Ptr(e.Code),
+		Name:          trans.Ptr(e.Name),
+		CarryoverDays: trans.Ptr(e.CarryoverDays),
+		TenantId:      e.TenantID,
 	}
 	if e.CreatedBy != nil {
 		dto.CreatedBy = e.CreatedBy
@@ -49,10 +50,11 @@ func leaveTypeToDTO(e *ent.LeaveType) *oaV1.LeaveType {
 	return dto
 }
 
-func (r *LeaveTypeRepo) Create(ctx context.Context, tid, uid int64, code, name string) (*oaV1.LeaveType, error) {
+func (r *LeaveTypeRepo) Create(ctx context.Context, tid, uid int64, code, name string, carryoverDays float64) (*oaV1.LeaveType, error) {
 	entity, err := r.entClient.Client().LeaveType.Create().
 		SetCode(code).
 		SetName(name).
+		SetCarryoverDays(carryoverDays).
 		SetTenantID(tid).
 		SetCreatedBy(uid).
 		SetCreatedAt(time.Now()).
@@ -62,6 +64,28 @@ func (r *LeaveTypeRepo) Create(ctx context.Context, tid, uid int64, code, name s
 		return nil, oaV1.ErrorInternalServerError("insert leave type failed")
 	}
 	return leaveTypeToDTO(entity), nil
+}
+
+// Update 更新类型名称/结转策略（存量行全量覆盖传入字段）。
+func (r *LeaveTypeRepo) Update(ctx context.Context, tid, uid, id int64, name string, carryoverDays float64) (*oaV1.LeaveType, error) {
+	n, err := r.entClient.Client().LeaveType.Update().
+		Where(
+			leavetype.IDEQ(id),
+			leavetype.TenantIDEQ(tid),
+		).
+		SetName(name).
+		SetCarryoverDays(carryoverDays).
+		SetUpdatedAt(time.Now()).
+		SetUpdatedBy(uid).
+		Save(ctx)
+	if err != nil {
+		r.log.Errorf("update leave type failed: %s", err.Error())
+		return nil, oaV1.ErrorInternalServerError("update leave type failed")
+	}
+	if n == 0 {
+		return nil, oaV1.ErrorNotFound("leave type not found")
+	}
+	return r.GetByID(ctx, tid, id)
 }
 
 func (r *LeaveTypeRepo) GetByID(ctx context.Context, tid, id int64) (*oaV1.LeaveType, error) {

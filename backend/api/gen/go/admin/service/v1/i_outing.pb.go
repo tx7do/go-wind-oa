@@ -26,25 +26,30 @@ var File_admin_service_v1_i_outing_proto protoreflect.FileDescriptor
 
 const file_admin_service_v1_i_outing_proto_rawDesc = "" +
 	"\n" +
-	"\x1fadmin/service/v1/i_outing.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1aoa/service/v1/outing.proto2\xc7\x02\n" +
-	"\rOutingService\x12\x9f\x01\n" +
+	"\x1fadmin/service/v1/i_outing.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1aoa/service/v1/outing.proto2\xef\x03\n" +
+	"\rOutingService\x12\xa5\x01\n" +
+	"\x17SubmitOutingApplication\x12-.oa.service.v1.SubmitOutingApplicationRequest\x1a..oa.service.v1.SubmitOutingApplicationResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\" /admin/v1/oa/outing/applications\x12\x9f\x01\n" +
 	"\x16ListOutingApplications\x12,.oa.service.v1.ListOutingApplicationsRequest\x1a-.oa.service.v1.ListOutingApplicationsResponse\"(\x82\xd3\xe4\x93\x02\"\x12 /admin/v1/oa/outing/applications\x12\x93\x01\n" +
 	"\x14GetOutingApplication\x12*.oa.service.v1.GetOutingApplicationRequest\x1a .oa.service.v1.OutingApplication\"-\x82\xd3\xe4\x93\x02'\x12%/admin/v1/oa/outing/applications/{id}B\xb6\x01\n" +
 	"\x14com.admin.service.v1B\fIOutingProtoP\x01Z.go-wind-oa/api/gen/go/admin/service/v1;adminpb\xa2\x02\x03ASX\xaa\x02\x10Admin.Service.V1\xca\x02\x10Admin\\Service\\V1\xe2\x02\x1cAdmin\\Service\\V1\\GPBMetadata\xea\x02\x12Admin::Service::V1b\x06proto3"
 
 var file_admin_service_v1_i_outing_proto_goTypes = []any{
-	(*v1.ListOutingApplicationsRequest)(nil),  // 0: oa.service.v1.ListOutingApplicationsRequest
-	(*v1.GetOutingApplicationRequest)(nil),    // 1: oa.service.v1.GetOutingApplicationRequest
-	(*v1.ListOutingApplicationsResponse)(nil), // 2: oa.service.v1.ListOutingApplicationsResponse
-	(*v1.OutingApplication)(nil),              // 3: oa.service.v1.OutingApplication
+	(*v1.SubmitOutingApplicationRequest)(nil),  // 0: oa.service.v1.SubmitOutingApplicationRequest
+	(*v1.ListOutingApplicationsRequest)(nil),   // 1: oa.service.v1.ListOutingApplicationsRequest
+	(*v1.GetOutingApplicationRequest)(nil),     // 2: oa.service.v1.GetOutingApplicationRequest
+	(*v1.SubmitOutingApplicationResponse)(nil), // 3: oa.service.v1.SubmitOutingApplicationResponse
+	(*v1.ListOutingApplicationsResponse)(nil),  // 4: oa.service.v1.ListOutingApplicationsResponse
+	(*v1.OutingApplication)(nil),               // 5: oa.service.v1.OutingApplication
 }
 var file_admin_service_v1_i_outing_proto_depIdxs = []int32{
-	0, // 0: admin.service.v1.OutingService.ListOutingApplications:input_type -> oa.service.v1.ListOutingApplicationsRequest
-	1, // 1: admin.service.v1.OutingService.GetOutingApplication:input_type -> oa.service.v1.GetOutingApplicationRequest
-	2, // 2: admin.service.v1.OutingService.ListOutingApplications:output_type -> oa.service.v1.ListOutingApplicationsResponse
-	3, // 3: admin.service.v1.OutingService.GetOutingApplication:output_type -> oa.service.v1.OutingApplication
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	0, // 0: admin.service.v1.OutingService.SubmitOutingApplication:input_type -> oa.service.v1.SubmitOutingApplicationRequest
+	1, // 1: admin.service.v1.OutingService.ListOutingApplications:input_type -> oa.service.v1.ListOutingApplicationsRequest
+	2, // 2: admin.service.v1.OutingService.GetOutingApplication:input_type -> oa.service.v1.GetOutingApplicationRequest
+	3, // 3: admin.service.v1.OutingService.SubmitOutingApplication:output_type -> oa.service.v1.SubmitOutingApplicationResponse
+	4, // 4: admin.service.v1.OutingService.ListOutingApplications:output_type -> oa.service.v1.ListOutingApplicationsResponse
+	5, // 5: admin.service.v1.OutingService.GetOutingApplication:output_type -> oa.service.v1.OutingApplication
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

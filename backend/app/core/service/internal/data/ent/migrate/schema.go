@@ -1016,6 +1016,7 @@ var (
 		{Name: "year", Type: field.TypeInt, Comment: "年度"},
 		{Name: "total_days", Type: field.TypeFloat64, Comment: "总额度（天）", Default: 0},
 		{Name: "used_days", Type: field.TypeFloat64, Comment: "已用（天）", Default: 0},
+		{Name: "carried_at", Type: field.TypeTime, Nullable: true, Comment: "结转执行时间（幂等戳，空=未结转）"},
 	}
 	// OaLeaveBalanceTable holds the schema information for the "oa_leave_balance" table.
 	OaLeaveBalanceTable = &schema.Table{
@@ -1054,6 +1055,7 @@ var (
 		{Name: "remark", Type: field.TypeString, Nullable: true, Comment: "备注"},
 		{Name: "code", Type: field.TypeString, Size: 64, Comment: "类型代码（如 ANNUAL/SICK/PERSONAL）"},
 		{Name: "name", Type: field.TypeString, Size: 64, Comment: "类型名称"},
+		{Name: "carryover_days", Type: field.TypeFloat64, Comment: "跨年结转天数上限（0=年底清零不结转；结转至次年额度，超上限部分作废）", Default: 0},
 	}
 	// OaLeaveTypeTable holds the schema information for the "oa_leave_type" table.
 	OaLeaveTypeTable = &schema.Table{
@@ -3577,7 +3579,7 @@ var (
 		{Name: "deleted_by", Type: field.TypeInt64, Nullable: true, Comment: "删除者ID"},
 		{Name: "tenant_id", Type: field.TypeInt64, Nullable: true, Comment: "租户ID", Default: 0},
 		{Name: "node_id", Type: field.TypeString, Nullable: true, Comment: "图节点ID"},
-		{Name: "log_action", Type: field.TypeEnum, Nullable: true, Comment: "日志动作", Enums: []string{"SUBMIT", "APPROVE", "REJECT", "FORWARD", "WITHDRAW"}, Default: "SUBMIT"},
+		{Name: "log_action", Type: field.TypeEnum, Nullable: true, Comment: "日志动作", Enums: []string{"SUBMIT", "APPROVE", "REJECT", "FORWARD", "WITHDRAW", "RETURN"}, Default: "SUBMIT"},
 		{Name: "comment", Type: field.TypeString, Nullable: true, Comment: "审批意见"},
 		{Name: "instance_id", Type: field.TypeInt64, Nullable: true},
 	}

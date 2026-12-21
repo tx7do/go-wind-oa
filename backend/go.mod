@@ -38,6 +38,7 @@ require (
 	github.com/tx7do/go-utils/jwtutil v0.0.3
 	github.com/tx7do/go-utils/mapper v0.0.3
 	github.com/tx7do/go-utils/password v0.0.2
+	github.com/tx7do/go-utils/pubsub v0.0.1
 	github.com/tx7do/go-wind-flow v0.2.0
 	github.com/tx7do/go-wind-flow/contrib/exprlang v0.0.0-20261030111426-656235d2db24
 	github.com/tx7do/go-wind-toolkit/protoc-gen-go-redact v0.0.0-20260621140333-c4bf78d8d062

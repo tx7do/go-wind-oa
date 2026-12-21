@@ -1,12 +1,15 @@
 package main
 
 import (
+	"context"
 	"github.com/go-kratos/kratos/v2"
 	"github.com/tx7do/kratos-bootstrap/bootstrap"
 	"go-wind-oa/app/admin/service/internal/data"
 	"go-wind-oa/app/admin/service/internal/server"
 	"go-wind-oa/app/admin/service/internal/service"
 	"go-wind-oa/pkg/middleware/auth"
+	"github.com/tx7do/go-utils/pubsub"
+	"go-wind-oa/pkg/notifybus"
 )
 
 // initApp 手写装配整个应用,是本服务的依赖注入点(替代原 google/wire 生成)。
@@ -121,6 +124,13 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 	fileService := service.NewFileService(ctx, fileServiceClient)
 	fileTransferService := service.NewFileTransferService(ctx, minIOClient, fileServiceClient)
 	internalMessageService := service.NewInternalMessageService(ctx, internalMessageServiceClient, internalMessageCategoryServiceClient, internalMessageRecipientServiceClient, authenticationServiceClient, userServiceClient, clientType)
+
+	// 通知实时投递：订阅 core 经 Redis 总线广播的站内信事件，向在线网页会话的
+	// SSE 流转发（工作流审批/催办/升级等 core 内产生的通知由此获得实时推送）。
+	pubsub.Subscribe(context.Background(), redisClient, notifybus.ChannelAdmin,
+		func(ev *pubsub.Event) {
+			internalMessageService.PublishSSE(context.Background(), ev.Key, []byte(ev.Payload))
+		})
 	internalMessageCategoryService := service.NewInternalMessageCategoryService(ctx, internalMessageCategoryServiceClient)
 	internalMessageRecipientService := service.NewInternalMessageRecipientService(ctx, internalMessageServiceClient, internalMessageRecipientServiceClient)
 	workflowService := service.NewWorkflowService(ctx, workflowServiceClient)

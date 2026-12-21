@@ -25,6 +25,9 @@ const OperationWorkflowServiceAuditTask = "/app.service.v1.WorkflowService/Audit
 const OperationWorkflowServiceGetApplyForm = "/app.service.v1.WorkflowService/GetApplyForm"
 const OperationWorkflowServiceGetMyTasks = "/app.service.v1.WorkflowService/GetMyTasks"
 const OperationWorkflowServiceGetTask = "/app.service.v1.WorkflowService/GetTask"
+const OperationWorkflowServiceListReturnableNodes = "/app.service.v1.WorkflowService/ListReturnableNodes"
+const OperationWorkflowServiceRemindTask = "/app.service.v1.WorkflowService/RemindTask"
+const OperationWorkflowServiceReturnTask = "/app.service.v1.WorkflowService/ReturnTask"
 const OperationWorkflowServiceSubmitApply = "/app.service.v1.WorkflowService/SubmitApply"
 const OperationWorkflowServiceWithdrawApply = "/app.service.v1.WorkflowService/WithdrawApply"
 
@@ -37,6 +40,12 @@ type WorkflowServiceHTTPServer interface {
 	GetMyTasks(context.Context, *v1.GetMyTasksRequest) (*v1.GetMyTasksResponse, error)
 	// GetTask 查询任务详情
 	GetTask(context.Context, *v1.GetTaskRequest) (*v1.GetTaskResponse, error)
+	// ListReturnableNodes 查询可退回节点
+	ListReturnableNodes(context.Context, *v1.ListReturnableNodesRequest) (*v1.ListReturnableNodesResponse, error)
+	// RemindTask 手动催办（立即提醒当前审批人）
+	RemindTask(context.Context, *v1.RemindTaskRequest) (*emptypb.Empty, error)
+	// ReturnTask 退回重走（仅限退回至当前节点的 userTask 祖先）
+	ReturnTask(context.Context, *v1.ReturnTaskRequest) (*emptypb.Empty, error)
 	// SubmitApply 提交申请
 	SubmitApply(context.Context, *v1.SubmitApplyRequest) (*v1.SubmitApplyResponse, error)
 	// WithdrawApply 撤回申请（仅申请人本人，仅进行中的实例）
@@ -50,6 +59,9 @@ func RegisterWorkflowServiceHTTPServer(s *http.Server, srv WorkflowServiceHTTPSe
 	r.POST("/app/v1/oa/workflow/withdraw-apply", _WorkflowService_WithdrawApply0_HTTP_Handler(srv))
 	r.GET("/app/v1/oa/workflow/my-tasks", _WorkflowService_GetMyTasks0_HTTP_Handler(srv))
 	r.GET("/app/v1/oa/workflow/tasks/{id}", _WorkflowService_GetTask0_HTTP_Handler(srv))
+	r.POST("/app/v1/oa/workflow/remind-task", _WorkflowService_RemindTask0_HTTP_Handler(srv))
+	r.POST("/app/v1/oa/workflow/return-task", _WorkflowService_ReturnTask0_HTTP_Handler(srv))
+	r.GET("/app/v1/oa/workflow/returnable-nodes", _WorkflowService_ListReturnableNodes0_HTTP_Handler(srv))
 	r.GET("/app/v1/oa/workflow/apply-form", _WorkflowService_GetApplyForm0_HTTP_Handler(srv))
 }
 
@@ -160,6 +172,69 @@ func _WorkflowService_GetTask0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(
 	}
 }
 
+func _WorkflowService_RemindTask0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.RemindTaskRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowServiceRemindTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RemindTask(ctx, req.(*v1.RemindTaskRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowService_ReturnTask0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.ReturnTaskRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowServiceReturnTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReturnTask(ctx, req.(*v1.ReturnTaskRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _WorkflowService_ListReturnableNodes0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.ListReturnableNodesRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationWorkflowServiceListReturnableNodes)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListReturnableNodes(ctx, req.(*v1.ListReturnableNodesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.ListReturnableNodesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _WorkflowService_GetApplyForm0_HTTP_Handler(srv WorkflowServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in v1.GetApplyFormRequest
@@ -188,6 +263,12 @@ type WorkflowServiceHTTPClient interface {
 	GetMyTasks(ctx context.Context, req *v1.GetMyTasksRequest, opts ...http.CallOption) (rsp *v1.GetMyTasksResponse, err error)
 	// GetTask 查询任务详情
 	GetTask(ctx context.Context, req *v1.GetTaskRequest, opts ...http.CallOption) (rsp *v1.GetTaskResponse, err error)
+	// ListReturnableNodes 查询可退回节点
+	ListReturnableNodes(ctx context.Context, req *v1.ListReturnableNodesRequest, opts ...http.CallOption) (rsp *v1.ListReturnableNodesResponse, err error)
+	// RemindTask 手动催办（立即提醒当前审批人）
+	RemindTask(ctx context.Context, req *v1.RemindTaskRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	// ReturnTask 退回重走（仅限退回至当前节点的 userTask 祖先）
+	ReturnTask(ctx context.Context, req *v1.ReturnTaskRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// SubmitApply 提交申请
 	SubmitApply(ctx context.Context, req *v1.SubmitApplyRequest, opts ...http.CallOption) (rsp *v1.SubmitApplyResponse, err error)
 	// WithdrawApply 撤回申请（仅申请人本人，仅进行中的实例）
@@ -252,6 +333,48 @@ func (c *WorkflowServiceHTTPClientImpl) GetTask(ctx context.Context, in *v1.GetT
 	opts = append(opts, http.Operation(OperationWorkflowServiceGetTask))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListReturnableNodes 查询可退回节点
+func (c *WorkflowServiceHTTPClientImpl) ListReturnableNodes(ctx context.Context, in *v1.ListReturnableNodesRequest, opts ...http.CallOption) (*v1.ListReturnableNodesResponse, error) {
+	var out v1.ListReturnableNodesResponse
+	pattern := "/app/v1/oa/workflow/returnable-nodes"
+	path := binding.EncodeURL(pattern, in, true)
+	opts = append(opts, http.Operation(OperationWorkflowServiceListReturnableNodes))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RemindTask 手动催办（立即提醒当前审批人）
+func (c *WorkflowServiceHTTPClientImpl) RemindTask(ctx context.Context, in *v1.RemindTaskRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/app/v1/oa/workflow/remind-task"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationWorkflowServiceRemindTask))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReturnTask 退回重走（仅限退回至当前节点的 userTask 祖先）
+func (c *WorkflowServiceHTTPClientImpl) ReturnTask(ctx context.Context, in *v1.ReturnTaskRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/app/v1/oa/workflow/return-task"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationWorkflowServiceReturnTask))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

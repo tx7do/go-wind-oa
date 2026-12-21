@@ -166,6 +166,20 @@ func (_c *LeaveBalanceCreate) SetNillableUsedDays(v *float64) *LeaveBalanceCreat
 	return _c
 }
 
+// SetCarriedAt sets the "carried_at" field.
+func (_c *LeaveBalanceCreate) SetCarriedAt(v time.Time) *LeaveBalanceCreate {
+	_c.mutation.SetCarriedAt(v)
+	return _c
+}
+
+// SetNillableCarriedAt sets the "carried_at" field if the given value is not nil.
+func (_c *LeaveBalanceCreate) SetNillableCarriedAt(v *time.Time) *LeaveBalanceCreate {
+	if v != nil {
+		_c.SetCarriedAt(*v)
+	}
+	return _c
+}
+
 // SetID sets the "id" field.
 func (_c *LeaveBalanceCreate) SetID(v int64) *LeaveBalanceCreate {
 	_c.mutation.SetID(v)
@@ -326,6 +340,10 @@ func (_c *LeaveBalanceCreate) createSpec() (*LeaveBalance, *sqlgraph.CreateSpec)
 	if value, ok := _c.mutation.UsedDays(); ok {
 		_spec.SetField(leavebalance.FieldUsedDays, field.TypeFloat64, value)
 		_node.UsedDays = value
+	}
+	if value, ok := _c.mutation.CarriedAt(); ok {
+		_spec.SetField(leavebalance.FieldCarriedAt, field.TypeTime, value)
+		_node.CarriedAt = &value
 	}
 	return _node, _spec
 }
@@ -574,6 +592,24 @@ func (u *LeaveBalanceUpsert) UpdateUsedDays() *LeaveBalanceUpsert {
 // AddUsedDays adds v to the "used_days" field.
 func (u *LeaveBalanceUpsert) AddUsedDays(v float64) *LeaveBalanceUpsert {
 	u.Add(leavebalance.FieldUsedDays, v)
+	return u
+}
+
+// SetCarriedAt sets the "carried_at" field.
+func (u *LeaveBalanceUpsert) SetCarriedAt(v time.Time) *LeaveBalanceUpsert {
+	u.Set(leavebalance.FieldCarriedAt, v)
+	return u
+}
+
+// UpdateCarriedAt sets the "carried_at" field to the value that was provided on create.
+func (u *LeaveBalanceUpsert) UpdateCarriedAt() *LeaveBalanceUpsert {
+	u.SetExcluded(leavebalance.FieldCarriedAt)
+	return u
+}
+
+// ClearCarriedAt clears the value of the "carried_at" field.
+func (u *LeaveBalanceUpsert) ClearCarriedAt() *LeaveBalanceUpsert {
+	u.SetNull(leavebalance.FieldCarriedAt)
 	return u
 }
 
@@ -859,6 +895,27 @@ func (u *LeaveBalanceUpsertOne) AddUsedDays(v float64) *LeaveBalanceUpsertOne {
 func (u *LeaveBalanceUpsertOne) UpdateUsedDays() *LeaveBalanceUpsertOne {
 	return u.Update(func(s *LeaveBalanceUpsert) {
 		s.UpdateUsedDays()
+	})
+}
+
+// SetCarriedAt sets the "carried_at" field.
+func (u *LeaveBalanceUpsertOne) SetCarriedAt(v time.Time) *LeaveBalanceUpsertOne {
+	return u.Update(func(s *LeaveBalanceUpsert) {
+		s.SetCarriedAt(v)
+	})
+}
+
+// UpdateCarriedAt sets the "carried_at" field to the value that was provided on create.
+func (u *LeaveBalanceUpsertOne) UpdateCarriedAt() *LeaveBalanceUpsertOne {
+	return u.Update(func(s *LeaveBalanceUpsert) {
+		s.UpdateCarriedAt()
+	})
+}
+
+// ClearCarriedAt clears the value of the "carried_at" field.
+func (u *LeaveBalanceUpsertOne) ClearCarriedAt() *LeaveBalanceUpsertOne {
+	return u.Update(func(s *LeaveBalanceUpsert) {
+		s.ClearCarriedAt()
 	})
 }
 
@@ -1310,6 +1367,27 @@ func (u *LeaveBalanceUpsertBulk) AddUsedDays(v float64) *LeaveBalanceUpsertBulk 
 func (u *LeaveBalanceUpsertBulk) UpdateUsedDays() *LeaveBalanceUpsertBulk {
 	return u.Update(func(s *LeaveBalanceUpsert) {
 		s.UpdateUsedDays()
+	})
+}
+
+// SetCarriedAt sets the "carried_at" field.
+func (u *LeaveBalanceUpsertBulk) SetCarriedAt(v time.Time) *LeaveBalanceUpsertBulk {
+	return u.Update(func(s *LeaveBalanceUpsert) {
+		s.SetCarriedAt(v)
+	})
+}
+
+// UpdateCarriedAt sets the "carried_at" field to the value that was provided on create.
+func (u *LeaveBalanceUpsertBulk) UpdateCarriedAt() *LeaveBalanceUpsertBulk {
+	return u.Update(func(s *LeaveBalanceUpsert) {
+		s.UpdateCarriedAt()
+	})
+}
+
+// ClearCarriedAt clears the value of the "carried_at" field.
+func (u *LeaveBalanceUpsertBulk) ClearCarriedAt() *LeaveBalanceUpsertBulk {
+	return u.Update(func(s *LeaveBalanceUpsert) {
+		s.ClearCarriedAt()
 	})
 }
 

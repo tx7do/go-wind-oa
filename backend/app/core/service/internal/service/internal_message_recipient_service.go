@@ -34,6 +34,22 @@ func NewInternalMessageRecipientService(
 	}
 }
 
+// Create 创建收件记录（admin 群发/公告扇出路径）。proto 一直声明该 RPC，
+// 服务端此前漏实现导致 admin 发送链路 Unimplemented（冒烟实测揪出的陈年坑）。
+func (s *InternalMessageRecipientService) Create(
+	ctx context.Context, req *internalMessageV1.CreateInternalMessageRecipientRequest,
+) (*internalMessageV1.InternalMessageRecipient, error) {
+	if req == nil || req.GetData() == nil {
+		return nil, internalMessageV1.ErrorBadRequest("invalid parameter")
+	}
+	entity, err := s.internalMessageRecipientRepo.Create(ctx, req.GetData())
+	if err != nil {
+		s.log.Errorf("create internal message recipient failed: %s", err.Error())
+		return nil, err
+	}
+	return entity, nil
+}
+
 // ListUserInbox 获取用户的收件箱列表 (通知类)
 func (s *InternalMessageRecipientService) ListUserInbox(ctx context.Context, req *paginationV1.PagingRequest) (*internalMessageV1.ListUserInboxResponse, error) {
 	resp, err := s.internalMessageRecipientRepo.List(ctx, req)

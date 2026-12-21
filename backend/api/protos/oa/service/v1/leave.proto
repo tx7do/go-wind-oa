@@ -16,6 +16,9 @@ service LeaveService {
   // 创建请假类型（admin）
   rpc CreateLeaveType(CreateLeaveTypeRequest) returns (LeaveType) {}
 
+  // 更新请假类型（名称/结转策略）
+  rpc UpdateLeaveType(UpdateLeaveTypeRequest) returns (LeaveType) {}
+
   // 查询请假类型列表
   rpc ListLeaveTypes(pagination.PagingRequest) returns (ListLeaveTypesResponse) {}
 
@@ -52,6 +55,11 @@ message LeaveType {
     json_name = "name",
     (gnostic.openapi.v3.property) = { description: "类型名称（如 年假/病假/事假）" }
   ]; // 类型名称
+
+  optional double carryover_days = 4 [
+    json_name = "carryoverDays",
+    (gnostic.openapi.v3.property) = { description: "跨年结转天数上限（0=年底清零不结转）" }
+  ]; // 跨年结转天数上限
 
   optional int64 tenant_id = 40 [
     json_name = "tenantId",
@@ -214,6 +222,16 @@ message ListLeaveTypesResponse {
 // 创建请假类型 - 请求
 message CreateLeaveTypeRequest {
   LeaveType data = 1;
+}
+
+// 更新请假类型 - 请求
+message UpdateLeaveTypeRequest {
+  int64 id = 1 [
+    json_name = "id",
+    (gnostic.openapi.v3.property) = { description: "类型ID" }
+  ]; // 类型ID
+
+  LeaveType data = 2;
 }
 
 // 授予额度 - 请求

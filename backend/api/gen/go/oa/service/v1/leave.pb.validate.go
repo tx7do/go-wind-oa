@@ -69,6 +69,10 @@ func (m *LeaveType) validate(all bool) error {
 		// no validation rules for Name
 	}
 
+	if m.CarryoverDays != nil {
+		// no validation rules for CarryoverDays
+	}
+
 	if m.TenantId != nil {
 		// no validation rules for TenantId
 	}
@@ -1088,6 +1092,139 @@ var _ interface {
 	Cause() error
 	ErrorName() string
 } = CreateLeaveTypeRequestValidationError{}
+
+// Validate checks the field values on UpdateLeaveTypeRequest with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *UpdateLeaveTypeRequest) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on UpdateLeaveTypeRequest with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// UpdateLeaveTypeRequestMultiError, or nil if none found.
+func (m *UpdateLeaveTypeRequest) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *UpdateLeaveTypeRequest) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	// no validation rules for Id
+
+	if all {
+		switch v := interface{}(m.GetData()).(type) {
+		case interface{ ValidateAll() error }:
+			if err := v.ValidateAll(); err != nil {
+				errors = append(errors, UpdateLeaveTypeRequestValidationError{
+					field:  "Data",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		case interface{ Validate() error }:
+			if err := v.Validate(); err != nil {
+				errors = append(errors, UpdateLeaveTypeRequestValidationError{
+					field:  "Data",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		}
+	} else if v, ok := interface{}(m.GetData()).(interface{ Validate() error }); ok {
+		if err := v.Validate(); err != nil {
+			return UpdateLeaveTypeRequestValidationError{
+				field:  "Data",
+				reason: "embedded message failed validation",
+				cause:  err,
+			}
+		}
+	}
+
+	if len(errors) > 0 {
+		return UpdateLeaveTypeRequestMultiError(errors)
+	}
+
+	return nil
+}
+
+// UpdateLeaveTypeRequestMultiError is an error wrapping multiple validation
+// errors returned by UpdateLeaveTypeRequest.ValidateAll() if the designated
+// constraints aren't met.
+type UpdateLeaveTypeRequestMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m UpdateLeaveTypeRequestMultiError) Error() string {
+	msgs := make([]string, 0, len(m))
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m UpdateLeaveTypeRequestMultiError) AllErrors() []error { return m }
+
+// UpdateLeaveTypeRequestValidationError is the validation error returned by
+// UpdateLeaveTypeRequest.Validate if the designated constraints aren't met.
+type UpdateLeaveTypeRequestValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e UpdateLeaveTypeRequestValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e UpdateLeaveTypeRequestValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e UpdateLeaveTypeRequestValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e UpdateLeaveTypeRequestValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e UpdateLeaveTypeRequestValidationError) ErrorName() string {
+	return "UpdateLeaveTypeRequestValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e UpdateLeaveTypeRequestValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sUpdateLeaveTypeRequest.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = UpdateLeaveTypeRequestValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = UpdateLeaveTypeRequestValidationError{}
 
 // Validate checks the field values on GrantLeaveBalanceRequest with the rules
 // defined in the proto definition for this message. If any rules are

@@ -30,6 +30,10 @@ func NewSealApplicationService(
 	}
 }
 
+func (s *SealApplicationService) SubmitSealApplication(ctx context.Context, req *oaV1.SubmitSealApplicationRequest) (*oaV1.SubmitSealApplicationResponse, error) {
+	return s.sealApplicationServiceClient.SubmitSealApplication(ctx, req)
+}
+
 func (s *SealApplicationService) ListSealApplications(ctx context.Context, req *oaV1.ListSealApplicationsRequest) (*oaV1.ListSealApplicationsResponse, error) {
 	return s.sealApplicationServiceClient.ListSealApplications(ctx, req)
 }

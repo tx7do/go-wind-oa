@@ -198,6 +198,27 @@ func (_u *LeaveTypeUpdate) SetNillableName(v *string) *LeaveTypeUpdate {
 	return _u
 }
 
+// SetCarryoverDays sets the "carryover_days" field.
+func (_u *LeaveTypeUpdate) SetCarryoverDays(v float64) *LeaveTypeUpdate {
+	_u.mutation.ResetCarryoverDays()
+	_u.mutation.SetCarryoverDays(v)
+	return _u
+}
+
+// SetNillableCarryoverDays sets the "carryover_days" field if the given value is not nil.
+func (_u *LeaveTypeUpdate) SetNillableCarryoverDays(v *float64) *LeaveTypeUpdate {
+	if v != nil {
+		_u.SetCarryoverDays(*v)
+	}
+	return _u
+}
+
+// AddCarryoverDays adds value to the "carryover_days" field.
+func (_u *LeaveTypeUpdate) AddCarryoverDays(v float64) *LeaveTypeUpdate {
+	_u.mutation.AddCarryoverDays(v)
+	return _u
+}
+
 // Mutation returns the LeaveTypeMutation object of the builder.
 func (_u *LeaveTypeUpdate) Mutation() *LeaveTypeMutation {
 	return _u.mutation
@@ -319,6 +340,12 @@ func (_u *LeaveTypeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.Name(); ok {
 		_spec.SetField(leavetype.FieldName, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.CarryoverDays(); ok {
+		_spec.SetField(leavetype.FieldCarryoverDays, field.TypeFloat64, value)
+	}
+	if value, ok := _u.mutation.AddedCarryoverDays(); ok {
+		_spec.AddField(leavetype.FieldCarryoverDays, field.TypeFloat64, value)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
@@ -511,6 +538,27 @@ func (_u *LeaveTypeUpdateOne) SetNillableName(v *string) *LeaveTypeUpdateOne {
 	return _u
 }
 
+// SetCarryoverDays sets the "carryover_days" field.
+func (_u *LeaveTypeUpdateOne) SetCarryoverDays(v float64) *LeaveTypeUpdateOne {
+	_u.mutation.ResetCarryoverDays()
+	_u.mutation.SetCarryoverDays(v)
+	return _u
+}
+
+// SetNillableCarryoverDays sets the "carryover_days" field if the given value is not nil.
+func (_u *LeaveTypeUpdateOne) SetNillableCarryoverDays(v *float64) *LeaveTypeUpdateOne {
+	if v != nil {
+		_u.SetCarryoverDays(*v)
+	}
+	return _u
+}
+
+// AddCarryoverDays adds value to the "carryover_days" field.
+func (_u *LeaveTypeUpdateOne) AddCarryoverDays(v float64) *LeaveTypeUpdateOne {
+	_u.mutation.AddCarryoverDays(v)
+	return _u
+}
+
 // Mutation returns the LeaveTypeMutation object of the builder.
 func (_u *LeaveTypeUpdateOne) Mutation() *LeaveTypeMutation {
 	return _u.mutation
@@ -662,6 +710,12 @@ func (_u *LeaveTypeUpdateOne) sqlSave(ctx context.Context) (_node *LeaveType, er
 	}
 	if value, ok := _u.mutation.Name(); ok {
 		_spec.SetField(leavetype.FieldName, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.CarryoverDays(); ok {
+		_spec.SetField(leavetype.FieldCarryoverDays, field.TypeFloat64, value)
+	}
+	if value, ok := _u.mutation.AddedCarryoverDays(); ok {
+		_spec.AddField(leavetype.FieldCarryoverDays, field.TypeFloat64, value)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &LeaveType{config: _u.config}

@@ -37,6 +37,10 @@ func (LeaveType) Fields() []ent.Field {
 		field.String("name").
 			Comment("类型名称").
 			MaxLen(64),
+
+		field.Float("carryover_days").
+			Comment("跨年结转天数上限（0=年底清零不结转；结转至次年额度，超上限部分作废）").
+			Default(0),
 	}
 }
 

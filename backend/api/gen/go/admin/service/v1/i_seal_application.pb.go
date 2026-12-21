@@ -26,25 +26,30 @@ var File_admin_service_v1_i_seal_application_proto protoreflect.FileDescriptor
 
 const file_admin_service_v1_i_seal_application_proto_rawDesc = "" +
 	"\n" +
-	")admin/service/v1/i_seal_application.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a$oa/service/v1/seal_application.proto2\xc0\x02\n" +
-	"\x16SealApplicationService\x12\x97\x01\n" +
+	")admin/service/v1/i_seal_application.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a$oa/service/v1/seal_application.proto2\xe0\x03\n" +
+	"\x16SealApplicationService\x12\x9d\x01\n" +
+	"\x15SubmitSealApplication\x12+.oa.service.v1.SubmitSealApplicationRequest\x1a,.oa.service.v1.SubmitSealApplicationResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/admin/v1/oa/seal-applications\x12\x97\x01\n" +
 	"\x14ListSealApplications\x12*.oa.service.v1.ListSealApplicationsRequest\x1a+.oa.service.v1.ListSealApplicationsResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/admin/v1/oa/seal-applications\x12\x8b\x01\n" +
 	"\x12GetSealApplication\x12(.oa.service.v1.GetSealApplicationRequest\x1a\x1e.oa.service.v1.SealApplication\"+\x82\xd3\xe4\x93\x02%\x12#/admin/v1/oa/seal-applications/{id}B\xbf\x01\n" +
 	"\x14com.admin.service.v1B\x15ISealApplicationProtoP\x01Z.go-wind-oa/api/gen/go/admin/service/v1;adminpb\xa2\x02\x03ASX\xaa\x02\x10Admin.Service.V1\xca\x02\x10Admin\\Service\\V1\xe2\x02\x1cAdmin\\Service\\V1\\GPBMetadata\xea\x02\x12Admin::Service::V1b\x06proto3"
 
 var file_admin_service_v1_i_seal_application_proto_goTypes = []any{
-	(*v1.ListSealApplicationsRequest)(nil),  // 0: oa.service.v1.ListSealApplicationsRequest
-	(*v1.GetSealApplicationRequest)(nil),    // 1: oa.service.v1.GetSealApplicationRequest
-	(*v1.ListSealApplicationsResponse)(nil), // 2: oa.service.v1.ListSealApplicationsResponse
-	(*v1.SealApplication)(nil),              // 3: oa.service.v1.SealApplication
+	(*v1.SubmitSealApplicationRequest)(nil),  // 0: oa.service.v1.SubmitSealApplicationRequest
+	(*v1.ListSealApplicationsRequest)(nil),   // 1: oa.service.v1.ListSealApplicationsRequest
+	(*v1.GetSealApplicationRequest)(nil),     // 2: oa.service.v1.GetSealApplicationRequest
+	(*v1.SubmitSealApplicationResponse)(nil), // 3: oa.service.v1.SubmitSealApplicationResponse
+	(*v1.ListSealApplicationsResponse)(nil),  // 4: oa.service.v1.ListSealApplicationsResponse
+	(*v1.SealApplication)(nil),               // 5: oa.service.v1.SealApplication
 }
 var file_admin_service_v1_i_seal_application_proto_depIdxs = []int32{
-	0, // 0: admin.service.v1.SealApplicationService.ListSealApplications:input_type -> oa.service.v1.ListSealApplicationsRequest
-	1, // 1: admin.service.v1.SealApplicationService.GetSealApplication:input_type -> oa.service.v1.GetSealApplicationRequest
-	2, // 2: admin.service.v1.SealApplicationService.ListSealApplications:output_type -> oa.service.v1.ListSealApplicationsResponse
-	3, // 3: admin.service.v1.SealApplicationService.GetSealApplication:output_type -> oa.service.v1.SealApplication
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	0, // 0: admin.service.v1.SealApplicationService.SubmitSealApplication:input_type -> oa.service.v1.SubmitSealApplicationRequest
+	1, // 1: admin.service.v1.SealApplicationService.ListSealApplications:input_type -> oa.service.v1.ListSealApplicationsRequest
+	2, // 2: admin.service.v1.SealApplicationService.GetSealApplication:input_type -> oa.service.v1.GetSealApplicationRequest
+	3, // 3: admin.service.v1.SealApplicationService.SubmitSealApplication:output_type -> oa.service.v1.SubmitSealApplicationResponse
+	4, // 4: admin.service.v1.SealApplicationService.ListSealApplications:output_type -> oa.service.v1.ListSealApplicationsResponse
+	5, // 5: admin.service.v1.SealApplicationService.GetSealApplication:output_type -> oa.service.v1.SealApplication
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

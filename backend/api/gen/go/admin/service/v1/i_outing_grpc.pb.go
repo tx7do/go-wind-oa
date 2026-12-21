@@ -20,8 +20,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	OutingService_ListOutingApplications_FullMethodName = "/admin.service.v1.OutingService/ListOutingApplications"
-	OutingService_GetOutingApplication_FullMethodName   = "/admin.service.v1.OutingService/GetOutingApplication"
+	OutingService_SubmitOutingApplication_FullMethodName = "/admin.service.v1.OutingService/SubmitOutingApplication"
+	OutingService_ListOutingApplications_FullMethodName  = "/admin.service.v1.OutingService/ListOutingApplications"
+	OutingService_GetOutingApplication_FullMethodName    = "/admin.service.v1.OutingService/GetOutingApplication"
 )
 
 // OutingServiceClient is the client API for OutingService service.
@@ -31,6 +32,8 @@ const (
 // OA 外出申请管理服务（admin 边端）
 type OutingServiceClient interface {
 	// 查询外出申请列表
+	// 提交外出申请（网页端发起）
+	SubmitOutingApplication(ctx context.Context, in *v1.SubmitOutingApplicationRequest, opts ...grpc.CallOption) (*v1.SubmitOutingApplicationResponse, error)
 	ListOutingApplications(ctx context.Context, in *v1.ListOutingApplicationsRequest, opts ...grpc.CallOption) (*v1.ListOutingApplicationsResponse, error)
 	// 查询外出申请详情
 	GetOutingApplication(ctx context.Context, in *v1.GetOutingApplicationRequest, opts ...grpc.CallOption) (*v1.OutingApplication, error)
@@ -42,6 +45,16 @@ type outingServiceClient struct {
 
 func NewOutingServiceClient(cc grpc.ClientConnInterface) OutingServiceClient {
 	return &outingServiceClient{cc}
+}
+
+func (c *outingServiceClient) SubmitOutingApplication(ctx context.Context, in *v1.SubmitOutingApplicationRequest, opts ...grpc.CallOption) (*v1.SubmitOutingApplicationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.SubmitOutingApplicationResponse)
+	err := c.cc.Invoke(ctx, OutingService_SubmitOutingApplication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *outingServiceClient) ListOutingApplications(ctx context.Context, in *v1.ListOutingApplicationsRequest, opts ...grpc.CallOption) (*v1.ListOutingApplicationsResponse, error) {
@@ -71,6 +84,8 @@ func (c *outingServiceClient) GetOutingApplication(ctx context.Context, in *v1.G
 // OA 外出申请管理服务（admin 边端）
 type OutingServiceServer interface {
 	// 查询外出申请列表
+	// 提交外出申请（网页端发起）
+	SubmitOutingApplication(context.Context, *v1.SubmitOutingApplicationRequest) (*v1.SubmitOutingApplicationResponse, error)
 	ListOutingApplications(context.Context, *v1.ListOutingApplicationsRequest) (*v1.ListOutingApplicationsResponse, error)
 	// 查询外出申请详情
 	GetOutingApplication(context.Context, *v1.GetOutingApplicationRequest) (*v1.OutingApplication, error)
@@ -84,6 +99,9 @@ type OutingServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedOutingServiceServer struct{}
 
+func (UnimplementedOutingServiceServer) SubmitOutingApplication(context.Context, *v1.SubmitOutingApplicationRequest) (*v1.SubmitOutingApplicationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitOutingApplication not implemented")
+}
 func (UnimplementedOutingServiceServer) ListOutingApplications(context.Context, *v1.ListOutingApplicationsRequest) (*v1.ListOutingApplicationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListOutingApplications not implemented")
 }
@@ -109,6 +127,24 @@ func RegisterOutingServiceServer(s grpc.ServiceRegistrar, srv OutingServiceServe
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&OutingService_ServiceDesc, srv)
+}
+
+func _OutingService_SubmitOutingApplication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.SubmitOutingApplicationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OutingServiceServer).SubmitOutingApplication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OutingService_SubmitOutingApplication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OutingServiceServer).SubmitOutingApplication(ctx, req.(*v1.SubmitOutingApplicationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _OutingService_ListOutingApplications_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -154,6 +190,10 @@ var OutingService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "admin.service.v1.OutingService",
 	HandlerType: (*OutingServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "SubmitOutingApplication",
+			Handler:    _OutingService_SubmitOutingApplication_Handler,
+		},
 		{
 			MethodName: "ListOutingApplications",
 			Handler:    _OutingService_ListOutingApplications_Handler,

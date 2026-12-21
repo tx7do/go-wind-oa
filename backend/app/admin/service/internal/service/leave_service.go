@@ -36,6 +36,10 @@ func (s *LeaveService) CreateLeaveType(ctx context.Context, req *oaV1.CreateLeav
 	return s.leaveServiceClient.CreateLeaveType(ctx, req)
 }
 
+func (s *LeaveService) UpdateLeaveType(ctx context.Context, req *oaV1.UpdateLeaveTypeRequest) (*oaV1.LeaveType, error) {
+	return s.leaveServiceClient.UpdateLeaveType(ctx, req)
+}
+
 func (s *LeaveService) ListLeaveTypes(ctx context.Context, req *paginationV1.PagingRequest) (*oaV1.ListLeaveTypesResponse, error) {
 	return s.leaveServiceClient.ListLeaveTypes(ctx, req)
 }
@@ -46,6 +50,10 @@ func (s *LeaveService) GrantLeaveBalance(ctx context.Context, req *oaV1.GrantLea
 
 func (s *LeaveService) ListLeaveBalances(ctx context.Context, req *oaV1.ListLeaveBalancesRequest) (*oaV1.ListLeaveBalancesResponse, error) {
 	return s.leaveServiceClient.ListLeaveBalances(ctx, req)
+}
+
+func (s *LeaveService) SubmitLeaveApplication(ctx context.Context, req *oaV1.SubmitLeaveApplicationRequest) (*oaV1.SubmitLeaveApplicationResponse, error) {
+	return s.leaveServiceClient.SubmitLeaveApplication(ctx, req)
 }
 
 func (s *LeaveService) ListLeaveApplications(ctx context.Context, req *oaV1.ListLeaveApplicationsRequest) (*oaV1.ListLeaveApplicationsResponse, error) {

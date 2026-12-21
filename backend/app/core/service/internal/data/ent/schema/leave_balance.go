@@ -46,6 +46,13 @@ func (LeaveBalance) Fields() []ent.Field {
 		field.Float("used_days").
 			Comment("已用（天）").
 			Default(0),
+
+		// 结转幂等戳：该年度余额已结转至次年的时间，非空即跳过（同
+		// workflow_task reminded_at/escalated_at 的「只执行一次」模式）。
+		field.Time("carried_at").
+			Comment("结转执行时间（幂等戳，空=未结转）").
+			Optional().
+			Nillable(),
 	}
 }
 

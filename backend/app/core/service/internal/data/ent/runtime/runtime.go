@@ -772,6 +772,10 @@ func init() {
 	leavetypeDescName := leavetypeFields[1].Descriptor()
 	// leavetype.NameValidator is a validator for the "name" field. It is called by the builders before save.
 	leavetype.NameValidator = leavetypeDescName.Validators[0].(func(string) error)
+	// leavetypeDescCarryoverDays is the schema descriptor for carryover_days field.
+	leavetypeDescCarryoverDays := leavetypeFields[2].Descriptor()
+	// leavetype.DefaultCarryoverDays holds the default value on creation for the carryover_days field.
+	leavetype.DefaultCarryoverDays = leavetypeDescCarryoverDays.Default.(float64)
 	// leavetypeDescID is the schema descriptor for id field.
 	leavetypeDescID := leavetypeMixinFields0[0].Descriptor()
 	// leavetype.IDValidator is a validator for the "id" field. It is called by the builders before save.

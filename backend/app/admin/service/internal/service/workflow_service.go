@@ -33,6 +33,30 @@ func NewWorkflowService(
 	}
 }
 
+func (s *WorkflowService) SubmitApply(ctx context.Context, req *oaV1.SubmitApplyRequest) (*oaV1.SubmitApplyResponse, error) {
+	resp, err := s.workflowServiceClient.SubmitApply(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (s *WorkflowService) WithdrawApply(ctx context.Context, req *oaV1.WithdrawApplyRequest) (*emptypb.Empty, error) {
+	resp, err := s.workflowServiceClient.WithdrawApply(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (s *WorkflowService) GetApplyForm(ctx context.Context, req *oaV1.GetApplyFormRequest) (*oaV1.GetApplyFormResponse, error) {
+	resp, err := s.workflowServiceClient.GetApplyForm(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
 func (s *WorkflowService) ListWorkflowDefinition(ctx context.Context, req *paginationV1.PagingRequest) (*oaV1.ListWorkflowDefinitionResponse, error) {
 	resp, err := s.workflowServiceClient.ListWorkflowDefinition(ctx, req)
 	if err != nil {
@@ -83,6 +107,46 @@ func (s *WorkflowService) GetTask(ctx context.Context, req *oaV1.GetTaskRequest)
 
 func (s *WorkflowService) AuditTask(ctx context.Context, req *oaV1.AuditTaskRequest) (*emptypb.Empty, error) {
 	resp, err := s.workflowServiceClient.AuditTask(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (s *WorkflowService) RemindTask(ctx context.Context, req *oaV1.RemindTaskRequest) (*emptypb.Empty, error) {
+	resp, err := s.workflowServiceClient.RemindTask(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (s *WorkflowService) ReturnTask(ctx context.Context, req *oaV1.ReturnTaskRequest) (*emptypb.Empty, error) {
+	resp, err := s.workflowServiceClient.ReturnTask(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (s *WorkflowService) ListReturnableNodes(ctx context.Context, req *oaV1.ListReturnableNodesRequest) (*oaV1.ListReturnableNodesResponse, error) {
+	resp, err := s.workflowServiceClient.ListReturnableNodes(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (s *WorkflowService) ExportWorkflowDefinition(ctx context.Context, req *oaV1.GetWorkflowDefinitionRequest) (*oaV1.ExportWorkflowDefinitionResponse, error) {
+	resp, err := s.workflowServiceClient.ExportWorkflowDefinition(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (s *WorkflowService) ImportWorkflowDefinition(ctx context.Context, req *oaV1.ImportWorkflowDefinitionRequest) (*oaV1.WorkflowDefinition, error) {
+	resp, err := s.workflowServiceClient.ImportWorkflowDefinition(ctx, req)
 	if err != nil {
 		return nil, err
 	}

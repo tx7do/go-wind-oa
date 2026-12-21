@@ -26,25 +26,30 @@ var File_admin_service_v1_i_overtime_proto protoreflect.FileDescriptor
 
 const file_admin_service_v1_i_overtime_proto_rawDesc = "" +
 	"\n" +
-	"!admin/service/v1/i_overtime.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1coa/service/v1/overtime.proto2\xd9\x02\n" +
-	"\x0fOvertimeService\x12\xa7\x01\n" +
+	"!admin/service/v1/i_overtime.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1coa/service/v1/overtime.proto2\x89\x04\n" +
+	"\x0fOvertimeService\x12\xad\x01\n" +
+	"\x19SubmitOvertimeApplication\x12/.oa.service.v1.SubmitOvertimeApplicationRequest\x1a0.oa.service.v1.SubmitOvertimeApplicationResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/admin/v1/oa/overtime/applications\x12\xa7\x01\n" +
 	"\x18ListOvertimeApplications\x12..oa.service.v1.ListOvertimeApplicationsRequest\x1a/.oa.service.v1.ListOvertimeApplicationsResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/admin/v1/oa/overtime/applications\x12\x9b\x01\n" +
 	"\x16GetOvertimeApplication\x12,.oa.service.v1.GetOvertimeApplicationRequest\x1a\".oa.service.v1.OvertimeApplication\"/\x82\xd3\xe4\x93\x02)\x12'/admin/v1/oa/overtime/applications/{id}B\xb8\x01\n" +
 	"\x14com.admin.service.v1B\x0eIOvertimeProtoP\x01Z.go-wind-oa/api/gen/go/admin/service/v1;adminpb\xa2\x02\x03ASX\xaa\x02\x10Admin.Service.V1\xca\x02\x10Admin\\Service\\V1\xe2\x02\x1cAdmin\\Service\\V1\\GPBMetadata\xea\x02\x12Admin::Service::V1b\x06proto3"
 
 var file_admin_service_v1_i_overtime_proto_goTypes = []any{
-	(*v1.ListOvertimeApplicationsRequest)(nil),  // 0: oa.service.v1.ListOvertimeApplicationsRequest
-	(*v1.GetOvertimeApplicationRequest)(nil),    // 1: oa.service.v1.GetOvertimeApplicationRequest
-	(*v1.ListOvertimeApplicationsResponse)(nil), // 2: oa.service.v1.ListOvertimeApplicationsResponse
-	(*v1.OvertimeApplication)(nil),              // 3: oa.service.v1.OvertimeApplication
+	(*v1.SubmitOvertimeApplicationRequest)(nil),  // 0: oa.service.v1.SubmitOvertimeApplicationRequest
+	(*v1.ListOvertimeApplicationsRequest)(nil),   // 1: oa.service.v1.ListOvertimeApplicationsRequest
+	(*v1.GetOvertimeApplicationRequest)(nil),     // 2: oa.service.v1.GetOvertimeApplicationRequest
+	(*v1.SubmitOvertimeApplicationResponse)(nil), // 3: oa.service.v1.SubmitOvertimeApplicationResponse
+	(*v1.ListOvertimeApplicationsResponse)(nil),  // 4: oa.service.v1.ListOvertimeApplicationsResponse
+	(*v1.OvertimeApplication)(nil),               // 5: oa.service.v1.OvertimeApplication
 }
 var file_admin_service_v1_i_overtime_proto_depIdxs = []int32{
-	0, // 0: admin.service.v1.OvertimeService.ListOvertimeApplications:input_type -> oa.service.v1.ListOvertimeApplicationsRequest
-	1, // 1: admin.service.v1.OvertimeService.GetOvertimeApplication:input_type -> oa.service.v1.GetOvertimeApplicationRequest
-	2, // 2: admin.service.v1.OvertimeService.ListOvertimeApplications:output_type -> oa.service.v1.ListOvertimeApplicationsResponse
-	3, // 3: admin.service.v1.OvertimeService.GetOvertimeApplication:output_type -> oa.service.v1.OvertimeApplication
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	0, // 0: admin.service.v1.OvertimeService.SubmitOvertimeApplication:input_type -> oa.service.v1.SubmitOvertimeApplicationRequest
+	1, // 1: admin.service.v1.OvertimeService.ListOvertimeApplications:input_type -> oa.service.v1.ListOvertimeApplicationsRequest
+	2, // 2: admin.service.v1.OvertimeService.GetOvertimeApplication:input_type -> oa.service.v1.GetOvertimeApplicationRequest
+	3, // 3: admin.service.v1.OvertimeService.SubmitOvertimeApplication:output_type -> oa.service.v1.SubmitOvertimeApplicationResponse
+	4, // 4: admin.service.v1.OvertimeService.ListOvertimeApplications:output_type -> oa.service.v1.ListOvertimeApplicationsResponse
+	5, // 5: admin.service.v1.OvertimeService.GetOvertimeApplication:output_type -> oa.service.v1.OvertimeApplication
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

@@ -2,11 +2,14 @@ package service
 
 import (
 	"context"
+	"encoding/json"
 	"time"
 
 	"github.com/go-kratos/kratos/v2/log"
 	paginationV1 "github.com/tx7do/go-crud/api/gen/go/pagination/v1"
+	"github.com/redis/go-redis/v9"
 	"github.com/tx7do/go-utils/aggregator"
+	"github.com/tx7do/go-utils/id"
 	"github.com/tx7do/go-utils/timeutil"
 	"github.com/tx7do/go-utils/trans"
 	"github.com/tx7do/kratos-bootstrap/bootstrap"
@@ -15,7 +18,10 @@ import (
 	"github.com/tx7do/go-crud/viewer"
 
 	"go-wind-oa/app/core/service/internal/data"
+	"go-wind-oa/pkg/notifybus"
+	"github.com/tx7do/go-utils/pubsub"
 
+	authenticationV1 "go-wind-oa/api/gen/go/authentication/service/v1"
 	identityV1 "go-wind-oa/api/gen/go/identity/service/v1"
 	internalMessageV1 "go-wind-oa/api/gen/go/internal_message/service/v1"
 )
@@ -29,7 +35,15 @@ type InternalMessageService struct {
 	internalMessageCategoryRepo  *data.InternalMessageCategoryRepo
 	internalMessageRecipientRepo *data.InternalMessageRecipientRepo
 
-	userRepo data.UserRepo
+	userRepo      data.UserRepo
+	authenticator accessTokenLookup
+	notifyRdb     redis.UniversalClient
+}
+
+// accessTokenLookup 通知投递所需的在线会话令牌查询能力
+// （由 data.Authenticator 实现；收窄成接口便于脱离真实令牌缓存做单测）。
+type accessTokenLookup interface {
+	GetAccessTokens(ctx context.Context, clientType authenticationV1.ClientType, userId int64) []string
 }
 
 func NewInternalMessageService(
@@ -38,6 +52,8 @@ func NewInternalMessageService(
 	internalMessageCategoryRepo *data.InternalMessageCategoryRepo,
 	internalMessageRecipientRepo *data.InternalMessageRecipientRepo,
 	userRepo data.UserRepo,
+	authenticator accessTokenLookup,
+	notifyRdb redis.UniversalClient,
 ) *InternalMessageService {
 	return &InternalMessageService{
 		log:                          ctx.NewLoggerHelper("internal-message/service/core-service"),
@@ -45,6 +61,8 @@ func NewInternalMessageService(
 		internalMessageCategoryRepo:  internalMessageCategoryRepo,
 		internalMessageRecipientRepo: internalMessageRecipientRepo,
 		userRepo:                     userRepo,
+		authenticator:                authenticator,
+		notifyRdb:                    notifyRdb,
 	}
 }
 
@@ -312,7 +330,37 @@ func (s *InternalMessageService) sendNotification(ctx context.Context, messageId
 	}
 	recipient.Id = entity.Id
 
+	s.publishNotifyEvent(ctx, recipientUserId, recipient)
+
 	return nil
+}
+
+// publishNotifyEvent 通知实时投递：按客户端类型查该用户全部在线会话令牌，
+// 经 go-utils/pubsub（Redis 总线）扇出到 admin/app 边缘服务，由其 SSE Server
+// 向对应流推送。投递失败只记日志——站内信已落库，客户端有轮询/手动刷新兜底。
+func (s *InternalMessageService) publishNotifyEvent(ctx context.Context, recipientUserID int64, recipient *internalMessageV1.InternalMessageRecipient) {
+	if s.notifyRdb == nil || s.authenticator == nil {
+		return
+	}
+	data, err := json.Marshal(recipient)
+	if err != nil {
+		return
+	}
+	channels := map[authenticationV1.ClientType]string{
+		authenticationV1.ClientType_admin: notifybus.ChannelAdmin,
+		authenticationV1.ClientType_app:   notifybus.ChannelApp,
+	}
+	for clientType, channel := range channels {
+		tokens := s.authenticator.GetAccessTokens(ctx, clientType, recipientUserID)
+		for _, token := range tokens {
+			pubsub.Publish(ctx, s.notifyRdb, channel, &pubsub.Event{
+				Key:     token,
+				ID:      id.NewGUIDv7(false),
+				Type:    "notification",
+				Payload: string(data),
+			})
+		}
+	}
 }
 
 // ListMyMessages 当前用户收件箱（app 端）：按收件人过滤，排除已删除/已撤销，

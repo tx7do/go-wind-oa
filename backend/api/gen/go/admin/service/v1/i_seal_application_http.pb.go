@@ -22,18 +22,44 @@ const _ = http.SupportPackageIsVersion1
 
 const OperationSealApplicationServiceGetSealApplication = "/admin.service.v1.SealApplicationService/GetSealApplication"
 const OperationSealApplicationServiceListSealApplications = "/admin.service.v1.SealApplicationService/ListSealApplications"
+const OperationSealApplicationServiceSubmitSealApplication = "/admin.service.v1.SealApplicationService/SubmitSealApplication"
 
 type SealApplicationServiceHTTPServer interface {
 	// GetSealApplication 查询用印申请详情
 	GetSealApplication(context.Context, *v1.GetSealApplicationRequest) (*v1.SealApplication, error)
-	// ListSealApplications 查询用印申请列表
 	ListSealApplications(context.Context, *v1.ListSealApplicationsRequest) (*v1.ListSealApplicationsResponse, error)
+	// SubmitSealApplication 查询用印申请列表
+	// 提交用印申请（网页端发起）
+	SubmitSealApplication(context.Context, *v1.SubmitSealApplicationRequest) (*v1.SubmitSealApplicationResponse, error)
 }
 
 func RegisterSealApplicationServiceHTTPServer(s *http.Server, srv SealApplicationServiceHTTPServer) {
 	r := s.Route("/")
+	r.POST("/admin/v1/oa/seal-applications", _SealApplicationService_SubmitSealApplication0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/seal-applications", _SealApplicationService_ListSealApplications0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/seal-applications/{id}", _SealApplicationService_GetSealApplication0_HTTP_Handler(srv))
+}
+
+func _SealApplicationService_SubmitSealApplication0_HTTP_Handler(srv SealApplicationServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.SubmitSealApplicationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSealApplicationServiceSubmitSealApplication)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitSealApplication(ctx, req.(*v1.SubmitSealApplicationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.SubmitSealApplicationResponse)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SealApplicationService_ListSealApplications0_HTTP_Handler(srv SealApplicationServiceHTTPServer) func(ctx http.Context) error {
@@ -80,8 +106,10 @@ func _SealApplicationService_GetSealApplication0_HTTP_Handler(srv SealApplicatio
 type SealApplicationServiceHTTPClient interface {
 	// GetSealApplication 查询用印申请详情
 	GetSealApplication(ctx context.Context, req *v1.GetSealApplicationRequest, opts ...http.CallOption) (rsp *v1.SealApplication, err error)
-	// ListSealApplications 查询用印申请列表
 	ListSealApplications(ctx context.Context, req *v1.ListSealApplicationsRequest, opts ...http.CallOption) (rsp *v1.ListSealApplicationsResponse, err error)
+	// SubmitSealApplication 查询用印申请列表
+	// 提交用印申请（网页端发起）
+	SubmitSealApplication(ctx context.Context, req *v1.SubmitSealApplicationRequest, opts ...http.CallOption) (rsp *v1.SubmitSealApplicationResponse, err error)
 }
 
 type SealApplicationServiceHTTPClientImpl struct {
@@ -106,7 +134,6 @@ func (c *SealApplicationServiceHTTPClientImpl) GetSealApplication(ctx context.Co
 	return &out, nil
 }
 
-// ListSealApplications 查询用印申请列表
 func (c *SealApplicationServiceHTTPClientImpl) ListSealApplications(ctx context.Context, in *v1.ListSealApplicationsRequest, opts ...http.CallOption) (*v1.ListSealApplicationsResponse, error) {
 	var out v1.ListSealApplicationsResponse
 	pattern := "/admin/v1/oa/seal-applications"
@@ -114,6 +141,21 @@ func (c *SealApplicationServiceHTTPClientImpl) ListSealApplications(ctx context.
 	opts = append(opts, http.Operation(OperationSealApplicationServiceListSealApplications))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitSealApplication 查询用印申请列表
+// 提交用印申请（网页端发起）
+func (c *SealApplicationServiceHTTPClientImpl) SubmitSealApplication(ctx context.Context, in *v1.SubmitSealApplicationRequest, opts ...http.CallOption) (*v1.SubmitSealApplicationResponse, error) {
+	var out v1.SubmitSealApplicationResponse
+	pattern := "/admin/v1/oa/seal-applications"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationSealApplicationServiceSubmitSealApplication))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

@@ -22,18 +22,44 @@ const _ = http.SupportPackageIsVersion1
 
 const OperationOvertimeServiceGetOvertimeApplication = "/admin.service.v1.OvertimeService/GetOvertimeApplication"
 const OperationOvertimeServiceListOvertimeApplications = "/admin.service.v1.OvertimeService/ListOvertimeApplications"
+const OperationOvertimeServiceSubmitOvertimeApplication = "/admin.service.v1.OvertimeService/SubmitOvertimeApplication"
 
 type OvertimeServiceHTTPServer interface {
 	// GetOvertimeApplication 查询加班申请详情
 	GetOvertimeApplication(context.Context, *v1.GetOvertimeApplicationRequest) (*v1.OvertimeApplication, error)
-	// ListOvertimeApplications 查询加班申请列表
 	ListOvertimeApplications(context.Context, *v1.ListOvertimeApplicationsRequest) (*v1.ListOvertimeApplicationsResponse, error)
+	// SubmitOvertimeApplication 查询加班申请列表
+	// 提交加班申请（网页端发起）
+	SubmitOvertimeApplication(context.Context, *v1.SubmitOvertimeApplicationRequest) (*v1.SubmitOvertimeApplicationResponse, error)
 }
 
 func RegisterOvertimeServiceHTTPServer(s *http.Server, srv OvertimeServiceHTTPServer) {
 	r := s.Route("/")
+	r.POST("/admin/v1/oa/overtime/applications", _OvertimeService_SubmitOvertimeApplication0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/overtime/applications", _OvertimeService_ListOvertimeApplications0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/overtime/applications/{id}", _OvertimeService_GetOvertimeApplication0_HTTP_Handler(srv))
+}
+
+func _OvertimeService_SubmitOvertimeApplication0_HTTP_Handler(srv OvertimeServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.SubmitOvertimeApplicationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationOvertimeServiceSubmitOvertimeApplication)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitOvertimeApplication(ctx, req.(*v1.SubmitOvertimeApplicationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.SubmitOvertimeApplicationResponse)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _OvertimeService_ListOvertimeApplications0_HTTP_Handler(srv OvertimeServiceHTTPServer) func(ctx http.Context) error {
@@ -80,8 +106,10 @@ func _OvertimeService_GetOvertimeApplication0_HTTP_Handler(srv OvertimeServiceHT
 type OvertimeServiceHTTPClient interface {
 	// GetOvertimeApplication 查询加班申请详情
 	GetOvertimeApplication(ctx context.Context, req *v1.GetOvertimeApplicationRequest, opts ...http.CallOption) (rsp *v1.OvertimeApplication, err error)
-	// ListOvertimeApplications 查询加班申请列表
 	ListOvertimeApplications(ctx context.Context, req *v1.ListOvertimeApplicationsRequest, opts ...http.CallOption) (rsp *v1.ListOvertimeApplicationsResponse, err error)
+	// SubmitOvertimeApplication 查询加班申请列表
+	// 提交加班申请（网页端发起）
+	SubmitOvertimeApplication(ctx context.Context, req *v1.SubmitOvertimeApplicationRequest, opts ...http.CallOption) (rsp *v1.SubmitOvertimeApplicationResponse, err error)
 }
 
 type OvertimeServiceHTTPClientImpl struct {
@@ -106,7 +134,6 @@ func (c *OvertimeServiceHTTPClientImpl) GetOvertimeApplication(ctx context.Conte
 	return &out, nil
 }
 
-// ListOvertimeApplications 查询加班申请列表
 func (c *OvertimeServiceHTTPClientImpl) ListOvertimeApplications(ctx context.Context, in *v1.ListOvertimeApplicationsRequest, opts ...http.CallOption) (*v1.ListOvertimeApplicationsResponse, error) {
 	var out v1.ListOvertimeApplicationsResponse
 	pattern := "/admin/v1/oa/overtime/applications"
@@ -114,6 +141,21 @@ func (c *OvertimeServiceHTTPClientImpl) ListOvertimeApplications(ctx context.Con
 	opts = append(opts, http.Operation(OperationOvertimeServiceListOvertimeApplications))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitOvertimeApplication 查询加班申请列表
+// 提交加班申请（网页端发起）
+func (c *OvertimeServiceHTTPClientImpl) SubmitOvertimeApplication(ctx context.Context, in *v1.SubmitOvertimeApplicationRequest, opts ...http.CallOption) (*v1.SubmitOvertimeApplicationResponse, error) {
+	var out v1.SubmitOvertimeApplicationResponse
+	pattern := "/admin/v1/oa/overtime/applications"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationOvertimeServiceSubmitOvertimeApplication))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

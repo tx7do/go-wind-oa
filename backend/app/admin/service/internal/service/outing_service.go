@@ -30,6 +30,10 @@ func NewOutingService(
 	}
 }
 
+func (s *OutingService) SubmitOutingApplication(ctx context.Context, req *oaV1.SubmitOutingApplicationRequest) (*oaV1.SubmitOutingApplicationResponse, error) {
+	return s.outingServiceClient.SubmitOutingApplication(ctx, req)
+}
+
 func (s *OutingService) ListOutingApplications(ctx context.Context, req *oaV1.ListOutingApplicationsRequest) (*oaV1.ListOutingApplicationsResponse, error) {
 	return s.outingServiceClient.ListOutingApplications(ctx, req)
 }

@@ -614,6 +614,7 @@ var schemaGraph = func() *sqlgraph.Schema {
 			leavebalance.FieldYear:        {Type: field.TypeInt, Column: leavebalance.FieldYear},
 			leavebalance.FieldTotalDays:   {Type: field.TypeFloat64, Column: leavebalance.FieldTotalDays},
 			leavebalance.FieldUsedDays:    {Type: field.TypeFloat64, Column: leavebalance.FieldUsedDays},
+			leavebalance.FieldCarriedAt:   {Type: field.TypeTime, Column: leavebalance.FieldCarriedAt},
 		},
 	}
 	graph.Nodes[20] = &sqlgraph.Node{
@@ -627,16 +628,17 @@ var schemaGraph = func() *sqlgraph.Schema {
 		},
 		Type: "LeaveType",
 		Fields: map[string]*sqlgraph.FieldSpec{
-			leavetype.FieldCreatedAt: {Type: field.TypeTime, Column: leavetype.FieldCreatedAt},
-			leavetype.FieldUpdatedAt: {Type: field.TypeTime, Column: leavetype.FieldUpdatedAt},
-			leavetype.FieldDeletedAt: {Type: field.TypeTime, Column: leavetype.FieldDeletedAt},
-			leavetype.FieldCreatedBy: {Type: field.TypeInt64, Column: leavetype.FieldCreatedBy},
-			leavetype.FieldUpdatedBy: {Type: field.TypeInt64, Column: leavetype.FieldUpdatedBy},
-			leavetype.FieldDeletedBy: {Type: field.TypeInt64, Column: leavetype.FieldDeletedBy},
-			leavetype.FieldTenantID:  {Type: field.TypeInt64, Column: leavetype.FieldTenantID},
-			leavetype.FieldRemark:    {Type: field.TypeString, Column: leavetype.FieldRemark},
-			leavetype.FieldCode:      {Type: field.TypeString, Column: leavetype.FieldCode},
-			leavetype.FieldName:      {Type: field.TypeString, Column: leavetype.FieldName},
+			leavetype.FieldCreatedAt:     {Type: field.TypeTime, Column: leavetype.FieldCreatedAt},
+			leavetype.FieldUpdatedAt:     {Type: field.TypeTime, Column: leavetype.FieldUpdatedAt},
+			leavetype.FieldDeletedAt:     {Type: field.TypeTime, Column: leavetype.FieldDeletedAt},
+			leavetype.FieldCreatedBy:     {Type: field.TypeInt64, Column: leavetype.FieldCreatedBy},
+			leavetype.FieldUpdatedBy:     {Type: field.TypeInt64, Column: leavetype.FieldUpdatedBy},
+			leavetype.FieldDeletedBy:     {Type: field.TypeInt64, Column: leavetype.FieldDeletedBy},
+			leavetype.FieldTenantID:      {Type: field.TypeInt64, Column: leavetype.FieldTenantID},
+			leavetype.FieldRemark:        {Type: field.TypeString, Column: leavetype.FieldRemark},
+			leavetype.FieldCode:          {Type: field.TypeString, Column: leavetype.FieldCode},
+			leavetype.FieldName:          {Type: field.TypeString, Column: leavetype.FieldName},
+			leavetype.FieldCarryoverDays: {Type: field.TypeFloat64, Column: leavetype.FieldCarryoverDays},
 		},
 	}
 	graph.Nodes[21] = &sqlgraph.Node{
@@ -4388,6 +4390,11 @@ func (f *LeaveBalanceFilter) WhereUsedDays(p entql.Float64P) {
 	f.Where(p.Field(leavebalance.FieldUsedDays))
 }
 
+// WhereCarriedAt applies the entql time.Time predicate on the carried_at field.
+func (f *LeaveBalanceFilter) WhereCarriedAt(p entql.TimeP) {
+	f.Where(p.Field(leavebalance.FieldCarriedAt))
+}
+
 // addPredicate implements the predicateAdder interface.
 func (_q *LeaveTypeQuery) addPredicate(pred func(s *sql.Selector)) {
 	_q.predicates = append(_q.predicates, pred)
@@ -4476,6 +4483,11 @@ func (f *LeaveTypeFilter) WhereCode(p entql.StringP) {
 // WhereName applies the entql string predicate on the name field.
 func (f *LeaveTypeFilter) WhereName(p entql.StringP) {
 	f.Where(p.Field(leavetype.FieldName))
+}
+
+// WhereCarryoverDays applies the entql float64 predicate on the carryover_days field.
+func (f *LeaveTypeFilter) WhereCarryoverDays(p entql.Float64P) {
+	f.Where(p.Field(leavetype.FieldCarryoverDays))
 }
 
 // addPredicate implements the predicateAdder interface.

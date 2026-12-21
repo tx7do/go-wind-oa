@@ -20,8 +20,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ExpenseService_ListExpenseApplications_FullMethodName = "/admin.service.v1.ExpenseService/ListExpenseApplications"
-	ExpenseService_GetExpenseApplication_FullMethodName   = "/admin.service.v1.ExpenseService/GetExpenseApplication"
+	ExpenseService_SubmitExpenseApplication_FullMethodName = "/admin.service.v1.ExpenseService/SubmitExpenseApplication"
+	ExpenseService_ListExpenseApplications_FullMethodName  = "/admin.service.v1.ExpenseService/ListExpenseApplications"
+	ExpenseService_GetExpenseApplication_FullMethodName    = "/admin.service.v1.ExpenseService/GetExpenseApplication"
 )
 
 // ExpenseServiceClient is the client API for ExpenseService service.
@@ -31,6 +32,8 @@ const (
 // OA 报销管理服务（admin 边端）
 type ExpenseServiceClient interface {
 	// 查询报销申请列表
+	// 提交报销申请（网页端发起，多行明细）
+	SubmitExpenseApplication(ctx context.Context, in *v1.SubmitExpenseApplicationRequest, opts ...grpc.CallOption) (*v1.SubmitExpenseApplicationResponse, error)
 	ListExpenseApplications(ctx context.Context, in *v1.ListExpenseApplicationsRequest, opts ...grpc.CallOption) (*v1.ListExpenseApplicationsResponse, error)
 	// 查询报销申请详情
 	GetExpenseApplication(ctx context.Context, in *v1.GetExpenseApplicationRequest, opts ...grpc.CallOption) (*v1.ExpenseApplication, error)
@@ -42,6 +45,16 @@ type expenseServiceClient struct {
 
 func NewExpenseServiceClient(cc grpc.ClientConnInterface) ExpenseServiceClient {
 	return &expenseServiceClient{cc}
+}
+
+func (c *expenseServiceClient) SubmitExpenseApplication(ctx context.Context, in *v1.SubmitExpenseApplicationRequest, opts ...grpc.CallOption) (*v1.SubmitExpenseApplicationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.SubmitExpenseApplicationResponse)
+	err := c.cc.Invoke(ctx, ExpenseService_SubmitExpenseApplication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *expenseServiceClient) ListExpenseApplications(ctx context.Context, in *v1.ListExpenseApplicationsRequest, opts ...grpc.CallOption) (*v1.ListExpenseApplicationsResponse, error) {
@@ -71,6 +84,8 @@ func (c *expenseServiceClient) GetExpenseApplication(ctx context.Context, in *v1
 // OA 报销管理服务（admin 边端）
 type ExpenseServiceServer interface {
 	// 查询报销申请列表
+	// 提交报销申请（网页端发起，多行明细）
+	SubmitExpenseApplication(context.Context, *v1.SubmitExpenseApplicationRequest) (*v1.SubmitExpenseApplicationResponse, error)
 	ListExpenseApplications(context.Context, *v1.ListExpenseApplicationsRequest) (*v1.ListExpenseApplicationsResponse, error)
 	// 查询报销申请详情
 	GetExpenseApplication(context.Context, *v1.GetExpenseApplicationRequest) (*v1.ExpenseApplication, error)
@@ -84,6 +99,9 @@ type ExpenseServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedExpenseServiceServer struct{}
 
+func (UnimplementedExpenseServiceServer) SubmitExpenseApplication(context.Context, *v1.SubmitExpenseApplicationRequest) (*v1.SubmitExpenseApplicationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitExpenseApplication not implemented")
+}
 func (UnimplementedExpenseServiceServer) ListExpenseApplications(context.Context, *v1.ListExpenseApplicationsRequest) (*v1.ListExpenseApplicationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListExpenseApplications not implemented")
 }
@@ -109,6 +127,24 @@ func RegisterExpenseServiceServer(s grpc.ServiceRegistrar, srv ExpenseServiceSer
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&ExpenseService_ServiceDesc, srv)
+}
+
+func _ExpenseService_SubmitExpenseApplication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.SubmitExpenseApplicationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ExpenseServiceServer).SubmitExpenseApplication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ExpenseService_SubmitExpenseApplication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ExpenseServiceServer).SubmitExpenseApplication(ctx, req.(*v1.SubmitExpenseApplicationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _ExpenseService_ListExpenseApplications_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -154,6 +190,10 @@ var ExpenseService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "admin.service.v1.ExpenseService",
 	HandlerType: (*ExpenseServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "SubmitExpenseApplication",
+			Handler:    _ExpenseService_SubmitExpenseApplication_Handler,
+		},
 		{
 			MethodName: "ListExpenseApplications",
 			Handler:    _ExpenseService_ListExpenseApplications_Handler,

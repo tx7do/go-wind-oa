@@ -146,6 +146,20 @@ func (_c *LeaveTypeCreate) SetName(v string) *LeaveTypeCreate {
 	return _c
 }
 
+// SetCarryoverDays sets the "carryover_days" field.
+func (_c *LeaveTypeCreate) SetCarryoverDays(v float64) *LeaveTypeCreate {
+	_c.mutation.SetCarryoverDays(v)
+	return _c
+}
+
+// SetNillableCarryoverDays sets the "carryover_days" field if the given value is not nil.
+func (_c *LeaveTypeCreate) SetNillableCarryoverDays(v *float64) *LeaveTypeCreate {
+	if v != nil {
+		_c.SetCarryoverDays(*v)
+	}
+	return _c
+}
+
 // SetID sets the "id" field.
 func (_c *LeaveTypeCreate) SetID(v int64) *LeaveTypeCreate {
 	_c.mutation.SetID(v)
@@ -193,6 +207,10 @@ func (_c *LeaveTypeCreate) defaults() error {
 		v := leavetype.DefaultTenantID
 		_c.mutation.SetTenantID(v)
 	}
+	if _, ok := _c.mutation.CarryoverDays(); !ok {
+		v := leavetype.DefaultCarryoverDays
+		_c.mutation.SetCarryoverDays(v)
+	}
 	return nil
 }
 
@@ -213,6 +231,9 @@ func (_c *LeaveTypeCreate) check() error {
 		if err := leavetype.NameValidator(v); err != nil {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "LeaveType.name": %w`, err)}
 		}
+	}
+	if _, ok := _c.mutation.CarryoverDays(); !ok {
+		return &ValidationError{Name: "carryover_days", err: errors.New(`ent: missing required field "LeaveType.carryover_days"`)}
 	}
 	if v, ok := _c.mutation.ID(); ok {
 		if err := leavetype.IDValidator(v); err != nil {
@@ -291,6 +312,10 @@ func (_c *LeaveTypeCreate) createSpec() (*LeaveType, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.Name(); ok {
 		_spec.SetField(leavetype.FieldName, field.TypeString, value)
 		_node.Name = value
+	}
+	if value, ok := _c.mutation.CarryoverDays(); ok {
+		_spec.SetField(leavetype.FieldCarryoverDays, field.TypeFloat64, value)
+		_node.CarryoverDays = value
 	}
 	return _node, _spec
 }
@@ -491,6 +516,24 @@ func (u *LeaveTypeUpsert) SetName(v string) *LeaveTypeUpsert {
 // UpdateName sets the "name" field to the value that was provided on create.
 func (u *LeaveTypeUpsert) UpdateName() *LeaveTypeUpsert {
 	u.SetExcluded(leavetype.FieldName)
+	return u
+}
+
+// SetCarryoverDays sets the "carryover_days" field.
+func (u *LeaveTypeUpsert) SetCarryoverDays(v float64) *LeaveTypeUpsert {
+	u.Set(leavetype.FieldCarryoverDays, v)
+	return u
+}
+
+// UpdateCarryoverDays sets the "carryover_days" field to the value that was provided on create.
+func (u *LeaveTypeUpsert) UpdateCarryoverDays() *LeaveTypeUpsert {
+	u.SetExcluded(leavetype.FieldCarryoverDays)
+	return u
+}
+
+// AddCarryoverDays adds v to the "carryover_days" field.
+func (u *LeaveTypeUpsert) AddCarryoverDays(v float64) *LeaveTypeUpsert {
+	u.Add(leavetype.FieldCarryoverDays, v)
 	return u
 }
 
@@ -720,6 +763,27 @@ func (u *LeaveTypeUpsertOne) SetName(v string) *LeaveTypeUpsertOne {
 func (u *LeaveTypeUpsertOne) UpdateName() *LeaveTypeUpsertOne {
 	return u.Update(func(s *LeaveTypeUpsert) {
 		s.UpdateName()
+	})
+}
+
+// SetCarryoverDays sets the "carryover_days" field.
+func (u *LeaveTypeUpsertOne) SetCarryoverDays(v float64) *LeaveTypeUpsertOne {
+	return u.Update(func(s *LeaveTypeUpsert) {
+		s.SetCarryoverDays(v)
+	})
+}
+
+// AddCarryoverDays adds v to the "carryover_days" field.
+func (u *LeaveTypeUpsertOne) AddCarryoverDays(v float64) *LeaveTypeUpsertOne {
+	return u.Update(func(s *LeaveTypeUpsert) {
+		s.AddCarryoverDays(v)
+	})
+}
+
+// UpdateCarryoverDays sets the "carryover_days" field to the value that was provided on create.
+func (u *LeaveTypeUpsertOne) UpdateCarryoverDays() *LeaveTypeUpsertOne {
+	return u.Update(func(s *LeaveTypeUpsert) {
+		s.UpdateCarryoverDays()
 	})
 }
 
@@ -1115,6 +1179,27 @@ func (u *LeaveTypeUpsertBulk) SetName(v string) *LeaveTypeUpsertBulk {
 func (u *LeaveTypeUpsertBulk) UpdateName() *LeaveTypeUpsertBulk {
 	return u.Update(func(s *LeaveTypeUpsert) {
 		s.UpdateName()
+	})
+}
+
+// SetCarryoverDays sets the "carryover_days" field.
+func (u *LeaveTypeUpsertBulk) SetCarryoverDays(v float64) *LeaveTypeUpsertBulk {
+	return u.Update(func(s *LeaveTypeUpsert) {
+		s.SetCarryoverDays(v)
+	})
+}
+
+// AddCarryoverDays adds v to the "carryover_days" field.
+func (u *LeaveTypeUpsertBulk) AddCarryoverDays(v float64) *LeaveTypeUpsertBulk {
+	return u.Update(func(s *LeaveTypeUpsert) {
+		s.AddCarryoverDays(v)
+	})
+}
+
+// UpdateCarryoverDays sets the "carryover_days" field to the value that was provided on create.
+func (u *LeaveTypeUpsertBulk) UpdateCarryoverDays() *LeaveTypeUpsertBulk {
+	return u.Update(func(s *LeaveTypeUpsert) {
+		s.UpdateCarryoverDays()
 	})
 }
 

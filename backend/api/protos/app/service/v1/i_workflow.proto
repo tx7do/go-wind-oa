@@ -47,6 +47,29 @@ service WorkflowService {
     };
   }
 
+  // 手动催办（立即提醒当前审批人）
+  rpc RemindTask(oa.service.v1.RemindTaskRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/app/v1/oa/workflow/remind-task"
+      body: "*"
+    };
+  }
+
+  // 退回重走（仅限退回至当前节点的 userTask 祖先）
+  rpc ReturnTask(oa.service.v1.ReturnTaskRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/app/v1/oa/workflow/return-task"
+      body: "*"
+    };
+  }
+
+  // 查询可退回节点
+  rpc ListReturnableNodes(oa.service.v1.ListReturnableNodesRequest) returns (oa.service.v1.ListReturnableNodesResponse) {
+    option (google.api.http) = {
+      get: "/app/v1/oa/workflow/returnable-nodes"
+    };
+  }
+
   // 获取申请表单定义（提交页动态渲染表单用）
   rpc GetApplyForm(oa.service.v1.GetApplyFormRequest) returns (oa.service.v1.GetApplyFormResponse) {
     option (google.api.http) = {

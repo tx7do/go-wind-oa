@@ -114,6 +114,11 @@ func UsedDays(v float64) predicate.LeaveBalance {
 	return predicate.LeaveBalance(sql.FieldEQ(FieldUsedDays, v))
 }
 
+// CarriedAt applies equality check predicate on the "carried_at" field. It's identical to CarriedAtEQ.
+func CarriedAt(v time.Time) predicate.LeaveBalance {
+	return predicate.LeaveBalance(sql.FieldEQ(FieldCarriedAt, v))
+}
+
 // CreatedAtEQ applies the EQ predicate on the "created_at" field.
 func CreatedAtEQ(v time.Time) predicate.LeaveBalance {
 	return predicate.LeaveBalance(sql.FieldEQ(FieldCreatedAt, v))
@@ -662,6 +667,56 @@ func UsedDaysLT(v float64) predicate.LeaveBalance {
 // UsedDaysLTE applies the LTE predicate on the "used_days" field.
 func UsedDaysLTE(v float64) predicate.LeaveBalance {
 	return predicate.LeaveBalance(sql.FieldLTE(FieldUsedDays, v))
+}
+
+// CarriedAtEQ applies the EQ predicate on the "carried_at" field.
+func CarriedAtEQ(v time.Time) predicate.LeaveBalance {
+	return predicate.LeaveBalance(sql.FieldEQ(FieldCarriedAt, v))
+}
+
+// CarriedAtNEQ applies the NEQ predicate on the "carried_at" field.
+func CarriedAtNEQ(v time.Time) predicate.LeaveBalance {
+	return predicate.LeaveBalance(sql.FieldNEQ(FieldCarriedAt, v))
+}
+
+// CarriedAtIn applies the In predicate on the "carried_at" field.
+func CarriedAtIn(vs ...time.Time) predicate.LeaveBalance {
+	return predicate.LeaveBalance(sql.FieldIn(FieldCarriedAt, vs...))
+}
+
+// CarriedAtNotIn applies the NotIn predicate on the "carried_at" field.
+func CarriedAtNotIn(vs ...time.Time) predicate.LeaveBalance {
+	return predicate.LeaveBalance(sql.FieldNotIn(FieldCarriedAt, vs...))
+}
+
+// CarriedAtGT applies the GT predicate on the "carried_at" field.
+func CarriedAtGT(v time.Time) predicate.LeaveBalance {
+	return predicate.LeaveBalance(sql.FieldGT(FieldCarriedAt, v))
+}
+
+// CarriedAtGTE applies the GTE predicate on the "carried_at" field.
+func CarriedAtGTE(v time.Time) predicate.LeaveBalance {
+	return predicate.LeaveBalance(sql.FieldGTE(FieldCarriedAt, v))
+}
+
+// CarriedAtLT applies the LT predicate on the "carried_at" field.
+func CarriedAtLT(v time.Time) predicate.LeaveBalance {
+	return predicate.LeaveBalance(sql.FieldLT(FieldCarriedAt, v))
+}
+
+// CarriedAtLTE applies the LTE predicate on the "carried_at" field.
+func CarriedAtLTE(v time.Time) predicate.LeaveBalance {
+	return predicate.LeaveBalance(sql.FieldLTE(FieldCarriedAt, v))
+}
+
+// CarriedAtIsNil applies the IsNil predicate on the "carried_at" field.
+func CarriedAtIsNil() predicate.LeaveBalance {
+	return predicate.LeaveBalance(sql.FieldIsNull(FieldCarriedAt))
+}
+
+// CarriedAtNotNil applies the NotNil predicate on the "carried_at" field.
+func CarriedAtNotNil() predicate.LeaveBalance {
+	return predicate.LeaveBalance(sql.FieldNotNull(FieldCarriedAt))
 }
 
 // And groups predicates with the AND operator between them.

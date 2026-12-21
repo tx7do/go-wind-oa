@@ -36,6 +36,8 @@ const (
 	FieldTotalDays = "total_days"
 	// FieldUsedDays holds the string denoting the used_days field in the database.
 	FieldUsedDays = "used_days"
+	// FieldCarriedAt holds the string denoting the carried_at field in the database.
+	FieldCarriedAt = "carried_at"
 	// Table holds the table name of the leavebalance in the database.
 	Table = "oa_leave_balance"
 )
@@ -55,6 +57,7 @@ var Columns = []string{
 	FieldYear,
 	FieldTotalDays,
 	FieldUsedDays,
+	FieldCarriedAt,
 }
 
 // ValidColumn reports if the column name is valid (part of the table columns).
@@ -151,4 +154,9 @@ func ByTotalDays(opts ...sql.OrderTermOption) OrderOption {
 // ByUsedDays orders the results by the used_days field.
 func ByUsedDays(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldUsedDays, opts...).ToFunc()
+}
+
+// ByCarriedAt orders the results by the carried_at field.
+func ByCarriedAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCarriedAt, opts...).ToFunc()
 }

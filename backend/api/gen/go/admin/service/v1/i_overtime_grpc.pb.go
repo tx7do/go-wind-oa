@@ -20,8 +20,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	OvertimeService_ListOvertimeApplications_FullMethodName = "/admin.service.v1.OvertimeService/ListOvertimeApplications"
-	OvertimeService_GetOvertimeApplication_FullMethodName   = "/admin.service.v1.OvertimeService/GetOvertimeApplication"
+	OvertimeService_SubmitOvertimeApplication_FullMethodName = "/admin.service.v1.OvertimeService/SubmitOvertimeApplication"
+	OvertimeService_ListOvertimeApplications_FullMethodName  = "/admin.service.v1.OvertimeService/ListOvertimeApplications"
+	OvertimeService_GetOvertimeApplication_FullMethodName    = "/admin.service.v1.OvertimeService/GetOvertimeApplication"
 )
 
 // OvertimeServiceClient is the client API for OvertimeService service.
@@ -31,6 +32,8 @@ const (
 // OA 加班申请管理服务（admin 边端）
 type OvertimeServiceClient interface {
 	// 查询加班申请列表
+	// 提交加班申请（网页端发起）
+	SubmitOvertimeApplication(ctx context.Context, in *v1.SubmitOvertimeApplicationRequest, opts ...grpc.CallOption) (*v1.SubmitOvertimeApplicationResponse, error)
 	ListOvertimeApplications(ctx context.Context, in *v1.ListOvertimeApplicationsRequest, opts ...grpc.CallOption) (*v1.ListOvertimeApplicationsResponse, error)
 	// 查询加班申请详情
 	GetOvertimeApplication(ctx context.Context, in *v1.GetOvertimeApplicationRequest, opts ...grpc.CallOption) (*v1.OvertimeApplication, error)
@@ -42,6 +45,16 @@ type overtimeServiceClient struct {
 
 func NewOvertimeServiceClient(cc grpc.ClientConnInterface) OvertimeServiceClient {
 	return &overtimeServiceClient{cc}
+}
+
+func (c *overtimeServiceClient) SubmitOvertimeApplication(ctx context.Context, in *v1.SubmitOvertimeApplicationRequest, opts ...grpc.CallOption) (*v1.SubmitOvertimeApplicationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.SubmitOvertimeApplicationResponse)
+	err := c.cc.Invoke(ctx, OvertimeService_SubmitOvertimeApplication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *overtimeServiceClient) ListOvertimeApplications(ctx context.Context, in *v1.ListOvertimeApplicationsRequest, opts ...grpc.CallOption) (*v1.ListOvertimeApplicationsResponse, error) {
@@ -71,6 +84,8 @@ func (c *overtimeServiceClient) GetOvertimeApplication(ctx context.Context, in *
 // OA 加班申请管理服务（admin 边端）
 type OvertimeServiceServer interface {
 	// 查询加班申请列表
+	// 提交加班申请（网页端发起）
+	SubmitOvertimeApplication(context.Context, *v1.SubmitOvertimeApplicationRequest) (*v1.SubmitOvertimeApplicationResponse, error)
 	ListOvertimeApplications(context.Context, *v1.ListOvertimeApplicationsRequest) (*v1.ListOvertimeApplicationsResponse, error)
 	// 查询加班申请详情
 	GetOvertimeApplication(context.Context, *v1.GetOvertimeApplicationRequest) (*v1.OvertimeApplication, error)
@@ -84,6 +99,9 @@ type OvertimeServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedOvertimeServiceServer struct{}
 
+func (UnimplementedOvertimeServiceServer) SubmitOvertimeApplication(context.Context, *v1.SubmitOvertimeApplicationRequest) (*v1.SubmitOvertimeApplicationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitOvertimeApplication not implemented")
+}
 func (UnimplementedOvertimeServiceServer) ListOvertimeApplications(context.Context, *v1.ListOvertimeApplicationsRequest) (*v1.ListOvertimeApplicationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListOvertimeApplications not implemented")
 }
@@ -109,6 +127,24 @@ func RegisterOvertimeServiceServer(s grpc.ServiceRegistrar, srv OvertimeServiceS
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&OvertimeService_ServiceDesc, srv)
+}
+
+func _OvertimeService_SubmitOvertimeApplication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.SubmitOvertimeApplicationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OvertimeServiceServer).SubmitOvertimeApplication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OvertimeService_SubmitOvertimeApplication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OvertimeServiceServer).SubmitOvertimeApplication(ctx, req.(*v1.SubmitOvertimeApplicationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _OvertimeService_ListOvertimeApplications_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -154,6 +190,10 @@ var OvertimeService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "admin.service.v1.OvertimeService",
 	HandlerType: (*OvertimeServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "SubmitOvertimeApplication",
+			Handler:    _OvertimeService_SubmitOvertimeApplication_Handler,
+		},
 		{
 			MethodName: "ListOvertimeApplications",
 			Handler:    _OvertimeService_ListOvertimeApplications_Handler,

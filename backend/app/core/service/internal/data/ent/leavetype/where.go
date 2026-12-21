@@ -104,6 +104,11 @@ func Name(v string) predicate.LeaveType {
 	return predicate.LeaveType(sql.FieldEQ(FieldName, v))
 }
 
+// CarryoverDays applies equality check predicate on the "carryover_days" field. It's identical to CarryoverDaysEQ.
+func CarryoverDays(v float64) predicate.LeaveType {
+	return predicate.LeaveType(sql.FieldEQ(FieldCarryoverDays, v))
+}
+
 // CreatedAtEQ applies the EQ predicate on the "created_at" field.
 func CreatedAtEQ(v time.Time) predicate.LeaveType {
 	return predicate.LeaveType(sql.FieldEQ(FieldCreatedAt, v))
@@ -657,6 +662,46 @@ func NameEqualFold(v string) predicate.LeaveType {
 // NameContainsFold applies the ContainsFold predicate on the "name" field.
 func NameContainsFold(v string) predicate.LeaveType {
 	return predicate.LeaveType(sql.FieldContainsFold(FieldName, v))
+}
+
+// CarryoverDaysEQ applies the EQ predicate on the "carryover_days" field.
+func CarryoverDaysEQ(v float64) predicate.LeaveType {
+	return predicate.LeaveType(sql.FieldEQ(FieldCarryoverDays, v))
+}
+
+// CarryoverDaysNEQ applies the NEQ predicate on the "carryover_days" field.
+func CarryoverDaysNEQ(v float64) predicate.LeaveType {
+	return predicate.LeaveType(sql.FieldNEQ(FieldCarryoverDays, v))
+}
+
+// CarryoverDaysIn applies the In predicate on the "carryover_days" field.
+func CarryoverDaysIn(vs ...float64) predicate.LeaveType {
+	return predicate.LeaveType(sql.FieldIn(FieldCarryoverDays, vs...))
+}
+
+// CarryoverDaysNotIn applies the NotIn predicate on the "carryover_days" field.
+func CarryoverDaysNotIn(vs ...float64) predicate.LeaveType {
+	return predicate.LeaveType(sql.FieldNotIn(FieldCarryoverDays, vs...))
+}
+
+// CarryoverDaysGT applies the GT predicate on the "carryover_days" field.
+func CarryoverDaysGT(v float64) predicate.LeaveType {
+	return predicate.LeaveType(sql.FieldGT(FieldCarryoverDays, v))
+}
+
+// CarryoverDaysGTE applies the GTE predicate on the "carryover_days" field.
+func CarryoverDaysGTE(v float64) predicate.LeaveType {
+	return predicate.LeaveType(sql.FieldGTE(FieldCarryoverDays, v))
+}
+
+// CarryoverDaysLT applies the LT predicate on the "carryover_days" field.
+func CarryoverDaysLT(v float64) predicate.LeaveType {
+	return predicate.LeaveType(sql.FieldLT(FieldCarryoverDays, v))
+}
+
+// CarryoverDaysLTE applies the LTE predicate on the "carryover_days" field.
+func CarryoverDaysLTE(v float64) predicate.LeaveType {
+	return predicate.LeaveType(sql.FieldLTE(FieldCarryoverDays, v))
 }
 
 // And groups predicates with the AND operator between them.

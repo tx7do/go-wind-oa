@@ -12,6 +12,7 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 
 	"github.com/tx7do/go-wind-flow/flow"
+	"github.com/tx7do/go-wind-flow/format/windjson"
 
 	"github.com/tx7do/go-crud/viewer"
 
@@ -421,6 +422,190 @@ func (s *WorkflowService) GetTask(ctx context.Context, req *oaV1.GetTaskRequest)
 	}
 
 	return &oaV1.GetTaskResponse{Task: task, Logs: logs, FormData: trans.Ptr(formData)}, nil
+}
+
+// ===================== 催办 / 退回 / 定义导入导出 =====================
+
+// RemindTask 手动催办：立即向当前审批人发送提醒站内信。
+// 不写 reminded_at：与超时调度器的 24h 自动催办相互独立，自动催办仍作为兜底。
+func (s *WorkflowService) RemindTask(ctx context.Context, req *oaV1.RemindTaskRequest) (*emptypb.Empty, error) {
+	tid, _, ok := callerFromContext(ctx)
+	if !ok {
+		return nil, oaV1.ErrorForbidden("missing viewer context")
+	}
+
+	assignee, pending, _, _, err := s.taskRepo.GetState(ctx, req.GetTaskId(), tid)
+	if err != nil {
+		return nil, err
+	}
+	if !pending {
+		return nil, oaV1.ErrorConflict("task is not pending")
+	}
+
+	s.notifier.NotifyManyAsync(ctx, []int64{assignee}, "您有一条催办提醒", "申请人或管理员提醒您尽快处理待审批事项。")
+	return &emptypb.Empty{}, nil
+}
+
+// ListReturnableNodes 查询可退回节点：当前节点的 userTask 祖先（引擎 ReturnTo 的合法目标集）。
+func (s *WorkflowService) ListReturnableNodes(ctx context.Context, req *oaV1.ListReturnableNodesRequest) (*oaV1.ListReturnableNodesResponse, error) {
+	tid, _, ok := callerFromContext(ctx)
+	if !ok {
+		return nil, oaV1.ErrorForbidden("missing viewer context")
+	}
+
+	_, pending, instanceID, nodeID, err := s.taskRepo.GetState(ctx, req.GetTaskId(), tid)
+	if err != nil {
+		return nil, err
+	}
+	if !pending {
+		return nil, oaV1.ErrorConflict("task is not pending")
+	}
+
+	def, err := s.definitionOfInstance(ctx, instanceID)
+	if err != nil {
+		return nil, s.mapFlowError(err)
+	}
+
+	return &oaV1.ListReturnableNodesResponse{Items: returnableUserTasks(def, nodeID)}, nil
+}
+
+// ReturnTask 退回重走：取消当前待办与在途令牌，从目标节点重新生成任务，
+// 动态办理人届时重新解析。祖先合法性与并行在途约束由引擎 fail-closed 校验。
+func (s *WorkflowService) ReturnTask(ctx context.Context, req *oaV1.ReturnTaskRequest) (*emptypb.Empty, error) {
+	tid, uid, ok := callerFromContext(ctx)
+	if !ok {
+		return nil, oaV1.ErrorForbidden("missing viewer context")
+	}
+	if req.GetTargetNodeId() == "" {
+		return nil, oaV1.ErrorBadRequest("missing target node")
+	}
+
+	assignee, pending, instanceID, nodeID, err := s.taskRepo.GetState(ctx, req.GetTaskId(), tid)
+	if err != nil {
+		return nil, err
+	}
+	if !pending {
+		return nil, oaV1.ErrorConflict("task is not pending")
+	}
+	if assignee != uid {
+		return nil, oaV1.ErrorForbidden("not your pending task")
+	}
+
+	err = s.flowStore.WithTx(ctx, func(ctx context.Context) error {
+		if ferr := s.engine.ReturnTo(ctx, data.FlowIDOf(req.GetTaskId()), data.FlowIDOf(uid), req.GetTargetNodeId(), req.GetComment()); ferr != nil {
+			return ferr
+		}
+		return s.flowStore.AppendAuditLog(ctx, tid, uid, instanceID, nodeID, workflowlog.LogActionReturn, req.GetComment())
+	})
+	if err != nil {
+		return nil, s.mapFlowError(err)
+	}
+	return &emptypb.Empty{}, nil
+}
+
+// definitionOfInstance 经引擎 SPI 取实例对应的流程定义（含图模型）。
+func (s *WorkflowService) definitionOfInstance(ctx context.Context, instanceID int64) (*flow.Definition, error) {
+	fInst, err := s.flowStore.Instances().Get(ctx, data.FlowIDOf(instanceID))
+	if err != nil {
+		return nil, err
+	}
+	return s.flowStore.Definitions().Get(ctx, fInst.TenantID, fInst.DefinitionKey, fInst.DefinitionVersion)
+}
+
+// returnableUserTasks 反向 BFS 收集 current 的全部 userTask 祖先（不含自身）。
+func returnableUserTasks(def *flow.Definition, currentNodeID string) []*oaV1.ReturnableNode {
+	reverse := make(map[string][]string, len(def.Edges))
+	for _, e := range def.Edges {
+		reverse[e.To] = append(reverse[e.To], e.From)
+	}
+	seen := map[string]bool{currentNodeID: true}
+	queue := []string{currentNodeID}
+	var items []*oaV1.ReturnableNode
+	for len(queue) > 0 {
+		cur := queue[0]
+		queue = queue[1:]
+		for _, prev := range reverse[cur] {
+			if seen[prev] {
+				continue
+			}
+			seen[prev] = true
+			queue = append(queue, prev)
+			if n := def.Nodes[prev]; n != nil && n.Type == flow.NodeUserTask {
+				items = append(items, &oaV1.ReturnableNode{NodeId: n.ID, NodeName: n.Name})
+			}
+		}
+	}
+	return items
+}
+
+// ExportWorkflowDefinition 导出定义文件内容（JSON：code/version/nodeConfig/formSchema/remark）。
+func (s *WorkflowService) ExportWorkflowDefinition(ctx context.Context, req *oaV1.GetWorkflowDefinitionRequest) (*oaV1.ExportWorkflowDefinitionResponse, error) {
+	if _, _, ok := callerFromContext(ctx); !ok {
+		return nil, oaV1.ErrorForbidden("missing viewer context")
+	}
+
+	def, err := s.definitionRepo.Get(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	payload := map[string]any{
+		"code":       def.GetCode(),
+		"version":    def.GetVersion(),
+		"nodeConfig": def.GetNodeConfig(),
+		"formSchema": def.GetFormSchema(),
+		"remark":     def.GetRemark(),
+	}
+	b, err := json.Marshal(payload)
+	if err != nil {
+		return nil, oaV1.ErrorInternalServerError("marshal definition failed")
+	}
+	return &oaV1.ExportWorkflowDefinitionResponse{Content: string(b)}, nil
+}
+
+// ImportWorkflowDefinition 导入定义文件：校验图结构后复用创建链路落为草稿。
+// code+version 冲突由唯一索引拦截，导入方需调大版本号重试。
+func (s *WorkflowService) ImportWorkflowDefinition(ctx context.Context, req *oaV1.ImportWorkflowDefinitionRequest) (*oaV1.WorkflowDefinition, error) {
+	tid, uid, ok := callerFromContext(ctx)
+	if !ok {
+		return nil, oaV1.ErrorForbidden("missing viewer context")
+	}
+
+	var payload struct {
+		Code       string `json:"code"`
+		Version    int32  `json:"version"`
+		NodeConfig string `json:"nodeConfig"`
+		FormSchema string `json:"formSchema"`
+		Remark     string `json:"remark"`
+	}
+	if err := json.Unmarshal([]byte(req.GetContent()), &payload); err != nil ||
+		payload.Code == "" || payload.Version <= 0 || payload.NodeConfig == "" {
+		return nil, oaV1.ErrorBadRequest("invalid definition file")
+	}
+	if _, err := windjson.Parse([]byte(payload.NodeConfig)); err != nil {
+		return nil, oaV1.ErrorBadRequest("invalid definition graph: %s", err.Error())
+	}
+
+	var formSchema, remark *string
+	if payload.FormSchema != "" {
+		formSchema = trans.Ptr(payload.FormSchema)
+	}
+	if payload.Remark != "" {
+		remark = trans.Ptr(payload.Remark)
+	}
+
+	return s.CreateWorkflowDefinition(ctx, &oaV1.CreateWorkflowDefinitionRequest{
+		Data: &oaV1.WorkflowDefinition{
+			Code:             trans.Ptr(payload.Code),
+			Version:          trans.Ptr(payload.Version),
+			NodeConfig:       trans.Ptr(payload.NodeConfig),
+			FormSchema:       formSchema,
+			Remark:           remark,
+			DefinitionStatus: oaV1.WorkflowDefinition_DRAFT.Enum(),
+			TenantId:         trans.Ptr(tid),
+			CreatedBy:        trans.Ptr(uid),
+		},
+	})
 }
 
 // ===================== 审批委托 =====================

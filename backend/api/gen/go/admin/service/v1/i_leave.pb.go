@@ -28,45 +28,54 @@ var File_admin_service_v1_i_leave_proto protoreflect.FileDescriptor
 
 const file_admin_service_v1_i_leave_proto_rawDesc = "" +
 	"\n" +
-	"\x1eadmin/service/v1/i_leave.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1epagination/v1/pagination.proto\x1a\x19oa/service/v1/leave.proto2\xb9\x06\n" +
+	"\x1eadmin/service/v1/i_leave.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1epagination/v1/pagination.proto\x1a\x19oa/service/v1/leave.proto2\xdb\b\n" +
 	"\fLeaveService\x12w\n" +
-	"\x0fCreateLeaveType\x12%.oa.service.v1.CreateLeaveTypeRequest\x1a\x18.oa.service.v1.LeaveType\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/admin/v1/oa/leave/types\x12t\n" +
+	"\x0fCreateLeaveType\x12%.oa.service.v1.CreateLeaveTypeRequest\x1a\x18.oa.service.v1.LeaveType\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/admin/v1/oa/leave/types\x12|\n" +
+	"\x0fUpdateLeaveType\x12%.oa.service.v1.UpdateLeaveTypeRequest\x1a\x18.oa.service.v1.LeaveType\"(\x82\xd3\xe4\x93\x02\":\x01*\x1a\x1d/admin/v1/oa/leave/types/{id}\x12t\n" +
 	"\x0eListLeaveTypes\x12\x19.pagination.PagingRequest\x1a%.oa.service.v1.ListLeaveTypesResponse\" \x82\xd3\xe4\x93\x02\x1a\x12\x18/admin/v1/oa/leave/types\x12|\n" +
 	"\x11GrantLeaveBalance\x12'.oa.service.v1.GrantLeaveBalanceRequest\x1a\x16.google.protobuf.Empty\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/admin/v1/oa/leave/balances\x12\x8b\x01\n" +
-	"\x11ListLeaveBalances\x12'.oa.service.v1.ListLeaveBalancesRequest\x1a(.oa.service.v1.ListLeaveBalancesResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/admin/v1/oa/leave/balances\x12\x9b\x01\n" +
+	"\x11ListLeaveBalances\x12'.oa.service.v1.ListLeaveBalancesRequest\x1a(.oa.service.v1.ListLeaveBalancesResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/admin/v1/oa/leave/balances\x12\xa1\x01\n" +
+	"\x16SubmitLeaveApplication\x12,.oa.service.v1.SubmitLeaveApplicationRequest\x1a-.oa.service.v1.SubmitLeaveApplicationResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/admin/v1/oa/leave/applications\x12\x9b\x01\n" +
 	"\x15ListLeaveApplications\x12+.oa.service.v1.ListLeaveApplicationsRequest\x1a,.oa.service.v1.ListLeaveApplicationsResponse\"'\x82\xd3\xe4\x93\x02!\x12\x1f/admin/v1/oa/leave/applications\x12\x8f\x01\n" +
 	"\x13GetLeaveApplication\x12).oa.service.v1.GetLeaveApplicationRequest\x1a\x1f.oa.service.v1.LeaveApplication\",\x82\xd3\xe4\x93\x02&\x12$/admin/v1/oa/leave/applications/{id}B\xb5\x01\n" +
 	"\x14com.admin.service.v1B\vILeaveProtoP\x01Z.go-wind-oa/api/gen/go/admin/service/v1;adminpb\xa2\x02\x03ASX\xaa\x02\x10Admin.Service.V1\xca\x02\x10Admin\\Service\\V1\xe2\x02\x1cAdmin\\Service\\V1\\GPBMetadata\xea\x02\x12Admin::Service::V1b\x06proto3"
 
 var file_admin_service_v1_i_leave_proto_goTypes = []any{
-	(*v1.CreateLeaveTypeRequest)(nil),        // 0: oa.service.v1.CreateLeaveTypeRequest
-	(*v11.PagingRequest)(nil),                // 1: pagination.PagingRequest
-	(*v1.GrantLeaveBalanceRequest)(nil),      // 2: oa.service.v1.GrantLeaveBalanceRequest
-	(*v1.ListLeaveBalancesRequest)(nil),      // 3: oa.service.v1.ListLeaveBalancesRequest
-	(*v1.ListLeaveApplicationsRequest)(nil),  // 4: oa.service.v1.ListLeaveApplicationsRequest
-	(*v1.GetLeaveApplicationRequest)(nil),    // 5: oa.service.v1.GetLeaveApplicationRequest
-	(*v1.LeaveType)(nil),                     // 6: oa.service.v1.LeaveType
-	(*v1.ListLeaveTypesResponse)(nil),        // 7: oa.service.v1.ListLeaveTypesResponse
-	(*emptypb.Empty)(nil),                    // 8: google.protobuf.Empty
-	(*v1.ListLeaveBalancesResponse)(nil),     // 9: oa.service.v1.ListLeaveBalancesResponse
-	(*v1.ListLeaveApplicationsResponse)(nil), // 10: oa.service.v1.ListLeaveApplicationsResponse
-	(*v1.LeaveApplication)(nil),              // 11: oa.service.v1.LeaveApplication
+	(*v1.CreateLeaveTypeRequest)(nil),         // 0: oa.service.v1.CreateLeaveTypeRequest
+	(*v1.UpdateLeaveTypeRequest)(nil),         // 1: oa.service.v1.UpdateLeaveTypeRequest
+	(*v11.PagingRequest)(nil),                 // 2: pagination.PagingRequest
+	(*v1.GrantLeaveBalanceRequest)(nil),       // 3: oa.service.v1.GrantLeaveBalanceRequest
+	(*v1.ListLeaveBalancesRequest)(nil),       // 4: oa.service.v1.ListLeaveBalancesRequest
+	(*v1.SubmitLeaveApplicationRequest)(nil),  // 5: oa.service.v1.SubmitLeaveApplicationRequest
+	(*v1.ListLeaveApplicationsRequest)(nil),   // 6: oa.service.v1.ListLeaveApplicationsRequest
+	(*v1.GetLeaveApplicationRequest)(nil),     // 7: oa.service.v1.GetLeaveApplicationRequest
+	(*v1.LeaveType)(nil),                      // 8: oa.service.v1.LeaveType
+	(*v1.ListLeaveTypesResponse)(nil),         // 9: oa.service.v1.ListLeaveTypesResponse
+	(*emptypb.Empty)(nil),                     // 10: google.protobuf.Empty
+	(*v1.ListLeaveBalancesResponse)(nil),      // 11: oa.service.v1.ListLeaveBalancesResponse
+	(*v1.SubmitLeaveApplicationResponse)(nil), // 12: oa.service.v1.SubmitLeaveApplicationResponse
+	(*v1.ListLeaveApplicationsResponse)(nil),  // 13: oa.service.v1.ListLeaveApplicationsResponse
+	(*v1.LeaveApplication)(nil),               // 14: oa.service.v1.LeaveApplication
 }
 var file_admin_service_v1_i_leave_proto_depIdxs = []int32{
 	0,  // 0: admin.service.v1.LeaveService.CreateLeaveType:input_type -> oa.service.v1.CreateLeaveTypeRequest
-	1,  // 1: admin.service.v1.LeaveService.ListLeaveTypes:input_type -> pagination.PagingRequest
-	2,  // 2: admin.service.v1.LeaveService.GrantLeaveBalance:input_type -> oa.service.v1.GrantLeaveBalanceRequest
-	3,  // 3: admin.service.v1.LeaveService.ListLeaveBalances:input_type -> oa.service.v1.ListLeaveBalancesRequest
-	4,  // 4: admin.service.v1.LeaveService.ListLeaveApplications:input_type -> oa.service.v1.ListLeaveApplicationsRequest
-	5,  // 5: admin.service.v1.LeaveService.GetLeaveApplication:input_type -> oa.service.v1.GetLeaveApplicationRequest
-	6,  // 6: admin.service.v1.LeaveService.CreateLeaveType:output_type -> oa.service.v1.LeaveType
-	7,  // 7: admin.service.v1.LeaveService.ListLeaveTypes:output_type -> oa.service.v1.ListLeaveTypesResponse
-	8,  // 8: admin.service.v1.LeaveService.GrantLeaveBalance:output_type -> google.protobuf.Empty
-	9,  // 9: admin.service.v1.LeaveService.ListLeaveBalances:output_type -> oa.service.v1.ListLeaveBalancesResponse
-	10, // 10: admin.service.v1.LeaveService.ListLeaveApplications:output_type -> oa.service.v1.ListLeaveApplicationsResponse
-	11, // 11: admin.service.v1.LeaveService.GetLeaveApplication:output_type -> oa.service.v1.LeaveApplication
-	6,  // [6:12] is the sub-list for method output_type
-	0,  // [0:6] is the sub-list for method input_type
+	1,  // 1: admin.service.v1.LeaveService.UpdateLeaveType:input_type -> oa.service.v1.UpdateLeaveTypeRequest
+	2,  // 2: admin.service.v1.LeaveService.ListLeaveTypes:input_type -> pagination.PagingRequest
+	3,  // 3: admin.service.v1.LeaveService.GrantLeaveBalance:input_type -> oa.service.v1.GrantLeaveBalanceRequest
+	4,  // 4: admin.service.v1.LeaveService.ListLeaveBalances:input_type -> oa.service.v1.ListLeaveBalancesRequest
+	5,  // 5: admin.service.v1.LeaveService.SubmitLeaveApplication:input_type -> oa.service.v1.SubmitLeaveApplicationRequest
+	6,  // 6: admin.service.v1.LeaveService.ListLeaveApplications:input_type -> oa.service.v1.ListLeaveApplicationsRequest
+	7,  // 7: admin.service.v1.LeaveService.GetLeaveApplication:input_type -> oa.service.v1.GetLeaveApplicationRequest
+	8,  // 8: admin.service.v1.LeaveService.CreateLeaveType:output_type -> oa.service.v1.LeaveType
+	8,  // 9: admin.service.v1.LeaveService.UpdateLeaveType:output_type -> oa.service.v1.LeaveType
+	9,  // 10: admin.service.v1.LeaveService.ListLeaveTypes:output_type -> oa.service.v1.ListLeaveTypesResponse
+	10, // 11: admin.service.v1.LeaveService.GrantLeaveBalance:output_type -> google.protobuf.Empty
+	11, // 12: admin.service.v1.LeaveService.ListLeaveBalances:output_type -> oa.service.v1.ListLeaveBalancesResponse
+	12, // 13: admin.service.v1.LeaveService.SubmitLeaveApplication:output_type -> oa.service.v1.SubmitLeaveApplicationResponse
+	13, // 14: admin.service.v1.LeaveService.ListLeaveApplications:output_type -> oa.service.v1.ListLeaveApplicationsResponse
+	14, // 15: admin.service.v1.LeaveService.GetLeaveApplication:output_type -> oa.service.v1.LeaveApplication
+	8,  // [8:16] is the sub-list for method output_type
+	0,  // [0:8] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

@@ -28464,6 +28464,7 @@ type LeaveBalanceMutation struct {
 	addtotal_days    *float64
 	used_days        *float64
 	addused_days     *float64
+	carried_at       *time.Time
 	clearedFields    map[string]struct{}
 	done             bool
 	oldValue         func(context.Context) (*LeaveBalance, error)
@@ -29281,6 +29282,55 @@ func (m *LeaveBalanceMutation) ResetUsedDays() {
 	m.addused_days = nil
 }
 
+// SetCarriedAt sets the "carried_at" field.
+func (m *LeaveBalanceMutation) SetCarriedAt(t time.Time) {
+	m.carried_at = &t
+}
+
+// CarriedAt returns the value of the "carried_at" field in the mutation.
+func (m *LeaveBalanceMutation) CarriedAt() (r time.Time, exists bool) {
+	v := m.carried_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCarriedAt returns the old "carried_at" field's value of the LeaveBalance entity.
+// If the LeaveBalance object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *LeaveBalanceMutation) OldCarriedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCarriedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCarriedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCarriedAt: %w", err)
+	}
+	return oldValue.CarriedAt, nil
+}
+
+// ClearCarriedAt clears the value of the "carried_at" field.
+func (m *LeaveBalanceMutation) ClearCarriedAt() {
+	m.carried_at = nil
+	m.clearedFields[leavebalance.FieldCarriedAt] = struct{}{}
+}
+
+// CarriedAtCleared returns if the "carried_at" field was cleared in this mutation.
+func (m *LeaveBalanceMutation) CarriedAtCleared() bool {
+	_, ok := m.clearedFields[leavebalance.FieldCarriedAt]
+	return ok
+}
+
+// ResetCarriedAt resets all changes to the "carried_at" field.
+func (m *LeaveBalanceMutation) ResetCarriedAt() {
+	m.carried_at = nil
+	delete(m.clearedFields, leavebalance.FieldCarriedAt)
+}
+
 // Where appends a list predicates to the LeaveBalanceMutation builder.
 func (m *LeaveBalanceMutation) Where(ps ...predicate.LeaveBalance) {
 	m.predicates = append(m.predicates, ps...)
@@ -29315,7 +29365,7 @@ func (m *LeaveBalanceMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *LeaveBalanceMutation) Fields() []string {
-	fields := make([]string, 0, 12)
+	fields := make([]string, 0, 13)
 	if m.created_at != nil {
 		fields = append(fields, leavebalance.FieldCreatedAt)
 	}
@@ -29352,6 +29402,9 @@ func (m *LeaveBalanceMutation) Fields() []string {
 	if m.used_days != nil {
 		fields = append(fields, leavebalance.FieldUsedDays)
 	}
+	if m.carried_at != nil {
+		fields = append(fields, leavebalance.FieldCarriedAt)
+	}
 	return fields
 }
 
@@ -29384,6 +29437,8 @@ func (m *LeaveBalanceMutation) Field(name string) (ent.Value, bool) {
 		return m.TotalDays()
 	case leavebalance.FieldUsedDays:
 		return m.UsedDays()
+	case leavebalance.FieldCarriedAt:
+		return m.CarriedAt()
 	}
 	return nil, false
 }
@@ -29417,6 +29472,8 @@ func (m *LeaveBalanceMutation) OldField(ctx context.Context, name string) (ent.V
 		return m.OldTotalDays(ctx)
 	case leavebalance.FieldUsedDays:
 		return m.OldUsedDays(ctx)
+	case leavebalance.FieldCarriedAt:
+		return m.OldCarriedAt(ctx)
 	}
 	return nil, fmt.Errorf("unknown LeaveBalance field %s", name)
 }
@@ -29509,6 +29566,13 @@ func (m *LeaveBalanceMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetUsedDays(v)
+		return nil
+	case leavebalance.FieldCarriedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCarriedAt(v)
 		return nil
 	}
 	return fmt.Errorf("unknown LeaveBalance field %s", name)
@@ -29672,6 +29736,9 @@ func (m *LeaveBalanceMutation) ClearedFields() []string {
 	if m.FieldCleared(leavebalance.FieldTenantID) {
 		fields = append(fields, leavebalance.FieldTenantID)
 	}
+	if m.FieldCleared(leavebalance.FieldCarriedAt) {
+		fields = append(fields, leavebalance.FieldCarriedAt)
+	}
 	return fields
 }
 
@@ -29706,6 +29773,9 @@ func (m *LeaveBalanceMutation) ClearField(name string) error {
 		return nil
 	case leavebalance.FieldTenantID:
 		m.ClearTenantID()
+		return nil
+	case leavebalance.FieldCarriedAt:
+		m.ClearCarriedAt()
 		return nil
 	}
 	return fmt.Errorf("unknown LeaveBalance nullable field %s", name)
@@ -29750,6 +29820,9 @@ func (m *LeaveBalanceMutation) ResetField(name string) error {
 		return nil
 	case leavebalance.FieldUsedDays:
 		m.ResetUsedDays()
+		return nil
+	case leavebalance.FieldCarriedAt:
+		m.ResetCarriedAt()
 		return nil
 	}
 	return fmt.Errorf("unknown LeaveBalance field %s", name)
@@ -29806,27 +29879,29 @@ func (m *LeaveBalanceMutation) ResetEdge(name string) error {
 // LeaveTypeMutation represents an operation that mutates the LeaveType nodes in the graph.
 type LeaveTypeMutation struct {
 	config
-	op            Op
-	typ           string
-	id            *int64
-	created_at    *time.Time
-	updated_at    *time.Time
-	deleted_at    *time.Time
-	created_by    *int64
-	addcreated_by *int64
-	updated_by    *int64
-	addupdated_by *int64
-	deleted_by    *int64
-	adddeleted_by *int64
-	tenant_id     *int64
-	addtenant_id  *int64
-	remark        *string
-	code          *string
-	name          *string
-	clearedFields map[string]struct{}
-	done          bool
-	oldValue      func(context.Context) (*LeaveType, error)
-	predicates    []predicate.LeaveType
+	op                Op
+	typ               string
+	id                *int64
+	created_at        *time.Time
+	updated_at        *time.Time
+	deleted_at        *time.Time
+	created_by        *int64
+	addcreated_by     *int64
+	updated_by        *int64
+	addupdated_by     *int64
+	deleted_by        *int64
+	adddeleted_by     *int64
+	tenant_id         *int64
+	addtenant_id      *int64
+	remark            *string
+	code              *string
+	name              *string
+	carryover_days    *float64
+	addcarryover_days *float64
+	clearedFields     map[string]struct{}
+	done              bool
+	oldValue          func(context.Context) (*LeaveType, error)
+	predicates        []predicate.LeaveType
 }
 
 var _ ent.Mutation = (*LeaveTypeMutation)(nil)
@@ -30481,6 +30556,62 @@ func (m *LeaveTypeMutation) ResetName() {
 	m.name = nil
 }
 
+// SetCarryoverDays sets the "carryover_days" field.
+func (m *LeaveTypeMutation) SetCarryoverDays(f float64) {
+	m.carryover_days = &f
+	m.addcarryover_days = nil
+}
+
+// CarryoverDays returns the value of the "carryover_days" field in the mutation.
+func (m *LeaveTypeMutation) CarryoverDays() (r float64, exists bool) {
+	v := m.carryover_days
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCarryoverDays returns the old "carryover_days" field's value of the LeaveType entity.
+// If the LeaveType object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *LeaveTypeMutation) OldCarryoverDays(ctx context.Context) (v float64, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCarryoverDays is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCarryoverDays requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCarryoverDays: %w", err)
+	}
+	return oldValue.CarryoverDays, nil
+}
+
+// AddCarryoverDays adds f to the "carryover_days" field.
+func (m *LeaveTypeMutation) AddCarryoverDays(f float64) {
+	if m.addcarryover_days != nil {
+		*m.addcarryover_days += f
+	} else {
+		m.addcarryover_days = &f
+	}
+}
+
+// AddedCarryoverDays returns the value that was added to the "carryover_days" field in this mutation.
+func (m *LeaveTypeMutation) AddedCarryoverDays() (r float64, exists bool) {
+	v := m.addcarryover_days
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// ResetCarryoverDays resets all changes to the "carryover_days" field.
+func (m *LeaveTypeMutation) ResetCarryoverDays() {
+	m.carryover_days = nil
+	m.addcarryover_days = nil
+}
+
 // Where appends a list predicates to the LeaveTypeMutation builder.
 func (m *LeaveTypeMutation) Where(ps ...predicate.LeaveType) {
 	m.predicates = append(m.predicates, ps...)
@@ -30515,7 +30646,7 @@ func (m *LeaveTypeMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *LeaveTypeMutation) Fields() []string {
-	fields := make([]string, 0, 10)
+	fields := make([]string, 0, 11)
 	if m.created_at != nil {
 		fields = append(fields, leavetype.FieldCreatedAt)
 	}
@@ -30546,6 +30677,9 @@ func (m *LeaveTypeMutation) Fields() []string {
 	if m.name != nil {
 		fields = append(fields, leavetype.FieldName)
 	}
+	if m.carryover_days != nil {
+		fields = append(fields, leavetype.FieldCarryoverDays)
+	}
 	return fields
 }
 
@@ -30574,6 +30708,8 @@ func (m *LeaveTypeMutation) Field(name string) (ent.Value, bool) {
 		return m.Code()
 	case leavetype.FieldName:
 		return m.Name()
+	case leavetype.FieldCarryoverDays:
+		return m.CarryoverDays()
 	}
 	return nil, false
 }
@@ -30603,6 +30739,8 @@ func (m *LeaveTypeMutation) OldField(ctx context.Context, name string) (ent.Valu
 		return m.OldCode(ctx)
 	case leavetype.FieldName:
 		return m.OldName(ctx)
+	case leavetype.FieldCarryoverDays:
+		return m.OldCarryoverDays(ctx)
 	}
 	return nil, fmt.Errorf("unknown LeaveType field %s", name)
 }
@@ -30682,6 +30820,13 @@ func (m *LeaveTypeMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetName(v)
 		return nil
+	case leavetype.FieldCarryoverDays:
+		v, ok := value.(float64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCarryoverDays(v)
+		return nil
 	}
 	return fmt.Errorf("unknown LeaveType field %s", name)
 }
@@ -30702,6 +30847,9 @@ func (m *LeaveTypeMutation) AddedFields() []string {
 	if m.addtenant_id != nil {
 		fields = append(fields, leavetype.FieldTenantID)
 	}
+	if m.addcarryover_days != nil {
+		fields = append(fields, leavetype.FieldCarryoverDays)
+	}
 	return fields
 }
 
@@ -30718,6 +30866,8 @@ func (m *LeaveTypeMutation) AddedField(name string) (ent.Value, bool) {
 		return m.AddedDeletedBy()
 	case leavetype.FieldTenantID:
 		return m.AddedTenantID()
+	case leavetype.FieldCarryoverDays:
+		return m.AddedCarryoverDays()
 	}
 	return nil, false
 }
@@ -30754,6 +30904,13 @@ func (m *LeaveTypeMutation) AddField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.AddTenantID(v)
+		return nil
+	case leavetype.FieldCarryoverDays:
+		v, ok := value.(float64)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.AddCarryoverDays(v)
 		return nil
 	}
 	return fmt.Errorf("unknown LeaveType numeric field %s", name)
@@ -30862,6 +31019,9 @@ func (m *LeaveTypeMutation) ResetField(name string) error {
 		return nil
 	case leavetype.FieldName:
 		m.ResetName()
+		return nil
+	case leavetype.FieldCarryoverDays:
+		m.ResetCarryoverDays()
 		return nil
 	}
 	return fmt.Errorf("unknown LeaveType field %s", name)

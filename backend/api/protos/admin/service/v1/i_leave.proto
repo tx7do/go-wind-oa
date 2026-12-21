@@ -19,6 +19,14 @@ service LeaveService {
     };
   }
 
+  // 更新请假类型（名称/结转策略）
+  rpc UpdateLeaveType(oa.service.v1.UpdateLeaveTypeRequest) returns (oa.service.v1.LeaveType) {
+    option (google.api.http) = {
+      put: "/admin/v1/oa/leave/types/{id}"
+      body: "*"
+    };
+  }
+
   // 查询请假类型列表
   rpc ListLeaveTypes(pagination.PagingRequest) returns (oa.service.v1.ListLeaveTypesResponse) {
     option (google.api.http) = {
@@ -38,6 +46,14 @@ service LeaveService {
   rpc ListLeaveBalances(oa.service.v1.ListLeaveBalancesRequest) returns (oa.service.v1.ListLeaveBalancesResponse) {
     option (google.api.http) = {
       get: "/admin/v1/oa/leave/balances"
+    };
+  }
+
+  // 提交请假申请（网页端发起）
+  rpc SubmitLeaveApplication(oa.service.v1.SubmitLeaveApplicationRequest) returns (oa.service.v1.SubmitLeaveApplicationResponse) {
+    option (google.api.http) = {
+      post: "/admin/v1/oa/leave/applications"
+      body: "*"
     };
   }
 

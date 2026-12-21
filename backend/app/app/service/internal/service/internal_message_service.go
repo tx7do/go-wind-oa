@@ -4,7 +4,9 @@ import (
 	"context"
 
 	"github.com/go-kratos/kratos/v2/log"
+	"github.com/tx7do/go-utils/id"
 	"github.com/tx7do/kratos-bootstrap/bootstrap"
+	"github.com/tx7do/kratos-transport/transport/sse"
 
 	appV1 "go-wind-oa/api/gen/go/app/service/v1"
 	internalMessageV1 "go-wind-oa/api/gen/go/internal_message/service/v1"
@@ -18,6 +20,8 @@ type InternalMessageService struct {
 	log *log.Helper
 
 	internalMessageServiceClient internalMessageV1.InternalMessageServiceClient
+
+	publisher InternalMessagePublisher
 }
 
 func NewInternalMessageService(
@@ -29,6 +33,29 @@ func NewInternalMessageService(
 		log:                          l,
 		internalMessageServiceClient: internalMessageServiceClient,
 	}
+}
+
+// InternalMessagePublisher 与 admin 边端同形的 SSE 推送接口（kratos sse server 实现）。
+type InternalMessagePublisher interface {
+	Publish(ctx context.Context, streamId sse.StreamID, event *sse.Event)
+}
+
+// RegisterInternalMessagePublisher 由 SSE server 装配时注入发布器。
+func (s *InternalMessageService) RegisterInternalMessagePublisher(p InternalMessagePublisher) {
+	s.publisher = p
+}
+
+// PublishSSE 向指定 SSE 流投递通知事件（notifybus 订阅者回调：core 落库后
+// 经 Redis 总线广播，这里转发给在线 App 会话）。
+func (s *InternalMessageService) PublishSSE(ctx context.Context, streamId string, data []byte) {
+	if s.publisher == nil {
+		return
+	}
+	s.publisher.Publish(ctx, sse.StreamID(streamId), &sse.Event{
+		ID:    []byte(id.NewGUIDv7(false)),
+		Data:  data,
+		Event: []byte("notification"),
+	})
 }
 
 func (s *InternalMessageService) ListMyMessages(ctx context.Context, req *internalMessageV1.ListMyMessagesRequest) (*internalMessageV1.ListInternalMessageResponse, error) {

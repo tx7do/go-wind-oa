@@ -30,6 +30,10 @@ func NewBusinessTripService(
 	}
 }
 
+func (s *BusinessTripService) SubmitBusinessTripApplication(ctx context.Context, req *oaV1.SubmitBusinessTripApplicationRequest) (*oaV1.SubmitBusinessTripApplicationResponse, error) {
+	return s.businessTripServiceClient.SubmitBusinessTripApplication(ctx, req)
+}
+
 func (s *BusinessTripService) ListBusinessTripApplications(ctx context.Context, req *oaV1.ListBusinessTripApplicationsRequest) (*oaV1.ListBusinessTripApplicationsResponse, error) {
 	return s.businessTripServiceClient.ListBusinessTripApplications(ctx, req)
 }

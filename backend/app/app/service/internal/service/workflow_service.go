@@ -72,6 +72,30 @@ func (s *WorkflowService) GetTask(ctx context.Context, req *oaV1.GetTaskRequest)
 	return resp, nil
 }
 
+func (s *WorkflowService) RemindTask(ctx context.Context, req *oaV1.RemindTaskRequest) (*emptypb.Empty, error) {
+	resp, err := s.workflowServiceClient.RemindTask(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (s *WorkflowService) ReturnTask(ctx context.Context, req *oaV1.ReturnTaskRequest) (*emptypb.Empty, error) {
+	resp, err := s.workflowServiceClient.ReturnTask(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (s *WorkflowService) ListReturnableNodes(ctx context.Context, req *oaV1.ListReturnableNodesRequest) (*oaV1.ListReturnableNodesResponse, error) {
+	resp, err := s.workflowServiceClient.ListReturnableNodes(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
 func (s *WorkflowService) GetApplyForm(ctx context.Context, req *oaV1.GetApplyFormRequest) (*oaV1.GetApplyFormResponse, error) {
 	resp, err := s.workflowServiceClient.GetApplyForm(ctx, req)
 	if err != nil {

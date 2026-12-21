@@ -9,6 +9,14 @@ import "oa/service/v1/seal_application.proto";
 // OA 用印申请管理服务（admin 边端）
 service SealApplicationService {
   // 查询用印申请列表
+  // 提交用印申请（网页端发起）
+  rpc SubmitSealApplication(oa.service.v1.SubmitSealApplicationRequest) returns (oa.service.v1.SubmitSealApplicationResponse) {
+    option (google.api.http) = {
+      post: "/admin/v1/oa/seal-applications"
+      body: "*"
+    };
+  }
+
   rpc ListSealApplications(oa.service.v1.ListSealApplicationsRequest) returns (oa.service.v1.ListSealApplicationsResponse) {
     option (google.api.http) = {
       get: "/admin/v1/oa/seal-applications"

@@ -32,6 +32,8 @@ const (
 	FieldCode = "code"
 	// FieldName holds the string denoting the name field in the database.
 	FieldName = "name"
+	// FieldCarryoverDays holds the string denoting the carryover_days field in the database.
+	FieldCarryoverDays = "carryover_days"
 	// Table holds the table name of the leavetype in the database.
 	Table = "oa_leave_type"
 )
@@ -49,6 +51,7 @@ var Columns = []string{
 	FieldRemark,
 	FieldCode,
 	FieldName,
+	FieldCarryoverDays,
 }
 
 // ValidColumn reports if the column name is valid (part of the table columns).
@@ -75,6 +78,8 @@ var (
 	CodeValidator func(string) error
 	// NameValidator is a validator for the "name" field. It is called by the builders before save.
 	NameValidator func(string) error
+	// DefaultCarryoverDays holds the default value on creation for the "carryover_days" field.
+	DefaultCarryoverDays float64
 	// IDValidator is a validator for the "id" field. It is called by the builders before save.
 	IDValidator func(int64) error
 )
@@ -135,4 +140,9 @@ func ByCode(opts ...sql.OrderTermOption) OrderOption {
 // ByName orders the results by the name field.
 func ByName(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldName, opts...).ToFunc()
+}
+
+// ByCarryoverDays orders the results by the carryover_days field.
+func ByCarryoverDays(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldCarryoverDays, opts...).ToFunc()
 }

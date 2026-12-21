@@ -41,7 +41,9 @@ type LeaveBalance struct {
 	// 总额度（天）
 	TotalDays float64 `json:"total_days,omitempty"`
 	// 已用（天）
-	UsedDays     float64 `json:"used_days,omitempty"`
+	UsedDays float64 `json:"used_days,omitempty"`
+	// 结转执行时间（幂等戳，空=未结转）
+	CarriedAt    *time.Time `json:"carried_at,omitempty"`
 	selectValues sql.SelectValues
 }
 
@@ -54,7 +56,7 @@ func (*LeaveBalance) scanValues(columns []string) ([]any, error) {
 			values[i] = new(sql.NullFloat64)
 		case leavebalance.FieldID, leavebalance.FieldCreatedBy, leavebalance.FieldUpdatedBy, leavebalance.FieldDeletedBy, leavebalance.FieldTenantID, leavebalance.FieldUserID, leavebalance.FieldLeaveTypeID, leavebalance.FieldYear:
 			values[i] = new(sql.NullInt64)
-		case leavebalance.FieldCreatedAt, leavebalance.FieldUpdatedAt, leavebalance.FieldDeletedAt:
+		case leavebalance.FieldCreatedAt, leavebalance.FieldUpdatedAt, leavebalance.FieldDeletedAt, leavebalance.FieldCarriedAt:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -156,6 +158,13 @@ func (_m *LeaveBalance) assignValues(columns []string, values []any) error {
 			} else if value.Valid {
 				_m.UsedDays = value.Float64
 			}
+		case leavebalance.FieldCarriedAt:
+			if value, ok := values[i].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field carried_at", values[i])
+			} else if value.Valid {
+				_m.CarriedAt = new(time.Time)
+				*_m.CarriedAt = value.Time
+			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
 		}
@@ -241,6 +250,11 @@ func (_m *LeaveBalance) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("used_days=")
 	builder.WriteString(fmt.Sprintf("%v", _m.UsedDays))
+	builder.WriteString(", ")
+	if v := _m.CarriedAt; v != nil {
+		builder.WriteString("carried_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
 	builder.WriteByte(')')
 	return builder.String()
 }

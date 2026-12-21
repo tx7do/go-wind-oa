@@ -22,12 +22,14 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	LeaveService_CreateLeaveType_FullMethodName       = "/admin.service.v1.LeaveService/CreateLeaveType"
-	LeaveService_ListLeaveTypes_FullMethodName        = "/admin.service.v1.LeaveService/ListLeaveTypes"
-	LeaveService_GrantLeaveBalance_FullMethodName     = "/admin.service.v1.LeaveService/GrantLeaveBalance"
-	LeaveService_ListLeaveBalances_FullMethodName     = "/admin.service.v1.LeaveService/ListLeaveBalances"
-	LeaveService_ListLeaveApplications_FullMethodName = "/admin.service.v1.LeaveService/ListLeaveApplications"
-	LeaveService_GetLeaveApplication_FullMethodName   = "/admin.service.v1.LeaveService/GetLeaveApplication"
+	LeaveService_CreateLeaveType_FullMethodName        = "/admin.service.v1.LeaveService/CreateLeaveType"
+	LeaveService_UpdateLeaveType_FullMethodName        = "/admin.service.v1.LeaveService/UpdateLeaveType"
+	LeaveService_ListLeaveTypes_FullMethodName         = "/admin.service.v1.LeaveService/ListLeaveTypes"
+	LeaveService_GrantLeaveBalance_FullMethodName      = "/admin.service.v1.LeaveService/GrantLeaveBalance"
+	LeaveService_ListLeaveBalances_FullMethodName      = "/admin.service.v1.LeaveService/ListLeaveBalances"
+	LeaveService_SubmitLeaveApplication_FullMethodName = "/admin.service.v1.LeaveService/SubmitLeaveApplication"
+	LeaveService_ListLeaveApplications_FullMethodName  = "/admin.service.v1.LeaveService/ListLeaveApplications"
+	LeaveService_GetLeaveApplication_FullMethodName    = "/admin.service.v1.LeaveService/GetLeaveApplication"
 )
 
 // LeaveServiceClient is the client API for LeaveService service.
@@ -38,12 +40,16 @@ const (
 type LeaveServiceClient interface {
 	// 创建请假类型
 	CreateLeaveType(ctx context.Context, in *v1.CreateLeaveTypeRequest, opts ...grpc.CallOption) (*v1.LeaveType, error)
+	// 更新请假类型（名称/结转策略）
+	UpdateLeaveType(ctx context.Context, in *v1.UpdateLeaveTypeRequest, opts ...grpc.CallOption) (*v1.LeaveType, error)
 	// 查询请假类型列表
 	ListLeaveTypes(ctx context.Context, in *v11.PagingRequest, opts ...grpc.CallOption) (*v1.ListLeaveTypesResponse, error)
 	// 授予/调整用户假期额度
 	GrantLeaveBalance(ctx context.Context, in *v1.GrantLeaveBalanceRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// 查询假期额度
 	ListLeaveBalances(ctx context.Context, in *v1.ListLeaveBalancesRequest, opts ...grpc.CallOption) (*v1.ListLeaveBalancesResponse, error)
+	// 提交请假申请（网页端发起）
+	SubmitLeaveApplication(ctx context.Context, in *v1.SubmitLeaveApplicationRequest, opts ...grpc.CallOption) (*v1.SubmitLeaveApplicationResponse, error)
 	// 查询请假申请列表
 	ListLeaveApplications(ctx context.Context, in *v1.ListLeaveApplicationsRequest, opts ...grpc.CallOption) (*v1.ListLeaveApplicationsResponse, error)
 	// 查询请假申请详情
@@ -62,6 +68,16 @@ func (c *leaveServiceClient) CreateLeaveType(ctx context.Context, in *v1.CreateL
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.LeaveType)
 	err := c.cc.Invoke(ctx, LeaveService_CreateLeaveType_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *leaveServiceClient) UpdateLeaveType(ctx context.Context, in *v1.UpdateLeaveTypeRequest, opts ...grpc.CallOption) (*v1.LeaveType, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.LeaveType)
+	err := c.cc.Invoke(ctx, LeaveService_UpdateLeaveType_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -98,6 +114,16 @@ func (c *leaveServiceClient) ListLeaveBalances(ctx context.Context, in *v1.ListL
 	return out, nil
 }
 
+func (c *leaveServiceClient) SubmitLeaveApplication(ctx context.Context, in *v1.SubmitLeaveApplicationRequest, opts ...grpc.CallOption) (*v1.SubmitLeaveApplicationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.SubmitLeaveApplicationResponse)
+	err := c.cc.Invoke(ctx, LeaveService_SubmitLeaveApplication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *leaveServiceClient) ListLeaveApplications(ctx context.Context, in *v1.ListLeaveApplicationsRequest, opts ...grpc.CallOption) (*v1.ListLeaveApplicationsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.ListLeaveApplicationsResponse)
@@ -126,12 +152,16 @@ func (c *leaveServiceClient) GetLeaveApplication(ctx context.Context, in *v1.Get
 type LeaveServiceServer interface {
 	// 创建请假类型
 	CreateLeaveType(context.Context, *v1.CreateLeaveTypeRequest) (*v1.LeaveType, error)
+	// 更新请假类型（名称/结转策略）
+	UpdateLeaveType(context.Context, *v1.UpdateLeaveTypeRequest) (*v1.LeaveType, error)
 	// 查询请假类型列表
 	ListLeaveTypes(context.Context, *v11.PagingRequest) (*v1.ListLeaveTypesResponse, error)
 	// 授予/调整用户假期额度
 	GrantLeaveBalance(context.Context, *v1.GrantLeaveBalanceRequest) (*emptypb.Empty, error)
 	// 查询假期额度
 	ListLeaveBalances(context.Context, *v1.ListLeaveBalancesRequest) (*v1.ListLeaveBalancesResponse, error)
+	// 提交请假申请（网页端发起）
+	SubmitLeaveApplication(context.Context, *v1.SubmitLeaveApplicationRequest) (*v1.SubmitLeaveApplicationResponse, error)
 	// 查询请假申请列表
 	ListLeaveApplications(context.Context, *v1.ListLeaveApplicationsRequest) (*v1.ListLeaveApplicationsResponse, error)
 	// 查询请假申请详情
@@ -149,6 +179,9 @@ type UnimplementedLeaveServiceServer struct{}
 func (UnimplementedLeaveServiceServer) CreateLeaveType(context.Context, *v1.CreateLeaveTypeRequest) (*v1.LeaveType, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateLeaveType not implemented")
 }
+func (UnimplementedLeaveServiceServer) UpdateLeaveType(context.Context, *v1.UpdateLeaveTypeRequest) (*v1.LeaveType, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateLeaveType not implemented")
+}
 func (UnimplementedLeaveServiceServer) ListLeaveTypes(context.Context, *v11.PagingRequest) (*v1.ListLeaveTypesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListLeaveTypes not implemented")
 }
@@ -157,6 +190,9 @@ func (UnimplementedLeaveServiceServer) GrantLeaveBalance(context.Context, *v1.Gr
 }
 func (UnimplementedLeaveServiceServer) ListLeaveBalances(context.Context, *v1.ListLeaveBalancesRequest) (*v1.ListLeaveBalancesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListLeaveBalances not implemented")
+}
+func (UnimplementedLeaveServiceServer) SubmitLeaveApplication(context.Context, *v1.SubmitLeaveApplicationRequest) (*v1.SubmitLeaveApplicationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitLeaveApplication not implemented")
 }
 func (UnimplementedLeaveServiceServer) ListLeaveApplications(context.Context, *v1.ListLeaveApplicationsRequest) (*v1.ListLeaveApplicationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListLeaveApplications not implemented")
@@ -199,6 +235,24 @@ func _LeaveService_CreateLeaveType_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(LeaveServiceServer).CreateLeaveType(ctx, req.(*v1.CreateLeaveTypeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LeaveService_UpdateLeaveType_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.UpdateLeaveTypeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LeaveServiceServer).UpdateLeaveType(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LeaveService_UpdateLeaveType_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LeaveServiceServer).UpdateLeaveType(ctx, req.(*v1.UpdateLeaveTypeRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -257,6 +311,24 @@ func _LeaveService_ListLeaveBalances_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _LeaveService_SubmitLeaveApplication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.SubmitLeaveApplicationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LeaveServiceServer).SubmitLeaveApplication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LeaveService_SubmitLeaveApplication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LeaveServiceServer).SubmitLeaveApplication(ctx, req.(*v1.SubmitLeaveApplicationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _LeaveService_ListLeaveApplications_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(v1.ListLeaveApplicationsRequest)
 	if err := dec(in); err != nil {
@@ -305,6 +377,10 @@ var LeaveService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _LeaveService_CreateLeaveType_Handler,
 		},
 		{
+			MethodName: "UpdateLeaveType",
+			Handler:    _LeaveService_UpdateLeaveType_Handler,
+		},
+		{
 			MethodName: "ListLeaveTypes",
 			Handler:    _LeaveService_ListLeaveTypes_Handler,
 		},
@@ -315,6 +391,10 @@ var LeaveService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListLeaveBalances",
 			Handler:    _LeaveService_ListLeaveBalances_Handler,
+		},
+		{
+			MethodName: "SubmitLeaveApplication",
+			Handler:    _LeaveService_SubmitLeaveApplication_Handler,
 		},
 		{
 			MethodName: "ListLeaveApplications",

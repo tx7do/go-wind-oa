@@ -255,6 +255,26 @@ func (_u *LeaveBalanceUpdate) AddUsedDays(v float64) *LeaveBalanceUpdate {
 	return _u
 }
 
+// SetCarriedAt sets the "carried_at" field.
+func (_u *LeaveBalanceUpdate) SetCarriedAt(v time.Time) *LeaveBalanceUpdate {
+	_u.mutation.SetCarriedAt(v)
+	return _u
+}
+
+// SetNillableCarriedAt sets the "carried_at" field if the given value is not nil.
+func (_u *LeaveBalanceUpdate) SetNillableCarriedAt(v *time.Time) *LeaveBalanceUpdate {
+	if v != nil {
+		_u.SetCarriedAt(*v)
+	}
+	return _u
+}
+
+// ClearCarriedAt clears the value of the "carried_at" field.
+func (_u *LeaveBalanceUpdate) ClearCarriedAt() *LeaveBalanceUpdate {
+	_u.mutation.ClearCarriedAt()
+	return _u
+}
+
 // Mutation returns the LeaveBalanceMutation object of the builder.
 func (_u *LeaveBalanceUpdate) Mutation() *LeaveBalanceMutation {
 	return _u.mutation
@@ -376,6 +396,12 @@ func (_u *LeaveBalanceUpdate) sqlSave(ctx context.Context) (_node int, err error
 	}
 	if value, ok := _u.mutation.AddedUsedDays(); ok {
 		_spec.AddField(leavebalance.FieldUsedDays, field.TypeFloat64, value)
+	}
+	if value, ok := _u.mutation.CarriedAt(); ok {
+		_spec.SetField(leavebalance.FieldCarriedAt, field.TypeTime, value)
+	}
+	if _u.mutation.CarriedAtCleared() {
+		_spec.ClearField(leavebalance.FieldCarriedAt, field.TypeTime)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
@@ -625,6 +651,26 @@ func (_u *LeaveBalanceUpdateOne) AddUsedDays(v float64) *LeaveBalanceUpdateOne {
 	return _u
 }
 
+// SetCarriedAt sets the "carried_at" field.
+func (_u *LeaveBalanceUpdateOne) SetCarriedAt(v time.Time) *LeaveBalanceUpdateOne {
+	_u.mutation.SetCarriedAt(v)
+	return _u
+}
+
+// SetNillableCarriedAt sets the "carried_at" field if the given value is not nil.
+func (_u *LeaveBalanceUpdateOne) SetNillableCarriedAt(v *time.Time) *LeaveBalanceUpdateOne {
+	if v != nil {
+		_u.SetCarriedAt(*v)
+	}
+	return _u
+}
+
+// ClearCarriedAt clears the value of the "carried_at" field.
+func (_u *LeaveBalanceUpdateOne) ClearCarriedAt() *LeaveBalanceUpdateOne {
+	_u.mutation.ClearCarriedAt()
+	return _u
+}
+
 // Mutation returns the LeaveBalanceMutation object of the builder.
 func (_u *LeaveBalanceUpdateOne) Mutation() *LeaveBalanceMutation {
 	return _u.mutation
@@ -776,6 +822,12 @@ func (_u *LeaveBalanceUpdateOne) sqlSave(ctx context.Context) (_node *LeaveBalan
 	}
 	if value, ok := _u.mutation.AddedUsedDays(); ok {
 		_spec.AddField(leavebalance.FieldUsedDays, field.TypeFloat64, value)
+	}
+	if value, ok := _u.mutation.CarriedAt(); ok {
+		_spec.SetField(leavebalance.FieldCarriedAt, field.TypeTime, value)
+	}
+	if _u.mutation.CarriedAtCleared() {
+		_spec.ClearField(leavebalance.FieldCarriedAt, field.TypeTime)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &LeaveBalance{config: _u.config}

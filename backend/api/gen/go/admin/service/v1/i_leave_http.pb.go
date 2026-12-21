@@ -28,6 +28,8 @@ const OperationLeaveServiceGrantLeaveBalance = "/admin.service.v1.LeaveService/G
 const OperationLeaveServiceListLeaveApplications = "/admin.service.v1.LeaveService/ListLeaveApplications"
 const OperationLeaveServiceListLeaveBalances = "/admin.service.v1.LeaveService/ListLeaveBalances"
 const OperationLeaveServiceListLeaveTypes = "/admin.service.v1.LeaveService/ListLeaveTypes"
+const OperationLeaveServiceSubmitLeaveApplication = "/admin.service.v1.LeaveService/SubmitLeaveApplication"
+const OperationLeaveServiceUpdateLeaveType = "/admin.service.v1.LeaveService/UpdateLeaveType"
 
 type LeaveServiceHTTPServer interface {
 	// CreateLeaveType 创建请假类型
@@ -42,14 +44,20 @@ type LeaveServiceHTTPServer interface {
 	ListLeaveBalances(context.Context, *v1.ListLeaveBalancesRequest) (*v1.ListLeaveBalancesResponse, error)
 	// ListLeaveTypes 查询请假类型列表
 	ListLeaveTypes(context.Context, *v11.PagingRequest) (*v1.ListLeaveTypesResponse, error)
+	// SubmitLeaveApplication 提交请假申请（网页端发起）
+	SubmitLeaveApplication(context.Context, *v1.SubmitLeaveApplicationRequest) (*v1.SubmitLeaveApplicationResponse, error)
+	// UpdateLeaveType 更新请假类型（名称/结转策略）
+	UpdateLeaveType(context.Context, *v1.UpdateLeaveTypeRequest) (*v1.LeaveType, error)
 }
 
 func RegisterLeaveServiceHTTPServer(s *http.Server, srv LeaveServiceHTTPServer) {
 	r := s.Route("/")
 	r.POST("/admin/v1/oa/leave/types", _LeaveService_CreateLeaveType0_HTTP_Handler(srv))
+	r.PUT("/admin/v1/oa/leave/types/{id}", _LeaveService_UpdateLeaveType0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/leave/types", _LeaveService_ListLeaveTypes0_HTTP_Handler(srv))
 	r.POST("/admin/v1/oa/leave/balances", _LeaveService_GrantLeaveBalance0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/leave/balances", _LeaveService_ListLeaveBalances0_HTTP_Handler(srv))
+	r.POST("/admin/v1/oa/leave/applications", _LeaveService_SubmitLeaveApplication0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/leave/applications", _LeaveService_ListLeaveApplications0_HTTP_Handler(srv))
 	r.GET("/admin/v1/oa/leave/applications/{id}", _LeaveService_GetLeaveApplication0_HTTP_Handler(srv))
 }
@@ -66,6 +74,31 @@ func _LeaveService_CreateLeaveType0_HTTP_Handler(srv LeaveServiceHTTPServer) fun
 		http.SetOperation(ctx, OperationLeaveServiceCreateLeaveType)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.CreateLeaveType(ctx, req.(*v1.CreateLeaveTypeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.LeaveType)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _LeaveService_UpdateLeaveType0_HTTP_Handler(srv LeaveServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.UpdateLeaveTypeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationLeaveServiceUpdateLeaveType)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UpdateLeaveType(ctx, req.(*v1.UpdateLeaveTypeRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -136,6 +169,28 @@ func _LeaveService_ListLeaveBalances0_HTTP_Handler(srv LeaveServiceHTTPServer) f
 	}
 }
 
+func _LeaveService_SubmitLeaveApplication0_HTTP_Handler(srv LeaveServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.SubmitLeaveApplicationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationLeaveServiceSubmitLeaveApplication)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitLeaveApplication(ctx, req.(*v1.SubmitLeaveApplicationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.SubmitLeaveApplicationResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _LeaveService_ListLeaveApplications0_HTTP_Handler(srv LeaveServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in v1.ListLeaveApplicationsRequest
@@ -190,6 +245,10 @@ type LeaveServiceHTTPClient interface {
 	ListLeaveBalances(ctx context.Context, req *v1.ListLeaveBalancesRequest, opts ...http.CallOption) (rsp *v1.ListLeaveBalancesResponse, err error)
 	// ListLeaveTypes 查询请假类型列表
 	ListLeaveTypes(ctx context.Context, req *v11.PagingRequest, opts ...http.CallOption) (rsp *v1.ListLeaveTypesResponse, err error)
+	// SubmitLeaveApplication 提交请假申请（网页端发起）
+	SubmitLeaveApplication(ctx context.Context, req *v1.SubmitLeaveApplicationRequest, opts ...http.CallOption) (rsp *v1.SubmitLeaveApplicationResponse, err error)
+	// UpdateLeaveType 更新请假类型（名称/结转策略）
+	UpdateLeaveType(ctx context.Context, req *v1.UpdateLeaveTypeRequest, opts ...http.CallOption) (rsp *v1.LeaveType, err error)
 }
 
 type LeaveServiceHTTPClientImpl struct {
@@ -278,6 +337,34 @@ func (c *LeaveServiceHTTPClientImpl) ListLeaveTypes(ctx context.Context, in *v11
 	opts = append(opts, http.Operation(OperationLeaveServiceListLeaveTypes))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitLeaveApplication 提交请假申请（网页端发起）
+func (c *LeaveServiceHTTPClientImpl) SubmitLeaveApplication(ctx context.Context, in *v1.SubmitLeaveApplicationRequest, opts ...http.CallOption) (*v1.SubmitLeaveApplicationResponse, error) {
+	var out v1.SubmitLeaveApplicationResponse
+	pattern := "/admin/v1/oa/leave/applications"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationLeaveServiceSubmitLeaveApplication))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateLeaveType 更新请假类型（名称/结转策略）
+func (c *LeaveServiceHTTPClientImpl) UpdateLeaveType(ctx context.Context, in *v1.UpdateLeaveTypeRequest, opts ...http.CallOption) (*v1.LeaveType, error) {
+	var out v1.LeaveType
+	pattern := "/admin/v1/oa/leave/types/{id}"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationLeaveServiceUpdateLeaveType))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "PUT", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

@@ -26,25 +26,30 @@ var File_admin_service_v1_i_expense_proto protoreflect.FileDescriptor
 
 const file_admin_service_v1_i_expense_proto_rawDesc = "" +
 	"\n" +
-	" admin/service/v1/i_expense.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1boa/service/v1/expense.proto2\xd0\x02\n" +
-	"\x0eExpenseService\x12\xa3\x01\n" +
+	" admin/service/v1/i_expense.proto\x12\x10admin.service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1boa/service/v1/expense.proto2\xfc\x03\n" +
+	"\x0eExpenseService\x12\xa9\x01\n" +
+	"\x18SubmitExpenseApplication\x12..oa.service.v1.SubmitExpenseApplicationRequest\x1a/.oa.service.v1.SubmitExpenseApplicationResponse\",\x82\xd3\xe4\x93\x02&:\x01*\"!/admin/v1/oa/expense/applications\x12\xa3\x01\n" +
 	"\x17ListExpenseApplications\x12-.oa.service.v1.ListExpenseApplicationsRequest\x1a..oa.service.v1.ListExpenseApplicationsResponse\")\x82\xd3\xe4\x93\x02#\x12!/admin/v1/oa/expense/applications\x12\x97\x01\n" +
 	"\x15GetExpenseApplication\x12+.oa.service.v1.GetExpenseApplicationRequest\x1a!.oa.service.v1.ExpenseApplication\".\x82\xd3\xe4\x93\x02(\x12&/admin/v1/oa/expense/applications/{id}B\xb7\x01\n" +
 	"\x14com.admin.service.v1B\rIExpenseProtoP\x01Z.go-wind-oa/api/gen/go/admin/service/v1;adminpb\xa2\x02\x03ASX\xaa\x02\x10Admin.Service.V1\xca\x02\x10Admin\\Service\\V1\xe2\x02\x1cAdmin\\Service\\V1\\GPBMetadata\xea\x02\x12Admin::Service::V1b\x06proto3"
 
 var file_admin_service_v1_i_expense_proto_goTypes = []any{
-	(*v1.ListExpenseApplicationsRequest)(nil),  // 0: oa.service.v1.ListExpenseApplicationsRequest
-	(*v1.GetExpenseApplicationRequest)(nil),    // 1: oa.service.v1.GetExpenseApplicationRequest
-	(*v1.ListExpenseApplicationsResponse)(nil), // 2: oa.service.v1.ListExpenseApplicationsResponse
-	(*v1.ExpenseApplication)(nil),              // 3: oa.service.v1.ExpenseApplication
+	(*v1.SubmitExpenseApplicationRequest)(nil),  // 0: oa.service.v1.SubmitExpenseApplicationRequest
+	(*v1.ListExpenseApplicationsRequest)(nil),   // 1: oa.service.v1.ListExpenseApplicationsRequest
+	(*v1.GetExpenseApplicationRequest)(nil),     // 2: oa.service.v1.GetExpenseApplicationRequest
+	(*v1.SubmitExpenseApplicationResponse)(nil), // 3: oa.service.v1.SubmitExpenseApplicationResponse
+	(*v1.ListExpenseApplicationsResponse)(nil),  // 4: oa.service.v1.ListExpenseApplicationsResponse
+	(*v1.ExpenseApplication)(nil),               // 5: oa.service.v1.ExpenseApplication
 }
 var file_admin_service_v1_i_expense_proto_depIdxs = []int32{
-	0, // 0: admin.service.v1.ExpenseService.ListExpenseApplications:input_type -> oa.service.v1.ListExpenseApplicationsRequest
-	1, // 1: admin.service.v1.ExpenseService.GetExpenseApplication:input_type -> oa.service.v1.GetExpenseApplicationRequest
-	2, // 2: admin.service.v1.ExpenseService.ListExpenseApplications:output_type -> oa.service.v1.ListExpenseApplicationsResponse
-	3, // 3: admin.service.v1.ExpenseService.GetExpenseApplication:output_type -> oa.service.v1.ExpenseApplication
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	0, // 0: admin.service.v1.ExpenseService.SubmitExpenseApplication:input_type -> oa.service.v1.SubmitExpenseApplicationRequest
+	1, // 1: admin.service.v1.ExpenseService.ListExpenseApplications:input_type -> oa.service.v1.ListExpenseApplicationsRequest
+	2, // 2: admin.service.v1.ExpenseService.GetExpenseApplication:input_type -> oa.service.v1.GetExpenseApplicationRequest
+	3, // 3: admin.service.v1.ExpenseService.SubmitExpenseApplication:output_type -> oa.service.v1.SubmitExpenseApplicationResponse
+	4, // 4: admin.service.v1.ExpenseService.ListExpenseApplications:output_type -> oa.service.v1.ListExpenseApplicationsResponse
+	5, // 5: admin.service.v1.ExpenseService.GetExpenseApplication:output_type -> oa.service.v1.ExpenseApplication
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

@@ -22,6 +22,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	LeaveService_CreateLeaveType_FullMethodName        = "/oa.service.v1.LeaveService/CreateLeaveType"
+	LeaveService_UpdateLeaveType_FullMethodName        = "/oa.service.v1.LeaveService/UpdateLeaveType"
 	LeaveService_ListLeaveTypes_FullMethodName         = "/oa.service.v1.LeaveService/ListLeaveTypes"
 	LeaveService_GrantLeaveBalance_FullMethodName      = "/oa.service.v1.LeaveService/GrantLeaveBalance"
 	LeaveService_ListLeaveBalances_FullMethodName      = "/oa.service.v1.LeaveService/ListLeaveBalances"
@@ -38,6 +39,8 @@ const (
 type LeaveServiceClient interface {
 	// 创建请假类型（admin）
 	CreateLeaveType(ctx context.Context, in *CreateLeaveTypeRequest, opts ...grpc.CallOption) (*LeaveType, error)
+	// 更新请假类型（名称/结转策略）
+	UpdateLeaveType(ctx context.Context, in *UpdateLeaveTypeRequest, opts ...grpc.CallOption) (*LeaveType, error)
 	// 查询请假类型列表
 	ListLeaveTypes(ctx context.Context, in *v1.PagingRequest, opts ...grpc.CallOption) (*ListLeaveTypesResponse, error)
 	// 授予/调整用户假期额度（admin，存在则覆盖 total_days）
@@ -64,6 +67,16 @@ func (c *leaveServiceClient) CreateLeaveType(ctx context.Context, in *CreateLeav
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(LeaveType)
 	err := c.cc.Invoke(ctx, LeaveService_CreateLeaveType_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *leaveServiceClient) UpdateLeaveType(ctx context.Context, in *UpdateLeaveTypeRequest, opts ...grpc.CallOption) (*LeaveType, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LeaveType)
+	err := c.cc.Invoke(ctx, LeaveService_UpdateLeaveType_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -138,6 +151,8 @@ func (c *leaveServiceClient) GetLeaveApplication(ctx context.Context, in *GetLea
 type LeaveServiceServer interface {
 	// 创建请假类型（admin）
 	CreateLeaveType(context.Context, *CreateLeaveTypeRequest) (*LeaveType, error)
+	// 更新请假类型（名称/结转策略）
+	UpdateLeaveType(context.Context, *UpdateLeaveTypeRequest) (*LeaveType, error)
 	// 查询请假类型列表
 	ListLeaveTypes(context.Context, *v1.PagingRequest) (*ListLeaveTypesResponse, error)
 	// 授予/调整用户假期额度（admin，存在则覆盖 total_days）
@@ -162,6 +177,9 @@ type UnimplementedLeaveServiceServer struct{}
 
 func (UnimplementedLeaveServiceServer) CreateLeaveType(context.Context, *CreateLeaveTypeRequest) (*LeaveType, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateLeaveType not implemented")
+}
+func (UnimplementedLeaveServiceServer) UpdateLeaveType(context.Context, *UpdateLeaveTypeRequest) (*LeaveType, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateLeaveType not implemented")
 }
 func (UnimplementedLeaveServiceServer) ListLeaveTypes(context.Context, *v1.PagingRequest) (*ListLeaveTypesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListLeaveTypes not implemented")
@@ -216,6 +234,24 @@ func _LeaveService_CreateLeaveType_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(LeaveServiceServer).CreateLeaveType(ctx, req.(*CreateLeaveTypeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LeaveService_UpdateLeaveType_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateLeaveTypeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LeaveServiceServer).UpdateLeaveType(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LeaveService_UpdateLeaveType_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LeaveServiceServer).UpdateLeaveType(ctx, req.(*UpdateLeaveTypeRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -338,6 +374,10 @@ var LeaveService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateLeaveType",
 			Handler:    _LeaveService_CreateLeaveType_Handler,
+		},
+		{
+			MethodName: "UpdateLeaveType",
+			Handler:    _LeaveService_UpdateLeaveType_Handler,
 		},
 		{
 			MethodName: "ListLeaveTypes",

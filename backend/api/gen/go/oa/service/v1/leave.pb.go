@@ -129,10 +129,11 @@ func (LeaveApplication_LeaveStatus) EnumDescriptor() ([]byte, []int) {
 // 请假类型（年假/病假/事假等，租户内 code 唯一）
 type LeaveType struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *int64                 `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`                              // 类型ID
-	Code          *string                `protobuf:"bytes,2,opt,name=code,proto3,oneof" json:"code,omitempty"`                           // 类型代码
-	Name          *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`                           // 类型名称
-	TenantId      *int64                 `protobuf:"varint,40,opt,name=tenant_id,json=tenantId,proto3,oneof" json:"tenant_id,omitempty"` // 租户ID
+	Id            *int64                 `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`                                             // 类型ID
+	Code          *string                `protobuf:"bytes,2,opt,name=code,proto3,oneof" json:"code,omitempty"`                                          // 类型代码
+	Name          *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`                                          // 类型名称
+	CarryoverDays *float64               `protobuf:"fixed64,4,opt,name=carryover_days,json=carryoverDays,proto3,oneof" json:"carryover_days,omitempty"` // 跨年结转天数上限
+	TenantId      *int64                 `protobuf:"varint,40,opt,name=tenant_id,json=tenantId,proto3,oneof" json:"tenant_id,omitempty"`                // 租户ID
 	CreatedBy     *int64                 `protobuf:"varint,100,opt,name=created_by,json=createdBy,proto3,oneof" json:"created_by,omitempty"`
 	UpdatedBy     *int64                 `protobuf:"varint,101,opt,name=updated_by,json=updatedBy,proto3,oneof" json:"updated_by,omitempty"`
 	DeletedBy     *int64                 `protobuf:"varint,102,opt,name=deleted_by,json=deletedBy,proto3,oneof" json:"deleted_by,omitempty"`
@@ -192,6 +193,13 @@ func (x *LeaveType) GetName() string {
 		return *x.Name
 	}
 	return ""
+}
+
+func (x *LeaveType) GetCarryoverDays() float64 {
+	if x != nil && x.CarryoverDays != nil {
+		return *x.CarryoverDays
+	}
+	return 0
 }
 
 func (x *LeaveType) GetTenantId() int64 {
@@ -671,6 +679,59 @@ func (x *CreateLeaveTypeRequest) GetData() *LeaveType {
 	return nil
 }
 
+// 更新请假类型 - 请求
+type UpdateLeaveTypeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"` // 类型ID
+	Data          *LeaveType             `protobuf:"bytes,2,opt,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateLeaveTypeRequest) Reset() {
+	*x = UpdateLeaveTypeRequest{}
+	mi := &file_oa_service_v1_leave_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateLeaveTypeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateLeaveTypeRequest) ProtoMessage() {}
+
+func (x *UpdateLeaveTypeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oa_service_v1_leave_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateLeaveTypeRequest.ProtoReflect.Descriptor instead.
+func (*UpdateLeaveTypeRequest) Descriptor() ([]byte, []int) {
+	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *UpdateLeaveTypeRequest) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *UpdateLeaveTypeRequest) GetData() *LeaveType {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
 // 授予额度 - 请求
 type GrantLeaveBalanceRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -684,7 +745,7 @@ type GrantLeaveBalanceRequest struct {
 
 func (x *GrantLeaveBalanceRequest) Reset() {
 	*x = GrantLeaveBalanceRequest{}
-	mi := &file_oa_service_v1_leave_proto_msgTypes[5]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -696,7 +757,7 @@ func (x *GrantLeaveBalanceRequest) String() string {
 func (*GrantLeaveBalanceRequest) ProtoMessage() {}
 
 func (x *GrantLeaveBalanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_leave_proto_msgTypes[5]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -709,7 +770,7 @@ func (x *GrantLeaveBalanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GrantLeaveBalanceRequest.ProtoReflect.Descriptor instead.
 func (*GrantLeaveBalanceRequest) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{5}
+	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GrantLeaveBalanceRequest) GetUserId() int64 {
@@ -753,7 +814,7 @@ type ListLeaveBalancesRequest struct {
 
 func (x *ListLeaveBalancesRequest) Reset() {
 	*x = ListLeaveBalancesRequest{}
-	mi := &file_oa_service_v1_leave_proto_msgTypes[6]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -765,7 +826,7 @@ func (x *ListLeaveBalancesRequest) String() string {
 func (*ListLeaveBalancesRequest) ProtoMessage() {}
 
 func (x *ListLeaveBalancesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_leave_proto_msgTypes[6]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -778,7 +839,7 @@ func (x *ListLeaveBalancesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLeaveBalancesRequest.ProtoReflect.Descriptor instead.
 func (*ListLeaveBalancesRequest) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{6}
+	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ListLeaveBalancesRequest) GetUserId() int64 {
@@ -820,7 +881,7 @@ type ListLeaveBalancesResponse struct {
 
 func (x *ListLeaveBalancesResponse) Reset() {
 	*x = ListLeaveBalancesResponse{}
-	mi := &file_oa_service_v1_leave_proto_msgTypes[7]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -832,7 +893,7 @@ func (x *ListLeaveBalancesResponse) String() string {
 func (*ListLeaveBalancesResponse) ProtoMessage() {}
 
 func (x *ListLeaveBalancesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_leave_proto_msgTypes[7]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -845,7 +906,7 @@ func (x *ListLeaveBalancesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLeaveBalancesResponse.ProtoReflect.Descriptor instead.
 func (*ListLeaveBalancesResponse) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{7}
+	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ListLeaveBalancesResponse) GetItems() []*LeaveBalance {
@@ -877,7 +938,7 @@ type SubmitLeaveApplicationRequest struct {
 
 func (x *SubmitLeaveApplicationRequest) Reset() {
 	*x = SubmitLeaveApplicationRequest{}
-	mi := &file_oa_service_v1_leave_proto_msgTypes[8]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -889,7 +950,7 @@ func (x *SubmitLeaveApplicationRequest) String() string {
 func (*SubmitLeaveApplicationRequest) ProtoMessage() {}
 
 func (x *SubmitLeaveApplicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_leave_proto_msgTypes[8]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -902,7 +963,7 @@ func (x *SubmitLeaveApplicationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitLeaveApplicationRequest.ProtoReflect.Descriptor instead.
 func (*SubmitLeaveApplicationRequest) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{8}
+	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *SubmitLeaveApplicationRequest) GetLeaveTypeId() int64 {
@@ -958,7 +1019,7 @@ type SubmitLeaveApplicationResponse struct {
 
 func (x *SubmitLeaveApplicationResponse) Reset() {
 	*x = SubmitLeaveApplicationResponse{}
-	mi := &file_oa_service_v1_leave_proto_msgTypes[9]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -970,7 +1031,7 @@ func (x *SubmitLeaveApplicationResponse) String() string {
 func (*SubmitLeaveApplicationResponse) ProtoMessage() {}
 
 func (x *SubmitLeaveApplicationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_leave_proto_msgTypes[9]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -983,7 +1044,7 @@ func (x *SubmitLeaveApplicationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitLeaveApplicationResponse.ProtoReflect.Descriptor instead.
 func (*SubmitLeaveApplicationResponse) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{9}
+	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *SubmitLeaveApplicationResponse) GetId() int64 {
@@ -1013,7 +1074,7 @@ type ListLeaveApplicationsRequest struct {
 
 func (x *ListLeaveApplicationsRequest) Reset() {
 	*x = ListLeaveApplicationsRequest{}
-	mi := &file_oa_service_v1_leave_proto_msgTypes[10]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1025,7 +1086,7 @@ func (x *ListLeaveApplicationsRequest) String() string {
 func (*ListLeaveApplicationsRequest) ProtoMessage() {}
 
 func (x *ListLeaveApplicationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_leave_proto_msgTypes[10]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1038,7 +1099,7 @@ func (x *ListLeaveApplicationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLeaveApplicationsRequest.ProtoReflect.Descriptor instead.
 func (*ListLeaveApplicationsRequest) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{10}
+	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListLeaveApplicationsRequest) GetUserId() int64 {
@@ -1080,7 +1141,7 @@ type ListLeaveApplicationsResponse struct {
 
 func (x *ListLeaveApplicationsResponse) Reset() {
 	*x = ListLeaveApplicationsResponse{}
-	mi := &file_oa_service_v1_leave_proto_msgTypes[11]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1092,7 +1153,7 @@ func (x *ListLeaveApplicationsResponse) String() string {
 func (*ListLeaveApplicationsResponse) ProtoMessage() {}
 
 func (x *ListLeaveApplicationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_leave_proto_msgTypes[11]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1105,7 +1166,7 @@ func (x *ListLeaveApplicationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLeaveApplicationsResponse.ProtoReflect.Descriptor instead.
 func (*ListLeaveApplicationsResponse) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{11}
+	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ListLeaveApplicationsResponse) GetItems() []*LeaveApplication {
@@ -1132,7 +1193,7 @@ type GetLeaveApplicationRequest struct {
 
 func (x *GetLeaveApplicationRequest) Reset() {
 	*x = GetLeaveApplicationRequest{}
-	mi := &file_oa_service_v1_leave_proto_msgTypes[12]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1144,7 +1205,7 @@ func (x *GetLeaveApplicationRequest) String() string {
 func (*GetLeaveApplicationRequest) ProtoMessage() {}
 
 func (x *GetLeaveApplicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oa_service_v1_leave_proto_msgTypes[12]
+	mi := &file_oa_service_v1_leave_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1157,7 +1218,7 @@ func (x *GetLeaveApplicationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLeaveApplicationRequest.ProtoReflect.Descriptor instead.
 func (*GetLeaveApplicationRequest) Descriptor() ([]byte, []int) {
-	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{12}
+	return file_oa_service_v1_leave_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetLeaveApplicationRequest) GetId() int64 {
@@ -1171,27 +1232,30 @@ var File_oa_service_v1_leave_proto protoreflect.FileDescriptor
 
 const file_oa_service_v1_leave_proto_rawDesc = "" +
 	"\n" +
-	"\x19oa/service/v1/leave.proto\x12\roa.service.v1\x1a$gnostic/openapi/v3/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1epagination/v1/pagination.proto\"\xce\x06\n" +
+	"\x19oa/service/v1/leave.proto\x12\roa.service.v1\x1a$gnostic/openapi/v3/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1epagination/v1/pagination.proto\"\xca\a\n" +
 	"\tLeaveType\x12&\n" +
 	"\x02id\x18\x01 \x01(\x03B\x11\xe0A\x01\xbaG\v\x92\x02\b类型IDH\x00R\x02id\x88\x01\x01\x12I\n" +
 	"\x04code\x18\x02 \x01(\tB0\xbaG-\x92\x02*类型代码（如 ANNUAL/SICK/PERSONAL）H\x01R\x04code\x88\x01\x01\x12I\n" +
-	"\x04name\x18\x03 \x01(\tB0\xbaG-\x92\x02*类型名称（如 年假/病假/事假）H\x02R\x04name\x88\x01\x01\x12L\n" +
-	"\ttenant_id\x18( \x01(\x03B*\xbaG'\x92\x02$租户ID，0代表系统全局角色H\x03R\btenantId\x88\x01\x01\x12;\n" +
+	"\x04name\x18\x03 \x01(\tB0\xbaG-\x92\x02*类型名称（如 年假/病假/事假）H\x02R\x04name\x88\x01\x01\x12g\n" +
+	"\x0ecarryover_days\x18\x04 \x01(\x01B;\xbaG8\x92\x025跨年结转天数上限（0=年底清零不结转）H\x03R\rcarryoverDays\x88\x01\x01\x12L\n" +
+	"\ttenant_id\x18( \x01(\x03B*\xbaG'\x92\x02$租户ID，0代表系统全局角色H\x04R\btenantId\x88\x01\x01\x12;\n" +
 	"\n" +
-	"created_by\x18d \x01(\x03B\x17\xbaG\x14\x92\x02\x11创建者用户IDH\x04R\tcreatedBy\x88\x01\x01\x12;\n" +
+	"created_by\x18d \x01(\x03B\x17\xbaG\x14\x92\x02\x11创建者用户IDH\x05R\tcreatedBy\x88\x01\x01\x12;\n" +
 	"\n" +
-	"updated_by\x18e \x01(\x03B\x17\xbaG\x14\x92\x02\x11更新者用户IDH\x05R\tupdatedBy\x88\x01\x01\x12;\n" +
+	"updated_by\x18e \x01(\x03B\x17\xbaG\x14\x92\x02\x11更新者用户IDH\x06R\tupdatedBy\x88\x01\x01\x12;\n" +
 	"\n" +
-	"deleted_by\x18f \x01(\x03B\x17\xbaG\x14\x92\x02\x11删除者用户IDH\x06R\tdeletedBy\x88\x01\x01\x12S\n" +
+	"deleted_by\x18f \x01(\x03B\x17\xbaG\x14\x92\x02\x11删除者用户IDH\aR\tdeletedBy\x88\x01\x01\x12S\n" +
 	"\n" +
-	"created_at\x18\xc8\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x12\xbaG\x0f\x92\x02\f创建时间H\aR\tcreatedAt\x88\x01\x01\x12S\n" +
+	"created_at\x18\xc8\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x12\xbaG\x0f\x92\x02\f创建时间H\bR\tcreatedAt\x88\x01\x01\x12S\n" +
 	"\n" +
-	"updated_at\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x12\xbaG\x0f\x92\x02\f更新时间H\bR\tupdatedAt\x88\x01\x01\x12S\n" +
+	"updated_at\x18\xc9\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x12\xbaG\x0f\x92\x02\f更新时间H\tR\tupdatedAt\x88\x01\x01\x12S\n" +
 	"\n" +
-	"deleted_at\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x12\xbaG\x0f\x92\x02\f删除时间H\tR\tdeletedAt\x88\x01\x01B\x05\n" +
+	"deleted_at\x18\xca\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x12\xbaG\x0f\x92\x02\f删除时间H\n" +
+	"R\tdeletedAt\x88\x01\x01B\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\a\n" +
-	"\x05_nameB\f\n" +
+	"\x05_nameB\x11\n" +
+	"\x0f_carryover_daysB\f\n" +
 	"\n" +
 	"_tenant_idB\r\n" +
 	"\v_created_byB\r\n" +
@@ -1298,7 +1362,10 @@ const file_oa_service_v1_leave_proto_rawDesc = "" +
 	"\x05items\x18\x01 \x03(\v2\x18.oa.service.v1.LeaveTypeR\x05items\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x03R\x05total\"F\n" +
 	"\x16CreateLeaveTypeRequest\x12,\n" +
-	"\x04data\x18\x01 \x01(\v2\x18.oa.service.v1.LeaveTypeR\x04data\"\xd8\x01\n" +
+	"\x04data\x18\x01 \x01(\v2\x18.oa.service.v1.LeaveTypeR\x04data\"f\n" +
+	"\x16UpdateLeaveTypeRequest\x12\x1e\n" +
+	"\x02id\x18\x01 \x01(\x03B\x0e\xbaG\v\x92\x02\b类型IDR\x02id\x12,\n" +
+	"\x04data\x18\x02 \x01(\v2\x18.oa.service.v1.LeaveTypeR\x04data\"\xd8\x01\n" +
 	"\x18GrantLeaveBalanceRequest\x12'\n" +
 	"\auser_id\x18\x01 \x01(\x03B\x0e\xbaG\v\x92\x02\b用户IDR\x06userId\x128\n" +
 	"\rleave_type_id\x18\x02 \x01(\x03B\x14\xbaG\x11\x92\x02\x0e请假类型IDR\vleaveTypeId\x12 \n" +
@@ -1347,9 +1414,10 @@ const file_oa_service_v1_leave_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\x03B\x11\xbaG\x0e\x92\x02\v申请单IDR\x02id*\x1b\n" +
 	"\tHalfOfDay\x12\x06\n" +
 	"\x02AM\x10\x00\x12\x06\n" +
-	"\x02PM\x10\x012\xd0\x05\n" +
+	"\x02PM\x10\x012\xa6\x06\n" +
 	"\fLeaveService\x12T\n" +
 	"\x0fCreateLeaveType\x12%.oa.service.v1.CreateLeaveTypeRequest\x1a\x18.oa.service.v1.LeaveType\"\x00\x12T\n" +
+	"\x0fUpdateLeaveType\x12%.oa.service.v1.UpdateLeaveTypeRequest\x1a\x18.oa.service.v1.LeaveType\"\x00\x12T\n" +
 	"\x0eListLeaveTypes\x12\x19.pagination.PagingRequest\x1a%.oa.service.v1.ListLeaveTypesResponse\"\x00\x12V\n" +
 	"\x11GrantLeaveBalance\x12'.oa.service.v1.GrantLeaveBalanceRequest\x1a\x16.google.protobuf.Empty\"\x00\x12h\n" +
 	"\x11ListLeaveBalances\x12'.oa.service.v1.ListLeaveBalancesRequest\x1a(.oa.service.v1.ListLeaveBalancesResponse\"\x00\x12w\n" +
@@ -1372,7 +1440,7 @@ func file_oa_service_v1_leave_proto_rawDescGZIP() []byte {
 }
 
 var file_oa_service_v1_leave_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_oa_service_v1_leave_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_oa_service_v1_leave_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_oa_service_v1_leave_proto_goTypes = []any{
 	(HalfOfDay)(0),                         // 0: oa.service.v1.HalfOfDay
 	(LeaveApplication_LeaveStatus)(0),      // 1: oa.service.v1.LeaveApplication.LeaveStatus
@@ -1381,61 +1449,65 @@ var file_oa_service_v1_leave_proto_goTypes = []any{
 	(*LeaveApplication)(nil),               // 4: oa.service.v1.LeaveApplication
 	(*ListLeaveTypesResponse)(nil),         // 5: oa.service.v1.ListLeaveTypesResponse
 	(*CreateLeaveTypeRequest)(nil),         // 6: oa.service.v1.CreateLeaveTypeRequest
-	(*GrantLeaveBalanceRequest)(nil),       // 7: oa.service.v1.GrantLeaveBalanceRequest
-	(*ListLeaveBalancesRequest)(nil),       // 8: oa.service.v1.ListLeaveBalancesRequest
-	(*ListLeaveBalancesResponse)(nil),      // 9: oa.service.v1.ListLeaveBalancesResponse
-	(*SubmitLeaveApplicationRequest)(nil),  // 10: oa.service.v1.SubmitLeaveApplicationRequest
-	(*SubmitLeaveApplicationResponse)(nil), // 11: oa.service.v1.SubmitLeaveApplicationResponse
-	(*ListLeaveApplicationsRequest)(nil),   // 12: oa.service.v1.ListLeaveApplicationsRequest
-	(*ListLeaveApplicationsResponse)(nil),  // 13: oa.service.v1.ListLeaveApplicationsResponse
-	(*GetLeaveApplicationRequest)(nil),     // 14: oa.service.v1.GetLeaveApplicationRequest
-	(*timestamppb.Timestamp)(nil),          // 15: google.protobuf.Timestamp
-	(*v1.PagingRequest)(nil),               // 16: pagination.PagingRequest
-	(*emptypb.Empty)(nil),                  // 17: google.protobuf.Empty
+	(*UpdateLeaveTypeRequest)(nil),         // 7: oa.service.v1.UpdateLeaveTypeRequest
+	(*GrantLeaveBalanceRequest)(nil),       // 8: oa.service.v1.GrantLeaveBalanceRequest
+	(*ListLeaveBalancesRequest)(nil),       // 9: oa.service.v1.ListLeaveBalancesRequest
+	(*ListLeaveBalancesResponse)(nil),      // 10: oa.service.v1.ListLeaveBalancesResponse
+	(*SubmitLeaveApplicationRequest)(nil),  // 11: oa.service.v1.SubmitLeaveApplicationRequest
+	(*SubmitLeaveApplicationResponse)(nil), // 12: oa.service.v1.SubmitLeaveApplicationResponse
+	(*ListLeaveApplicationsRequest)(nil),   // 13: oa.service.v1.ListLeaveApplicationsRequest
+	(*ListLeaveApplicationsResponse)(nil),  // 14: oa.service.v1.ListLeaveApplicationsResponse
+	(*GetLeaveApplicationRequest)(nil),     // 15: oa.service.v1.GetLeaveApplicationRequest
+	(*timestamppb.Timestamp)(nil),          // 16: google.protobuf.Timestamp
+	(*v1.PagingRequest)(nil),               // 17: pagination.PagingRequest
+	(*emptypb.Empty)(nil),                  // 18: google.protobuf.Empty
 }
 var file_oa_service_v1_leave_proto_depIdxs = []int32{
-	15, // 0: oa.service.v1.LeaveType.created_at:type_name -> google.protobuf.Timestamp
-	15, // 1: oa.service.v1.LeaveType.updated_at:type_name -> google.protobuf.Timestamp
-	15, // 2: oa.service.v1.LeaveType.deleted_at:type_name -> google.protobuf.Timestamp
-	15, // 3: oa.service.v1.LeaveBalance.created_at:type_name -> google.protobuf.Timestamp
-	15, // 4: oa.service.v1.LeaveBalance.updated_at:type_name -> google.protobuf.Timestamp
-	15, // 5: oa.service.v1.LeaveBalance.deleted_at:type_name -> google.protobuf.Timestamp
-	15, // 6: oa.service.v1.LeaveApplication.start_date:type_name -> google.protobuf.Timestamp
-	15, // 7: oa.service.v1.LeaveApplication.end_date:type_name -> google.protobuf.Timestamp
+	16, // 0: oa.service.v1.LeaveType.created_at:type_name -> google.protobuf.Timestamp
+	16, // 1: oa.service.v1.LeaveType.updated_at:type_name -> google.protobuf.Timestamp
+	16, // 2: oa.service.v1.LeaveType.deleted_at:type_name -> google.protobuf.Timestamp
+	16, // 3: oa.service.v1.LeaveBalance.created_at:type_name -> google.protobuf.Timestamp
+	16, // 4: oa.service.v1.LeaveBalance.updated_at:type_name -> google.protobuf.Timestamp
+	16, // 5: oa.service.v1.LeaveBalance.deleted_at:type_name -> google.protobuf.Timestamp
+	16, // 6: oa.service.v1.LeaveApplication.start_date:type_name -> google.protobuf.Timestamp
+	16, // 7: oa.service.v1.LeaveApplication.end_date:type_name -> google.protobuf.Timestamp
 	0,  // 8: oa.service.v1.LeaveApplication.start_half:type_name -> oa.service.v1.HalfOfDay
 	0,  // 9: oa.service.v1.LeaveApplication.end_half:type_name -> oa.service.v1.HalfOfDay
 	1,  // 10: oa.service.v1.LeaveApplication.leave_status:type_name -> oa.service.v1.LeaveApplication.LeaveStatus
-	15, // 11: oa.service.v1.LeaveApplication.created_at:type_name -> google.protobuf.Timestamp
-	15, // 12: oa.service.v1.LeaveApplication.updated_at:type_name -> google.protobuf.Timestamp
-	15, // 13: oa.service.v1.LeaveApplication.deleted_at:type_name -> google.protobuf.Timestamp
+	16, // 11: oa.service.v1.LeaveApplication.created_at:type_name -> google.protobuf.Timestamp
+	16, // 12: oa.service.v1.LeaveApplication.updated_at:type_name -> google.protobuf.Timestamp
+	16, // 13: oa.service.v1.LeaveApplication.deleted_at:type_name -> google.protobuf.Timestamp
 	2,  // 14: oa.service.v1.ListLeaveTypesResponse.items:type_name -> oa.service.v1.LeaveType
 	2,  // 15: oa.service.v1.CreateLeaveTypeRequest.data:type_name -> oa.service.v1.LeaveType
-	3,  // 16: oa.service.v1.ListLeaveBalancesResponse.items:type_name -> oa.service.v1.LeaveBalance
-	15, // 17: oa.service.v1.SubmitLeaveApplicationRequest.start_date:type_name -> google.protobuf.Timestamp
-	15, // 18: oa.service.v1.SubmitLeaveApplicationRequest.end_date:type_name -> google.protobuf.Timestamp
-	0,  // 19: oa.service.v1.SubmitLeaveApplicationRequest.start_half:type_name -> oa.service.v1.HalfOfDay
-	0,  // 20: oa.service.v1.SubmitLeaveApplicationRequest.end_half:type_name -> oa.service.v1.HalfOfDay
-	1,  // 21: oa.service.v1.ListLeaveApplicationsRequest.status:type_name -> oa.service.v1.LeaveApplication.LeaveStatus
-	4,  // 22: oa.service.v1.ListLeaveApplicationsResponse.items:type_name -> oa.service.v1.LeaveApplication
-	6,  // 23: oa.service.v1.LeaveService.CreateLeaveType:input_type -> oa.service.v1.CreateLeaveTypeRequest
-	16, // 24: oa.service.v1.LeaveService.ListLeaveTypes:input_type -> pagination.PagingRequest
-	7,  // 25: oa.service.v1.LeaveService.GrantLeaveBalance:input_type -> oa.service.v1.GrantLeaveBalanceRequest
-	8,  // 26: oa.service.v1.LeaveService.ListLeaveBalances:input_type -> oa.service.v1.ListLeaveBalancesRequest
-	10, // 27: oa.service.v1.LeaveService.SubmitLeaveApplication:input_type -> oa.service.v1.SubmitLeaveApplicationRequest
-	12, // 28: oa.service.v1.LeaveService.ListLeaveApplications:input_type -> oa.service.v1.ListLeaveApplicationsRequest
-	14, // 29: oa.service.v1.LeaveService.GetLeaveApplication:input_type -> oa.service.v1.GetLeaveApplicationRequest
-	2,  // 30: oa.service.v1.LeaveService.CreateLeaveType:output_type -> oa.service.v1.LeaveType
-	5,  // 31: oa.service.v1.LeaveService.ListLeaveTypes:output_type -> oa.service.v1.ListLeaveTypesResponse
-	17, // 32: oa.service.v1.LeaveService.GrantLeaveBalance:output_type -> google.protobuf.Empty
-	9,  // 33: oa.service.v1.LeaveService.ListLeaveBalances:output_type -> oa.service.v1.ListLeaveBalancesResponse
-	11, // 34: oa.service.v1.LeaveService.SubmitLeaveApplication:output_type -> oa.service.v1.SubmitLeaveApplicationResponse
-	13, // 35: oa.service.v1.LeaveService.ListLeaveApplications:output_type -> oa.service.v1.ListLeaveApplicationsResponse
-	4,  // 36: oa.service.v1.LeaveService.GetLeaveApplication:output_type -> oa.service.v1.LeaveApplication
-	30, // [30:37] is the sub-list for method output_type
-	23, // [23:30] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	2,  // 16: oa.service.v1.UpdateLeaveTypeRequest.data:type_name -> oa.service.v1.LeaveType
+	3,  // 17: oa.service.v1.ListLeaveBalancesResponse.items:type_name -> oa.service.v1.LeaveBalance
+	16, // 18: oa.service.v1.SubmitLeaveApplicationRequest.start_date:type_name -> google.protobuf.Timestamp
+	16, // 19: oa.service.v1.SubmitLeaveApplicationRequest.end_date:type_name -> google.protobuf.Timestamp
+	0,  // 20: oa.service.v1.SubmitLeaveApplicationRequest.start_half:type_name -> oa.service.v1.HalfOfDay
+	0,  // 21: oa.service.v1.SubmitLeaveApplicationRequest.end_half:type_name -> oa.service.v1.HalfOfDay
+	1,  // 22: oa.service.v1.ListLeaveApplicationsRequest.status:type_name -> oa.service.v1.LeaveApplication.LeaveStatus
+	4,  // 23: oa.service.v1.ListLeaveApplicationsResponse.items:type_name -> oa.service.v1.LeaveApplication
+	6,  // 24: oa.service.v1.LeaveService.CreateLeaveType:input_type -> oa.service.v1.CreateLeaveTypeRequest
+	7,  // 25: oa.service.v1.LeaveService.UpdateLeaveType:input_type -> oa.service.v1.UpdateLeaveTypeRequest
+	17, // 26: oa.service.v1.LeaveService.ListLeaveTypes:input_type -> pagination.PagingRequest
+	8,  // 27: oa.service.v1.LeaveService.GrantLeaveBalance:input_type -> oa.service.v1.GrantLeaveBalanceRequest
+	9,  // 28: oa.service.v1.LeaveService.ListLeaveBalances:input_type -> oa.service.v1.ListLeaveBalancesRequest
+	11, // 29: oa.service.v1.LeaveService.SubmitLeaveApplication:input_type -> oa.service.v1.SubmitLeaveApplicationRequest
+	13, // 30: oa.service.v1.LeaveService.ListLeaveApplications:input_type -> oa.service.v1.ListLeaveApplicationsRequest
+	15, // 31: oa.service.v1.LeaveService.GetLeaveApplication:input_type -> oa.service.v1.GetLeaveApplicationRequest
+	2,  // 32: oa.service.v1.LeaveService.CreateLeaveType:output_type -> oa.service.v1.LeaveType
+	2,  // 33: oa.service.v1.LeaveService.UpdateLeaveType:output_type -> oa.service.v1.LeaveType
+	5,  // 34: oa.service.v1.LeaveService.ListLeaveTypes:output_type -> oa.service.v1.ListLeaveTypesResponse
+	18, // 35: oa.service.v1.LeaveService.GrantLeaveBalance:output_type -> google.protobuf.Empty
+	10, // 36: oa.service.v1.LeaveService.ListLeaveBalances:output_type -> oa.service.v1.ListLeaveBalancesResponse
+	12, // 37: oa.service.v1.LeaveService.SubmitLeaveApplication:output_type -> oa.service.v1.SubmitLeaveApplicationResponse
+	14, // 38: oa.service.v1.LeaveService.ListLeaveApplications:output_type -> oa.service.v1.ListLeaveApplicationsResponse
+	4,  // 39: oa.service.v1.LeaveService.GetLeaveApplication:output_type -> oa.service.v1.LeaveApplication
+	32, // [32:40] is the sub-list for method output_type
+	24, // [24:32] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_oa_service_v1_leave_proto_init() }
@@ -1446,16 +1518,16 @@ func file_oa_service_v1_leave_proto_init() {
 	file_oa_service_v1_leave_proto_msgTypes[0].OneofWrappers = []any{}
 	file_oa_service_v1_leave_proto_msgTypes[1].OneofWrappers = []any{}
 	file_oa_service_v1_leave_proto_msgTypes[2].OneofWrappers = []any{}
-	file_oa_service_v1_leave_proto_msgTypes[6].OneofWrappers = []any{}
-	file_oa_service_v1_leave_proto_msgTypes[8].OneofWrappers = []any{}
-	file_oa_service_v1_leave_proto_msgTypes[10].OneofWrappers = []any{}
+	file_oa_service_v1_leave_proto_msgTypes[7].OneofWrappers = []any{}
+	file_oa_service_v1_leave_proto_msgTypes[9].OneofWrappers = []any{}
+	file_oa_service_v1_leave_proto_msgTypes[11].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_oa_service_v1_leave_proto_rawDesc), len(file_oa_service_v1_leave_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   13,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -9,6 +9,14 @@ import "oa/service/v1/overtime.proto";
 // OA 加班申请管理服务（admin 边端）
 service OvertimeService {
   // 查询加班申请列表
+  // 提交加班申请（网页端发起）
+  rpc SubmitOvertimeApplication(oa.service.v1.SubmitOvertimeApplicationRequest) returns (oa.service.v1.SubmitOvertimeApplicationResponse) {
+    option (google.api.http) = {
+      post: "/admin/v1/oa/overtime/applications"
+      body: "*"
+    };
+  }
+
   rpc ListOvertimeApplications(oa.service.v1.ListOvertimeApplicationsRequest) returns (oa.service.v1.ListOvertimeApplicationsResponse) {
     option (google.api.http) = {
       get: "/admin/v1/oa/overtime/applications"
