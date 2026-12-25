@@ -135,6 +135,10 @@ func (s *ExpenseService) SubmitExpenseApplication(ctx context.Context, req *oaV1
 		return nil, err
 	}
 	if err := s.appRepo.SetInstanceID(ctx, tid, appID, resp.GetInstanceId()); err != nil {
+		if _, wErr := s.workflowService.WithdrawApply(ctx, &oaV1.WithdrawApplyRequest{InstanceId: resp.GetInstanceId()}); wErr != nil {
+			s.log.Errorf("compensate withdraw orphan expense instance %d failed: %s", resp.GetInstanceId(), wErr.Error())
+		}
+		_ = s.appRepo.UpdateStatus(ctx, tid, appID, oaV1.ExpenseApplication_REJECTED)
 		return nil, err
 	}
 	return &oaV1.SubmitExpenseApplicationResponse{Id: appID, InstanceId: resp.GetInstanceId()}, nil

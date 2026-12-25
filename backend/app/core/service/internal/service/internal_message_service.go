@@ -226,9 +226,14 @@ func (s *InternalMessageService) SendMessage(ctx context.Context, req *internalM
 		return nil, internalMessageV1.ErrorBadRequest("invalid request")
 	}
 
-	// 发送者身份必须从 viewer context 推导，忽略客户端传入的 send_user_id，防止越权伪造
+	// 发送者身份必须从 viewer context 推导，忽略客户端传入的 send_user_id，防止越权伪造；
+	// 系统上下文（如超时催办/升级定时任务）允许以 senderUserID=0 发送系统通知。
 	senderUserID, hasUser := viewerUserIDFromContext(ctx)
-	if !hasUser {
+	isSystem := false
+	if vc, exist := viewer.FromContext(ctx); exist && vc != nil && vc.IsSystemContext() {
+		isSystem = true
+	}
+	if !hasUser && !isSystem {
 		return nil, internalMessageV1.ErrorBadRequest("sender identity is required")
 	}
 

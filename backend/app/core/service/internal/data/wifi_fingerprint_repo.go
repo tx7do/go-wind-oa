@@ -71,15 +71,19 @@ func (r *WifiFingerprintRepo) Upsert(ctx context.Context, tid, uid int64, id int
 		}
 		return nil
 	}
-	if _, err := r.entClient.Client().WifiFingerprint.Update().
+	n, err := r.entClient.Client().WifiFingerprint.Update().
 		Where(wififingerprint.IDEQ(id), wififingerprint.TenantIDEQ(tid)).
 		SetSsid(ssid).
 		SetBssid(bssid).
 		SetUpdatedBy(uid).
 		SetUpdatedAt(time.Now()).
-		Save(ctx); err != nil {
+		Save(ctx)
+	if err != nil {
 		r.log.Errorf("update wifi fingerprint failed: %s", err.Error())
 		return oaV1.ErrorInternalServerError("update wifi fingerprint failed")
+	}
+	if n == 0 {
+		return oaV1.ErrorNotFound("wifi fingerprint not found")
 	}
 	return nil
 }

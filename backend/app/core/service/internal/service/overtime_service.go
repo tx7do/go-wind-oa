@@ -110,6 +110,10 @@ func (s *OvertimeService) SubmitOvertimeApplication(ctx context.Context, req *oa
 		return nil, err
 	}
 	if err := s.appRepo.SetInstanceID(ctx, tid, appID, resp.GetInstanceId()); err != nil {
+		if _, wErr := s.workflowService.WithdrawApply(ctx, &oaV1.WithdrawApplyRequest{InstanceId: resp.GetInstanceId()}); wErr != nil {
+			s.log.Errorf("compensate withdraw orphan overtime instance %d failed: %s", resp.GetInstanceId(), wErr.Error())
+		}
+		_ = s.appRepo.UpdateStatus(ctx, tid, appID, oaV1.OvertimeApplication_REJECTED)
 		return nil, err
 	}
 	return &oaV1.SubmitOvertimeApplicationResponse{Id: appID, InstanceId: resp.GetInstanceId()}, nil

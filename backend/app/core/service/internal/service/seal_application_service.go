@@ -77,6 +77,9 @@ func (s *SealApplicationService) SubmitSealApplication(ctx context.Context, req 
 	if req.GetPurpose() == "" || req.GetRecipient() == "" {
 		return nil, oaV1.ErrorBadRequest("invalid parameter")
 	}
+	if req.GetFileCount() <= 0 {
+		return nil, oaV1.ErrorBadRequest("invalid file count")
+	}
 
 	appID, err := s.appRepo.Create(ctx, tid, uid, req.GetPurpose(), req.GetSealType(), req.GetFileCount(), req.GetRecipient())
 	if err != nil {
@@ -103,6 +106,10 @@ func (s *SealApplicationService) SubmitSealApplication(ctx context.Context, req 
 		return nil, err
 	}
 	if err := s.appRepo.SetInstanceID(ctx, tid, appID, resp.GetInstanceId()); err != nil {
+		if _, wErr := s.workflowService.WithdrawApply(ctx, &oaV1.WithdrawApplyRequest{InstanceId: resp.GetInstanceId()}); wErr != nil {
+			s.log.Errorf("compensate withdraw orphan seal instance %d failed: %s", resp.GetInstanceId(), wErr.Error())
+		}
+		_ = s.appRepo.UpdateStatus(ctx, tid, appID, oaV1.SealApplication_REJECTED)
 		return nil, err
 	}
 	return &oaV1.SubmitSealApplicationResponse{Id: appID, InstanceId: resp.GetInstanceId()}, nil

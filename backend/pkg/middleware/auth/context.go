@@ -18,7 +18,7 @@ func NewContext(parent context.Context, claims *authenticationV1.UserTokenPayloa
 
 func FromContext(ctx context.Context) (*authenticationV1.UserTokenPayload, error) {
 	claims, ok := ctx.Value(authClaimsContextKey).(*authenticationV1.UserTokenPayload)
-	if !ok {
+	if !ok || claims == nil {
 		return nil, ErrMissingJwtToken
 	}
 	return claims, nil

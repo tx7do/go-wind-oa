@@ -193,7 +193,11 @@ func (s *LeaveService) SubmitLeaveApplication(ctx context.Context, req *oaV1.Sub
 	if err != nil {
 		return nil, err
 	}
-	if balance == nil || balance.GetTotalDays()-balance.GetUsedDays() < days {
+	pendingDays, err := s.appRepo.SumPendingDays(ctx, tid, uid, req.GetLeaveTypeId(), start.Year())
+	if err != nil {
+		return nil, err
+	}
+	if balance == nil || balance.GetTotalDays()-balance.GetUsedDays()-pendingDays < days {
 		return nil, oaV1.ErrorBadRequest("insufficient leave balance")
 	}
 
@@ -224,6 +228,10 @@ func (s *LeaveService) SubmitLeaveApplication(ctx context.Context, req *oaV1.Sub
 		return nil, err
 	}
 	if err := s.appRepo.SetInstanceID(ctx, tid, appID, resp.GetInstanceId()); err != nil {
+		if _, wErr := s.workflowService.WithdrawApply(ctx, &oaV1.WithdrawApplyRequest{InstanceId: resp.GetInstanceId()}); wErr != nil {
+			s.log.Errorf("compensate withdraw orphan leave instance %d failed: %s", resp.GetInstanceId(), wErr.Error())
+		}
+		_ = s.appRepo.UpdateStatus(ctx, tid, appID, oaV1.LeaveApplication_REJECTED)
 		return nil, err
 	}
 	return &oaV1.SubmitLeaveApplicationResponse{Id: appID, InstanceId: resp.GetInstanceId()}, nil
@@ -347,6 +355,12 @@ func (s *LeaveService) GetLeaveApplication(ctx context.Context, req *oaV1.GetLea
 	return item, nil
 }
 
+// leaveApplicationYear 计算请假单所属余额年度（按服务器本地时区解释，
+// 防止 UTC 存储/回读的 1 月 1 日零点落入上一年 12 月 31 日）。
+func leaveApplicationYear(startDate time.Time) int {
+	return startDate.In(time.Local).Year()
+}
+
 // onInstanceTerminal 工作流终结回调。校验单据与实例关联（防伪造 business 字段），
 // 幂等（仅 PENDING 单据处理）：APPROVED 扣额度，REJECTED/WITHDRAWN 仅同步状态。
 func (s *LeaveService) onInstanceTerminal(ctx context.Context, tenantID, instanceID, businessID int64, status oaV1.WorkflowInstance_InstanceStatus) {
@@ -372,7 +386,7 @@ func (s *LeaveService) onInstanceTerminal(ctx context.Context, tenantID, instanc
 		if entity.CreatedBy != nil {
 			applicant = *entity.CreatedBy
 		}
-		if err := s.balanceRepo.AddUsedDays(ctx, tenantID, applicant, entity.LeaveTypeID, entity.StartDate.Year(), entity.Days); err != nil {
+		if err := s.balanceRepo.AddUsedDays(ctx, tenantID, applicant, entity.LeaveTypeID, leaveApplicationYear(entity.StartDate), entity.Days); err != nil {
 			s.log.Errorf("leave hook deduct balance application %d failed: %s", businessID, err.Error())
 		}
 	case oaV1.WorkflowInstance_REJECTED:

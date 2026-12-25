@@ -110,6 +110,10 @@ func (s *OutingService) SubmitOutingApplication(ctx context.Context, req *oaV1.S
 		return nil, err
 	}
 	if err := s.appRepo.SetInstanceID(ctx, tid, appID, resp.GetInstanceId()); err != nil {
+		if _, wErr := s.workflowService.WithdrawApply(ctx, &oaV1.WithdrawApplyRequest{InstanceId: resp.GetInstanceId()}); wErr != nil {
+			s.log.Errorf("compensate withdraw orphan outing instance %d failed: %s", resp.GetInstanceId(), wErr.Error())
+		}
+		_ = s.appRepo.UpdateStatus(ctx, tid, appID, oaV1.OutingApplication_REJECTED)
 		return nil, err
 	}
 	return &oaV1.SubmitOutingApplicationResponse{Id: appID, InstanceId: resp.GetInstanceId()}, nil

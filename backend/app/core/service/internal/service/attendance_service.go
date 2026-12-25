@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	"github.com/go-kratos/kratos/v2/log"
@@ -420,7 +421,7 @@ func (s *AttendanceService) validateLocation(ctx context.Context, tid int64, lat
 		}
 		matched := false
 		for _, w := range whitelist {
-			if w.Bssid == bssid {
+			if strings.EqualFold(w.Bssid, bssid) {
 				matched = true
 				break
 			}
@@ -437,6 +438,12 @@ func (s *AttendanceService) UpsertGeofence(ctx context.Context, req *oaV1.Geofen
 	tid, uid, ok := callerFromContext(ctx)
 	if !ok {
 		return nil, oaV1.ErrorForbidden("missing viewer context")
+	}
+	if strings.TrimSpace(req.GetName()) == "" {
+		return nil, oaV1.ErrorBadRequest("geofence name required")
+	}
+	if req.GetRadiusMeters() <= 0 {
+		return nil, oaV1.ErrorBadRequest("geofence radius must be positive")
 	}
 	if err := s.geofenceRepo.Upsert(ctx, tid, uid, req.GetId(), req.GetName(), req.GetLatitude(), req.GetLongitude(), req.GetRadiusMeters()); err != nil {
 		return nil, err
@@ -477,6 +484,9 @@ func (s *AttendanceService) UpsertWifiFingerprint(ctx context.Context, req *oaV1
 	tid, uid, ok := callerFromContext(ctx)
 	if !ok {
 		return nil, oaV1.ErrorForbidden("missing viewer context")
+	}
+	if strings.TrimSpace(req.GetBssid()) == "" {
+		return nil, oaV1.ErrorBadRequest("wifi bssid required")
 	}
 	if err := s.wifiRepo.Upsert(ctx, tid, uid, req.GetId(), req.GetSsid(), req.GetBssid()); err != nil {
 		return nil, err

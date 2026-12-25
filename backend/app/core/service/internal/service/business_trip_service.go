@@ -118,6 +118,10 @@ func (s *BusinessTripService) SubmitBusinessTripApplication(ctx context.Context,
 		return nil, err
 	}
 	if err := s.appRepo.SetInstanceID(ctx, tid, appID, resp.GetInstanceId()); err != nil {
+		if _, wErr := s.workflowService.WithdrawApply(ctx, &oaV1.WithdrawApplyRequest{InstanceId: resp.GetInstanceId()}); wErr != nil {
+			s.log.Errorf("compensate withdraw orphan business-trip instance %d failed: %s", resp.GetInstanceId(), wErr.Error())
+		}
+		_ = s.appRepo.UpdateStatus(ctx, tid, appID, oaV1.BusinessTripApplication_REJECTED)
 		return nil, err
 	}
 	return &oaV1.SubmitBusinessTripApplicationResponse{Id: appID, InstanceId: resp.GetInstanceId()}, nil

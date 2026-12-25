@@ -28,14 +28,13 @@ func NewAuthorizer(
 	provider Provider,
 ) *Authorizer {
 	a := &Authorizer{
-		log:      ctx.NewLoggerHelper("authorizer"),
 		provider: provider,
 	}
 
 	if ctx == nil {
-		a.log.Warn("bootstrap context is nil")
 		return a
 	}
+	a.log = ctx.NewLoggerHelper("authorizer")
 
 	if ctx.GetConfig() == nil || ctx.GetConfig().Authz == nil {
 		a.log.Warn("authorization config is nil")
@@ -61,7 +60,9 @@ func (a *Authorizer) Engine() authzEngine.Engine {
 
 // ResetPolicies 重置策略
 func (a *Authorizer) ResetPolicies(ctx context.Context) error {
-	//a.log.Info("*******************reset policies")
+	if a.engine == nil {
+		return fmt.Errorf("authorization engine is not initialized")
+	}
 
 	result, err := a.provider.ProvidePolicies(ctx)
 	if err != nil {

@@ -53,15 +53,39 @@ func delegationToDTO(e *ent.WorkflowDelegation) *oaV1.WorkflowDelegation {
 func (r *WorkflowDelegationRepo) Upsert(
 	ctx context.Context, tid, uid, delegatorUserID, delegateUserID int64,
 ) (*oaV1.WorkflowDelegation, error) {
-	builder := r.entClient.Client().WorkflowDelegation.Create().
+	now := time.Now()
+	existing, err := r.entClient.Client().WorkflowDelegation.Query().
+		Where(
+			workflowdelegation.TenantIDEQ(tid),
+			workflowdelegation.DelegatorUserIDEQ(delegatorUserID),
+		).
+		Only(ctx)
+	if err == nil && existing != nil {
+		updated, uErr := r.entClient.Client().WorkflowDelegation.UpdateOneID(existing.ID).
+			SetDelegateUserID(delegateUserID).
+			SetUpdatedBy(uid).
+			SetUpdatedAt(now).
+			Save(ctx)
+		if uErr != nil {
+			r.log.Errorf("update workflow delegation failed: %s", uErr.Error())
+			return nil, oaV1.ErrorInternalServerError("upsert workflow delegation failed")
+		}
+		return delegationToDTO(updated), nil
+	}
+	if err != nil && !ent.IsNotFound(err) {
+		r.log.Errorf("query workflow delegation failed: %s", err.Error())
+		return nil, oaV1.ErrorInternalServerError("upsert workflow delegation failed")
+	}
+
+	entity, cErr := r.entClient.Client().WorkflowDelegation.Create().
 		SetTenantID(tid).
 		SetCreatedBy(uid).
-		SetCreatedAt(time.Now()).
+		SetCreatedAt(now).
 		SetDelegatorUserID(delegatorUserID).
-		SetDelegateUserID(delegateUserID)
-	entity, err := builder.Save(ctx)
-	if err != nil {
-		r.log.Errorf("upsert workflow delegation failed: %s", err.Error())
+		SetDelegateUserID(delegateUserID).
+		Save(ctx)
+	if cErr != nil {
+		r.log.Errorf("upsert workflow delegation failed: %s", cErr.Error())
 		return nil, oaV1.ErrorInternalServerError("upsert workflow delegation failed")
 	}
 	return delegationToDTO(entity), nil

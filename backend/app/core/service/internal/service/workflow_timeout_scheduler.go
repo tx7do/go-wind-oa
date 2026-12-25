@@ -13,6 +13,7 @@ import (
 	internalMessageV1 "go-wind-oa/api/gen/go/internal_message/service/v1"
 	oaV1 "go-wind-oa/api/gen/go/oa/service/v1"
 	"go-wind-oa/app/core/service/internal/data"
+	appViewer "go-wind-oa/pkg/entgo/viewer"
 	"go-wind-oa/pkg/task"
 )
 
@@ -138,15 +139,17 @@ func (s *WorkflowTimeoutScheduler) escalateTask(ctx context.Context, task data.P
 	leaderID, err := s.resolverRepo.ResolveOrgLeader(ctx, task.TenantID, task.Assignee)
 	if err != nil {
 		s.log.Errorf("escalation resolve leader for assignee %d failed: %s", task.Assignee, err.Error())
-		// 无上级可升级：发催办但不转办。记 reminded_at 防止每小时重发。
+		// 无上级可升级：发严重超时催办并记 escalated_at，防止后续每小时重复通知。
 		s.sendNotify(ctx, []int64{task.Assignee}, "您有待审批任务严重超时", "该任务已超时较久但仍未处理，且系统无法找到您的上级进行升级，请立即处理。")
 		s.markReminded(ctx, task)
+		s.markEscalated(ctx, task)
 		return
 	}
 	if leaderID == task.Assignee {
-		// 审批人即自己的上级：无法升级，仅催办。记 reminded_at 防止每小时重发。
+		// 审批人即自己的上级：无法升级，仅催办并记 escalated_at 防止每小时重发。
 		s.sendNotify(ctx, []int64{task.Assignee}, "您有待审批任务严重超时", "该任务已超时较久，请立即处理。")
 		s.markReminded(ctx, task)
+		s.markEscalated(ctx, task)
 		return
 	}
 
@@ -157,9 +160,7 @@ func (s *WorkflowTimeoutScheduler) escalateTask(ctx context.Context, task data.P
 	}
 
 	// 转办成功后记 escalated_at：后续扫描对该待办不再升级、不再催办。
-	if err := s.taskRepo.MarkEscalated(ctx, task.TaskID, task.TenantID); err != nil {
-		s.log.Errorf("mark escalated for task %d failed: %s", task.TaskID, err.Error())
-	}
+	s.markEscalated(ctx, task)
 
 	// 写转办日志。
 	if _, err := s.logRepo.Create(ctx, task.TenantID, 0, task.InstanceID, task.NodeID, oaV1.WorkflowLog_FORWARD.Enum(), "超时自动升级转办"); err != nil {
@@ -169,6 +170,12 @@ func (s *WorkflowTimeoutScheduler) escalateTask(ctx context.Context, task data.P
 	// 通知上级有新待办，通知原审批人任务已升级。
 	s.sendNotify(ctx, []int64{leaderID}, "您有被转办的任务（超时升级）", "因原审批人超时未处理，该任务已自动转办给您，请登录系统处理。")
 	s.sendNotify(ctx, []int64{task.Assignee}, "您的待审批任务已自动升级", "因您超时未处理，该任务已自动转办给您的上级。")
+}
+
+func (s *WorkflowTimeoutScheduler) markEscalated(ctx context.Context, task data.PendingTaskInfo) {
+	if err := s.taskRepo.MarkEscalated(ctx, task.TaskID, task.TenantID); err != nil {
+		s.log.Errorf("mark escalated for task %d failed: %s", task.TaskID, err.Error())
+	}
 }
 
 func (s *WorkflowTimeoutScheduler) markReminded(ctx context.Context, task data.PendingTaskInfo) {
@@ -181,7 +188,8 @@ func (s *WorkflowTimeoutScheduler) sendNotify(ctx context.Context, recipients []
 	if len(recipients) == 0 {
 		return
 	}
-	notifyCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	// 后台定时任务无请求级 viewer；注入系统 viewer 上下文以通过 SendMessage 的身份校验。
+	notifyCtx, cancel := context.WithTimeout(appViewer.NewSystemViewerContext(context.WithoutCancel(ctx)), 5*time.Second)
 	defer cancel()
 	_, err := s.notificationService.SendMessage(notifyCtx, &internalMessageV1.SendMessageRequest{
 		Type:          internalMessageV1.InternalMessage_NOTIFICATION,

@@ -73,7 +73,7 @@ func (r *GeofenceRepo) Upsert(ctx context.Context, tid, uid int64, id int64, nam
 		}
 		return nil
 	}
-	if _, err := r.entClient.Client().Geofence.Update().
+	n, err := r.entClient.Client().Geofence.Update().
 		Where(geofence.IDEQ(id), geofence.TenantIDEQ(tid)).
 		SetName(name).
 		SetLatitude(latitude).
@@ -81,9 +81,13 @@ func (r *GeofenceRepo) Upsert(ctx context.Context, tid, uid int64, id int64, nam
 		SetRadiusMeters(radius).
 		SetUpdatedBy(uid).
 		SetUpdatedAt(time.Now()).
-		Save(ctx); err != nil {
+		Save(ctx)
+	if err != nil {
 		r.log.Errorf("update geofence failed: %s", err.Error())
 		return oaV1.ErrorInternalServerError("update geofence failed")
+	}
+	if n == 0 {
+		return oaV1.ErrorNotFound("geofence not found")
 	}
 	return nil
 }

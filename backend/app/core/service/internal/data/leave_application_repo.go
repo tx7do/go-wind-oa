@@ -245,6 +245,33 @@ func (r *LeaveApplicationRepo) GetEntity(ctx context.Context, tid, id int64) (*e
 	return entity, nil
 }
 
+// SumPendingDays 统计用户在指定类型与年度处于 PENDING 状态的请假总天数
+// （用于提交时预扣校验，防止多张待审批请假单叠加超扣额度）。
+func (r *LeaveApplicationRepo) SumPendingDays(ctx context.Context, tid, userID, typeID int64, year int) (float64, error) {
+	yearStart := time.Date(year, time.January, 1, 0, 0, 0, 0, time.Local)
+	yearEnd := time.Date(year+1, time.January, 1, 0, 0, 0, 0, time.Local)
+	rows, err := r.entClient.Client().LeaveApplication.Query().
+		Where(
+			leaveapplication.TenantIDEQ(tid),
+			leaveapplication.CreatedByEQ(userID),
+			leaveapplication.LeaveTypeIDEQ(typeID),
+			leaveapplication.LeaveStatusEQ(leaveapplication.LeaveStatusPending),
+			leaveapplication.StartDateGTE(yearStart),
+			leaveapplication.StartDateLT(yearEnd),
+		).
+		Select(leaveapplication.FieldDays).
+		All(ctx)
+	if err != nil {
+		r.log.Errorf("sum pending leave days failed: %s", err.Error())
+		return 0, oaV1.ErrorInternalServerError("sum pending leave days failed")
+	}
+	total := 0.0
+	for _, row := range rows {
+		total += row.Days
+	}
+	return total, nil
+}
+
 // HasApprovedLeaveCovering 判断用户在指定日期是否被已通过的请假单覆盖（考勤结算用）。
 func (r *LeaveApplicationRepo) HasApprovedLeaveCovering(ctx context.Context, tid, userID int64, date time.Time) (bool, error) {
 	count, err := r.entClient.Client().LeaveApplication.Query().
