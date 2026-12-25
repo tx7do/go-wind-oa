@@ -70,6 +70,10 @@ func (s *UserProfileService) GetUser(ctx context.Context, _ *emptypb.Empty) (*id
 }
 
 func (s *UserProfileService) UpdateUser(ctx context.Context, req *identityV1.UpdateUserRequest) (*emptypb.Empty, error) {
+	if req == nil || req.Data == nil {
+		return nil, identityV1.ErrorBadRequest("invalid parameter")
+	}
+
 	operator, err := auth.FromContext(ctx)
 	if err != nil {
 		return nil, err
@@ -78,26 +82,30 @@ func (s *UserProfileService) UpdateUser(ctx context.Context, req *identityV1.Upd
 	req.Data.Id = trans.Ptr(operator.UserId)
 	req.Id = operator.UserId
 
-	// 自服务更新仅允许修改个人资料字段，排除租户/身份/权限/审计等敏感字段，
-	// 防止自服务用户越权改租户、改用户名、改角色绑定等。
-	if req.UpdateMask != nil && len(req.UpdateMask.Paths) > 0 {
-		allowed := map[string]struct{}{
-			"nickname": {},
-			"avatar":   {},
-			"realname": {},
-			"mobile":   {},
-			"email":    {},
-			"remark":   {},
-			"gender":   {},
-		}
-		filtered := req.UpdateMask.Paths[:0]
-		for _, p := range req.UpdateMask.Paths {
-			if _, ok := allowed[p]; ok {
-				filtered = append(filtered, p)
-			}
-		}
-		req.UpdateMask.Paths = filtered
+	// 自服务更新仅允许修改个人资料字段，排除租户/身份/权限/审计等敏感字段；
+	// 缺少 update_mask 或过滤后为空必须 fail-closed 拒绝，防止全字段更新越权提权。
+	if req.UpdateMask == nil || len(req.UpdateMask.Paths) == 0 {
+		return nil, identityV1.ErrorBadRequest("update_mask is required")
 	}
+	allowed := map[string]struct{}{
+		"nickname": {},
+		"avatar":   {},
+		"realname": {},
+		"mobile":   {},
+		"email":    {},
+		"remark":   {},
+		"gender":   {},
+	}
+	filtered := make([]string, 0, len(req.UpdateMask.Paths))
+	for _, p := range req.UpdateMask.Paths {
+		if _, ok := allowed[p]; ok {
+			filtered = append(filtered, p)
+		}
+	}
+	if len(filtered) == 0 {
+		return nil, identityV1.ErrorBadRequest("no allowed profile fields in update_mask")
+	}
+	req.UpdateMask.Paths = filtered
 
 	return s.userServiceClient.Update(ctx, req)
 }
