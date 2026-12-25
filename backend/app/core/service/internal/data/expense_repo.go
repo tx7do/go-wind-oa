@@ -105,18 +105,38 @@ func expenseApplicationToDTO(e *ent.ExpenseApplication) *oaV1.ExpenseApplication
 	return dto
 }
 
-// CreateWithItems 创建申请单后逐条存明细（无事务，与既有无事务多步写入的风险面一致）。
+// CreateWithItems 在事务内创建申请单及全部明细，保证单头与明细原子写入。
 func (r *ExpenseApplicationRepo) CreateWithItems(
 	ctx context.Context,
 	tid, uid int64,
 	title string,
 	items []*oaV1.ExpenseItem,
-) (int64, float64, error) {
-	total := 0.0
+) (id int64, total float64, err error) {
 	for _, item := range items {
 		total += item.GetAmount()
 	}
-	entity, err := r.entClient.Client().ExpenseApplication.Create().
+
+	tx, err := r.entClient.Client().Tx(ctx)
+	if err != nil {
+		r.log.Errorf("start expense tx failed: %s", err.Error())
+		return 0, 0, oaV1.ErrorInternalServerError("start expense transaction failed")
+	}
+	defer func() {
+		if err != nil {
+			if rbErr := tx.Rollback(); rbErr != nil {
+				r.log.Errorf("rollback expense tx failed: %s", rbErr.Error())
+			}
+			return
+		}
+		if cErr := tx.Commit(); cErr != nil {
+			r.log.Errorf("commit expense tx failed: %s", cErr.Error())
+			id = 0
+			total = 0
+			err = oaV1.ErrorInternalServerError("commit expense transaction failed")
+		}
+	}()
+
+	entity, err := tx.ExpenseApplication.Create().
 		SetTitle(title).
 		SetExpenseStatus(expenseapplication.ExpenseStatusPending).
 		SetTotalAmount(total).
@@ -129,7 +149,7 @@ func (r *ExpenseApplicationRepo) CreateWithItems(
 		return 0, 0, oaV1.ErrorInternalServerError("insert expense application failed")
 	}
 	for _, item := range items {
-		ib := r.entClient.Client().ExpenseItem.Create().
+		ib := tx.ExpenseItem.Create().
 			SetApplicationID(entity.ID).
 			SetCategory(item.GetCategory()).
 			SetAmount(item.GetAmount()).
@@ -142,7 +162,7 @@ func (r *ExpenseApplicationRepo) CreateWithItems(
 		if item.GetInvoiceFileId() != 0 {
 			ib.SetInvoiceFileID(item.GetInvoiceFileId())
 		}
-		if _, err := ib.Save(ctx); err != nil {
+		if _, err = ib.Save(ctx); err != nil {
 			r.log.Errorf("insert expense item failed: %s", err.Error())
 			return 0, 0, oaV1.ErrorInternalServerError("insert expense item failed")
 		}
