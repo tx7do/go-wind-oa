@@ -47,5 +47,12 @@ func (s *ExpenseService) ListExpenseApplications(ctx context.Context, req *oaV1.
 }
 
 func (s *ExpenseService) GetExpenseApplication(ctx context.Context, req *oaV1.GetExpenseApplicationRequest) (*oaV1.ExpenseApplication, error) {
-	return s.expenseServiceClient.GetExpenseApplication(ctx, req)
+	item, err := s.expenseServiceClient.GetExpenseApplication(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	if err := ensureOwner(ctx, item.GetCreatedBy()); err != nil {
+		return nil, err
+	}
+	return item, nil
 }

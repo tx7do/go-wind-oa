@@ -47,5 +47,12 @@ func (s *SealApplicationService) ListSealApplications(ctx context.Context, req *
 }
 
 func (s *SealApplicationService) GetSealApplication(ctx context.Context, req *oaV1.GetSealApplicationRequest) (*oaV1.SealApplication, error) {
-	return s.sealApplicationServiceClient.GetSealApplication(ctx, req)
+	item, err := s.sealApplicationServiceClient.GetSealApplication(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	if err := ensureOwner(ctx, item.GetCreatedBy()); err != nil {
+		return nil, err
+	}
+	return item, nil
 }

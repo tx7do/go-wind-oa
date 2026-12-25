@@ -49,7 +49,14 @@ func (s *LeaveService) ListLeaveApplications(ctx context.Context, req *oaV1.List
 }
 
 func (s *LeaveService) GetLeaveApplication(ctx context.Context, req *oaV1.GetLeaveApplicationRequest) (*oaV1.LeaveApplication, error) {
-	return s.leaveServiceClient.GetLeaveApplication(ctx, req)
+	item, err := s.leaveServiceClient.GetLeaveApplication(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	if err := ensureOwner(ctx, item.GetCreatedBy()); err != nil {
+		return nil, err
+	}
+	return item, nil
 }
 
 func (s *LeaveService) ListLeaveTypes(ctx context.Context, req *paginationV1.PagingRequest) (*oaV1.ListLeaveTypesResponse, error) {

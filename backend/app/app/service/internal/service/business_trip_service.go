@@ -48,5 +48,12 @@ func (s *BusinessTripService) ListBusinessTripApplications(ctx context.Context, 
 }
 
 func (s *BusinessTripService) GetBusinessTripApplication(ctx context.Context, req *oaV1.GetBusinessTripApplicationRequest) (*oaV1.BusinessTripApplication, error) {
-	return s.businessTripServiceClient.GetBusinessTripApplication(ctx, req)
+	item, err := s.businessTripServiceClient.GetBusinessTripApplication(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	if err := ensureOwner(ctx, item.GetCreatedBy()); err != nil {
+		return nil, err
+	}
+	return item, nil
 }

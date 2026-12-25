@@ -47,5 +47,12 @@ func (s *OutingService) ListOutingApplications(ctx context.Context, req *oaV1.Li
 }
 
 func (s *OutingService) GetOutingApplication(ctx context.Context, req *oaV1.GetOutingApplicationRequest) (*oaV1.OutingApplication, error) {
-	return s.outingServiceClient.GetOutingApplication(ctx, req)
+	item, err := s.outingServiceClient.GetOutingApplication(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	if err := ensureOwner(ctx, item.GetCreatedBy()); err != nil {
+		return nil, err
+	}
+	return item, nil
 }

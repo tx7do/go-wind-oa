@@ -47,5 +47,12 @@ func (s *OvertimeService) ListOvertimeApplications(ctx context.Context, req *oaV
 }
 
 func (s *OvertimeService) GetOvertimeApplication(ctx context.Context, req *oaV1.GetOvertimeApplicationRequest) (*oaV1.OvertimeApplication, error) {
-	return s.overtimeServiceClient.GetOvertimeApplication(ctx, req)
+	item, err := s.overtimeServiceClient.GetOvertimeApplication(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	if err := ensureOwner(ctx, item.GetCreatedBy()); err != nil {
+		return nil, err
+	}
+	return item, nil
 }
