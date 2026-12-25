@@ -2,6 +2,7 @@ package data
 
 import (
 	"context"
+	"crypto/subtle"
 	"encoding/base64"
 	"time"
 
@@ -225,7 +226,7 @@ func (r *UserCredentialRepo) Update(ctx context.Context, req *authenticationV1.U
 		req.Data.Credential = trans.Ptr(newCredential)
 	}
 
-	builder := r.entClient.Client().Debug().UserCredential.Update()
+	builder := r.entClient.Client().UserCredential.Update()
 	err = r.repository.UpdateX(ctx, builder, req.Data, req.GetUpdateMask(),
 		func(dto *authenticationV1.UserCredential) {
 			builder.
@@ -489,7 +490,7 @@ func (r *UserCredentialRepo) verifyCredential(credentialType *usercredential.Cre
 		}
 		return ok
 	default:
-		return plainCredential == targetCredential
+		return subtle.ConstantTimeCompare([]byte(plainCredential), []byte(targetCredential)) == 1
 	}
 }
 

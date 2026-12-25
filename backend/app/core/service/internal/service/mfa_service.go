@@ -319,6 +319,11 @@ func (s *MFAService) DisableMFA(ctx context.Context, req *authenticationV1.Disab
 
 	// 管理端救援路径：目标用户由因子行定位（凭 credential_id），或按 user_id+method 清空
 	if target := req.GetUserId(); target != 0 && target != opUid {
+		// 目标用户可能在任意租户：全量查找其因子行定位 tenant
+		// （BFF 层已做平台管理员校验，此处允许跨租户）
+		ctx = viewer.WithContext(ctx, viewer.NewNoopContext())
+		ctx = privacy.DecisionContext(ctx, privacy.Allow)
+
 		if req.GetCredentialId() != "" {
 			factorId, perr := parseFactorId(req.GetCredentialId())
 			if perr != nil {
@@ -340,10 +345,6 @@ func (s *MFAService) DisableMFA(ctx context.Context, req *authenticationV1.Disab
 			if merr != nil {
 				return nil, authenticationV1.ErrorBadRequest("method required when resetting by user")
 			}
-			// 目标用户可能在任意租户：全量查找其因子行定位 tenant
-			// （BFF 层已做平台管理员校验，此处允许跨租户）
-			ctx = viewer.WithContext(ctx, viewer.NewNoopContext())
-			ctx = privacy.DecisionContext(ctx, privacy.Allow)
 			tid, uid, found, gerr := s.mfaFactorRepo.FindFirstByUser(ctx, target, method)
 			if gerr != nil {
 				return nil, authenticationV1.ErrorInternalServerError("disable mfa failed")

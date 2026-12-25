@@ -19,6 +19,7 @@ import (
 	identityV1 "go-wind-oa/api/gen/go/identity/service/v1"
 	"go-wind-oa/pkg/constants"
 	"go-wind-oa/pkg/metadata"
+	"go-wind-oa/pkg/netutil"
 )
 
 func normalizeLoginVerifyError(err error) error {
@@ -46,6 +47,7 @@ type AuthenticationService struct {
 	authenticator     *data.Authenticator
 	mfaFactorRepo     *data.UserMfaFactorRepo
 	mfaChallengeCache *data.MfaChallengeCache
+	rateLimiter       *data.LoginRateLimiter
 
 	log *log.Helper
 }
@@ -60,6 +62,7 @@ func NewAuthenticationService(
 	permissionRepo *data.PermissionRepo,
 	mfaFactorRepo *data.UserMfaFactorRepo,
 	mfaChallengeCache *data.MfaChallengeCache,
+	rateLimiter *data.LoginRateLimiter,
 ) *AuthenticationService {
 	l := log.NewHelper(log.With(ctx.GetLogger(), "module", "authn/service/core-service"))
 	return &AuthenticationService{
@@ -72,6 +75,7 @@ func NewAuthenticationService(
 		authenticator:      authenticator,
 		mfaFactorRepo:      mfaFactorRepo,
 		mfaChallengeCache:  mfaChallengeCache,
+		rateLimiter:        rateLimiter,
 	}
 }
 
@@ -200,6 +204,14 @@ func (s *AuthenticationService) doGrantTypePassword(ctx context.Context, req *au
 	if req == nil {
 		return nil, authenticationV1.ErrorBadRequest("invalid request")
 	}
+
+	// ===== 登录限流前置拦截（H5：防暴力破解，IP+用户名双维度） =====
+	clientIP := netutil.ClientIPFromContext(ctx)
+	if s.rateLimiter != nil {
+		if locked, _ := s.rateLimiter.IsLocked(ctx, clientIP, req.GetUsername()); locked {
+			return nil, authenticationV1.ErrorForbidden("too many failed login attempts, please try again later")
+		}
+	}
 	// ===== 租户解析：tenant_code 留空视为平台（tenant 0），非空则按编号定位租户 =====
 	// 解析后的 tenantID 限定后续凭证查询范围，消除同名 identifier 跨租户歧义。
 	var tenantID int64 = 0
@@ -221,6 +233,11 @@ func (s *AuthenticationService) doGrantTypePassword(ctx context.Context, req *au
 	if err != nil {
 		// 服务端日志保留真实原因（USER_NOT_FOUND / USER_FREEZE / INVALID_PASSWORD），便于运维排查
 		s.log.Errorf("verify user credential failed for username [%s]: %s", req.GetUsername(), err.Error())
+		if s.rateLimiter != nil {
+			if locked, _, _, rerr := s.rateLimiter.CheckAndIncr(ctx, clientIP, req.GetUsername()); rerr == nil && locked {
+				return nil, authenticationV1.ErrorForbidden("too many failed login attempts, please try again later")
+			}
+		}
 
 		return nil, normalizeLoginVerifyError(err)
 	}
@@ -291,6 +308,11 @@ func (s *AuthenticationService) doGrantTypePassword(ctx context.Context, req *au
 	accessToken, refreshToken, err := s.authenticator.CreateUserToken(ctx, req.GetClientType(), tokenPayload)
 	if err != nil {
 		return nil, err
+	}
+
+	// 非 MFA 登录成功：清零失败计数（MFA 用户在 VerifyMFAChallenge 通过后清零）
+	if s.rateLimiter != nil {
+		s.rateLimiter.Reset(ctx, clientIP, req.GetUsername())
 	}
 
 	return &authenticationV1.LoginResponse{
@@ -411,9 +433,10 @@ func (s *AuthenticationService) RegisterUser(ctx context.Context, req *authentic
 			return nil, authenticationV1.ErrorServiceUnavailable("failed to get tenant information")
 		}
 
-		if tenant != nil {
-			tenantId = tenant.Id
+		if tenant == nil || tenant.Id == nil {
+			return nil, authenticationV1.ErrorBadRequest("invalid tenant")
 		}
+		tenantId = tenant.Id
 	}
 
 	// 用户和凭证创建必须在同一事务中，避免凭证创建失败时产生孤立用户行

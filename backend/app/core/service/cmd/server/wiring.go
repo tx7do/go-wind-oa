@@ -130,7 +130,7 @@ func initApp(ctx *bootstrap.Context) (*kratos.App, func(), error) {
 
 	// ═══════════════════════ 三、服务层(internal/service) ═══════════════════════
 
-	authenticationService := service.NewAuthenticationService(ctx, authenticator, userCredentialRepo, userRepo, roleRepo, tenantRepo, permissionRepo, userMfaFactorRepo, mfaChallengeCache)
+	authenticationService := service.NewAuthenticationService(ctx, authenticator, userCredentialRepo, userRepo, roleRepo, tenantRepo, permissionRepo, userMfaFactorRepo, mfaChallengeCache, loginRateLimiter)
 	loginPolicyService := service.NewLoginPolicyService(ctx, loginPolicyRepo)
 	userCredentialService := service.NewUserCredentialService(ctx, userCredentialRepo)
 	taskService := service.NewTaskService(ctx, taskRepo, userRepo)
