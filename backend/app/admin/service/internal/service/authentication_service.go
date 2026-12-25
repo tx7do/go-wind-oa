@@ -80,6 +80,9 @@ func (s *AuthenticationService) verifyLoginCaptcha(ctx context.Context) bool {
 }
 
 func (s *AuthenticationService) GenerateCaptcha(ctx context.Context, _ *emptypb.Empty) (*authenticationV1.GenerateCaptchaResponse, error) {
+	if s.captchaClient == nil {
+		return nil, authenticationV1.ErrorServiceUnavailable("captcha service unavailable")
+	}
 	captchaId, captchaImage, answer, err := s.captchaClient.Generate()
 	if err != nil {
 		s.log.Errorf("generate captcha failed: %s", err.Error())
@@ -99,6 +102,9 @@ func (s *AuthenticationService) GenerateCaptcha(ctx context.Context, _ *emptypb.
 }
 
 func (s *AuthenticationService) VerifyCaptcha(ctx context.Context, req *authenticationV1.VerifyCaptchaRequest) (*authenticationV1.VerifyCaptchaResponse, error) {
+	if s.captchaClient == nil {
+		return nil, authenticationV1.ErrorServiceUnavailable("captcha service unavailable")
+	}
 	ok, err := s.captchaClient.Verify(ctx, req.GetCaptchaId(), req.GetUserInput())
 	if err != nil {
 		s.log.Errorf("verify captcha failed: %s", err.Error())

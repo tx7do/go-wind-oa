@@ -189,6 +189,8 @@ func logActionLabel(a *workflowlog.LogAction) string {
 		return "已转办"
 	case workflowlog.LogActionWithdraw:
 		return "已撤回"
+	case workflowlog.LogActionReturn:
+		return "已退回"
 	}
 	return ""
 }
