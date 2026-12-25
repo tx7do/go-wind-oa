@@ -31,6 +31,7 @@ import (
 	authenticationV1 "go-wind-oa/api/gen/go/authentication/service/v1"
 
 	"go-wind-oa/pkg/jwt"
+	"go-wind-oa/pkg/netutil"
 )
 
 var ipClient, _ = geolite.NewClient()
@@ -59,45 +60,10 @@ func extractAuthToken(htr *http.Transport) *authenticationV1.UserTokenPayload {
 	return ut
 }
 
-// getClientRealIP 获取客户端真实IP
+// getClientRealIP 复用 netutil.ClientIPFromRequest，基于可信代理从右向左解析，
+// 防止伪造 X-Forwarded-For 污染审计日志 IP。
 func getClientRealIP(request *http.Request) string {
-	if request == nil {
-		return ""
-	}
-
-	// 先检查 X-Forwarded-For 头
-	// 由于它可以记录整个代理链中的IP地址，因此适用于多级代理的情况。
-	// 当请求经过多个代理服務器时，X-Forwarded-For字段可以完整地记录原始请求的客户端IP地址和所有代理服務器的IP地址。
-	// 需要注意：
-	// 最外层Nginx配置为：proxy_set_header X-Forwarded-For $remote_addr; 如此做可以覆写掉ip。以防止ip伪造。
-	// 里层Nginx配置为：proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-	xff := request.Header.Get(HeaderKeyXForwardedFor)
-	if xff != "" {
-		// X-Forwarded-For字段的值是一个逗号分隔的IP地址列表，
-		// 一般来说，第一个IP地址是原始请求的客户端IP地址（当然，它可以被伪造）。
-		ips := strings.Split(xff, ",")
-
-		for _, ip := range ips {
-			// 去除空格
-			ip = strings.TrimSpace(ip)
-			// 检查是否是合法的IP地址
-			if net.ParseIP(ip) != nil {
-				return ip
-			}
-		}
-	}
-
-	// 接着检查反向代理的 X-Real-IP 头
-	// 通常只在反向代理服務器中使用，并且只记录原始请求的客户端IP地址。
-	// 它不适用于多级代理的情况，因为每经过一个代理服務器，X-Real-IP字段的值都会被覆盖为最新的客户端IP地址。
-	xri := request.Header.Get(HeaderKeyXRealIP)
-	if xri != "" {
-		if net.ParseIP(xri) != nil {
-			return xri
-		}
-	}
-
-	return getIPFromRemoteAddr(request.RemoteAddr)
+	return netutil.ClientIPFromRequest(request)
 }
 
 func getIPFromRemoteAddr(hostAddress string) string {

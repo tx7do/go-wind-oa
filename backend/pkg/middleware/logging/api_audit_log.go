@@ -44,7 +44,11 @@ func (a *ApiAuditLogMiddleware) Handle(ctx context.Context, htr *http.Transport,
 	clientIp := getClientRealIP(htr.Request())
 	referer, _ := url.QueryUnescape(htr.RequestHeader().Get(HeaderKeyReferer))
 	requestUri, _ := url.QueryUnescape(htr.Request().RequestURI)
-	bodyBytes, _ := io.ReadAll(htr.Request().Body)
+	var bodyBytes []byte
+	if htr.Request().Body != nil {
+		// 审计日志请求体上限 64 KiB，防止大文件上传/异常流量打爆内存
+		bodyBytes, _ = io.ReadAll(io.LimitReader(htr.Request().Body, 64<<10))
+	}
 
 	apiAuditLog.HttpMethod = trans.Ptr(htr.Request().Method)
 	apiAuditLog.ApiOperation = trans.Ptr(htr.Operation())
