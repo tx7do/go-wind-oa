@@ -226,6 +226,7 @@ func (r *UserCredentialRepo) Update(ctx context.Context, req *authenticationV1.U
 		req.Data.Credential = trans.Ptr(newCredential)
 	}
 
+	tid, hasTenant := maybeTenantFromViewer(ctx)
 	builder := r.entClient.Client().UserCredential.Update()
 	err = r.repository.UpdateX(ctx, builder, req.Data, req.GetUpdateMask(),
 		func(dto *authenticationV1.UserCredential) {
@@ -243,6 +244,9 @@ func (r *UserCredentialRepo) Update(ctx context.Context, req *authenticationV1.U
 		},
 		func(s *sql.Selector) {
 			s.Where(sql.EQ(usercredential.FieldID, req.GetId()))
+			if hasTenant {
+				s.Where(sql.EQ(usercredential.FieldTenantID, tid))
+			}
 		},
 	)
 
@@ -252,6 +256,9 @@ func (r *UserCredentialRepo) Update(ctx context.Context, req *authenticationV1.U
 func (r *UserCredentialRepo) Delete(ctx context.Context, id int64) error {
 	builder := r.entClient.Client().UserCredential.Delete()
 	builder.Where(usercredential.IDEQ(id))
+	if tid, hasTenant := maybeTenantFromViewer(ctx); hasTenant {
+		builder.Where(usercredential.TenantIDEQ(tid))
+	}
 	if affected, err := builder.Exec(ctx); err != nil {
 		if ent.IsNotFound(err) {
 			return authenticationV1.ErrorNotFound("user credential not found")
@@ -272,6 +279,9 @@ func (r *UserCredentialRepo) Delete(ctx context.Context, id int64) error {
 func (r *UserCredentialRepo) DeleteByUserId(ctx context.Context, userId int64) error {
 	builder := r.entClient.Client().UserCredential.Delete()
 	builder.Where(usercredential.UserIDEQ(userId))
+	if tid, hasTenant := maybeTenantFromViewer(ctx); hasTenant {
+		builder.Where(usercredential.TenantIDEQ(tid))
+	}
 	if affected, err := builder.Exec(ctx); err != nil {
 		if ent.IsNotFound(err) {
 			return authenticationV1.ErrorNotFound("user credential not found")

@@ -189,7 +189,7 @@ func (r *PlanQuotaRepo) Create(ctx context.Context, req *identityV1.CreatePlanQu
 		SetNillableCreatedBy(req.Data.CreatedBy).
 		SetCreatedAt(time.Now())
 
-	if req.Data.PlanId == nil {
+	if req.Data.PlanId != nil {
 		builder.SetPlanID(req.Data.GetPlanId())
 	}
 

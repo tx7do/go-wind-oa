@@ -7,6 +7,7 @@
 **Enterprise collaborative office system: approval workflows, attendance, leave & expenses out of the box — admin console + mobile client**
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![codecov](https://codecov.io/gh/tx7do/go-wind-oa/graph/badge.svg?token=278KVUQUPQ)](https://codecov.io/gh/tx7do/go-wind-oa)
 [![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go)](https://go.dev/)
 [![Vue](https://img.shields.io/badge/Vue-3.x-4FC08D?logo=vuedotjs)](https://vuejs.org/)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter)](https://flutter.dev/)

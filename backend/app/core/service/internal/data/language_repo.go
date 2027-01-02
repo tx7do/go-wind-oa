@@ -106,7 +106,7 @@ func (r *LanguageRepo) List(ctx context.Context, req *paginationV1.PagingRequest
 		return nil, dictV1.ErrorBadRequest("invalid parameter")
 	}
 
-	builder := r.entClient.Client().Debug().Language.Query()
+	builder := r.entClient.Client().Language.Query()
 
 	ret, err := r.repository.ListWithPaging(ctx, builder, builder.Clone(), req)
 	if err != nil {
@@ -188,7 +188,8 @@ func (r *LanguageRepo) Create(ctx context.Context, req *dictV1.CreateLanguageReq
 	builder := r.entClient.Client().Language.Create().
 		SetLanguageName(req.Data.GetLanguageName()).
 		SetLanguageCode(req.Data.GetLanguageCode()).
-		SetNativeName(req.Data.GetNativeName()).
+		// native_name is Optional+Nillable+NotEmpty: use SetNillable so nil stays NULL instead of empty string.
+		SetNillableNativeName(req.Data.NativeName).
 		SetNillableIsEnabled(req.Data.IsEnabled).
 		SetNillableIsDefault(req.Data.IsDefault).
 		SetNillableSortOrder(req.Data.SortOrder).
@@ -226,14 +227,15 @@ func (r *LanguageRepo) Update(ctx context.Context, req *dictV1.UpdateLanguageReq
 		}
 	}
 
-	builder := r.entClient.Client().Debug().Language.Update()
+	builder := r.entClient.Client().Language.Update()
 	callerUserID, hasUser := viewerUserIDFromContext(ctx)
 	err := r.repository.UpdateX(ctx, builder, req.Data, req.GetUpdateMask(),
 		func(dto *dictV1.Language) {
 			builder.
 				SetLanguageName(req.Data.GetLanguageName()).
 				//SetLanguageCode(req.Data.GetLanguageCode()).
-				SetNativeName(req.Data.GetNativeName()).
+				// Same as Create: use SetNillable to avoid empty string failing NotEmpty validator.
+				SetNillableNativeName(req.Data.NativeName).
 				SetNillableIsEnabled(req.Data.IsEnabled).
 				SetNillableIsDefault(req.Data.IsDefault).
 				SetNillableSortOrder(req.Data.SortOrder).
@@ -257,7 +259,7 @@ func (r *LanguageRepo) Delete(ctx context.Context, req *dictV1.DeleteLanguageReq
 		return dictV1.ErrorBadRequest("invalid parameter")
 	}
 
-	builder := r.entClient.Client().Debug().Language.Delete()
+	builder := r.entClient.Client().Language.Delete()
 
 	var err error
 	_, err = r.repository.Delete(ctx, builder, func(s *sql.Selector) {

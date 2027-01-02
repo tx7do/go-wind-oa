@@ -73,43 +73,48 @@
         <template #header>
           <span class="card-title">{{ $t("pages.redis_cache_monitor.slowlogCardTitle") }}</span>
         </template>
-        <el-table
+        <vxe-table
           :data="slowlog"
+          size="small"
           border
           stripe
+          show-overflow="tooltip"
+          max-height="460"
+          :row-config="{ isHover: true, keyField: 'id' }"
+          :scroll-y="{ enabled: true, gt: 50 }"
           :empty-text="$t('pages.redis_cache_monitor.noSlowlog')"
         >
-          <el-table-column
-            prop="id"
-            :label="$t('pages.redis_cache_monitor.slowlogId')"
+          <vxe-column
+            field="id"
+            :title="$t('pages.redis_cache_monitor.slowlogId')"
             width="80"
           />
-          <el-table-column :label="$t('pages.redis_cache_monitor.createdAt')" width="180">
+          <vxe-column :title="$t('pages.redis_cache_monitor.createdAt')" width="180">
             <template #default="{ row }">
               {{ formatDateTime(row.createdAt ?? "") }}
             </template>
-          </el-table-column>
-          <el-table-column
-            prop="durationUsec"
-            :label="$t('pages.redis_cache_monitor.durationUsec')"
+          </vxe-column>
+          <vxe-column
+            field="durationUsec"
+            :title="$t('pages.redis_cache_monitor.durationUsec')"
             width="120"
           />
-          <el-table-column
-            prop="clientAddr"
-            :label="$t('pages.redis_cache_monitor.clientAddr')"
+          <vxe-column
+            field="clientAddr"
+            :title="$t('pages.redis_cache_monitor.clientAddr')"
             width="200"
           />
-          <el-table-column
-            prop="clientName"
-            :label="$t('pages.redis_cache_monitor.clientName')"
+          <vxe-column
+            field="clientName"
+            :title="$t('pages.redis_cache_monitor.clientName')"
             width="120"
           />
-          <el-table-column :label="$t('pages.redis_cache_monitor.args')">
+          <vxe-column :title="$t('pages.redis_cache_monitor.args')" min-width="260">
             <template #default="{ row }">
               <span class="args-cell">{{ (row.args ?? []).join(" ") || "-" }}</span>
             </template>
-          </el-table-column>
-        </el-table>
+          </vxe-column>
+        </vxe-table>
       </el-card>
 
       <div class="disclaimer">{{ $t("pages.redis_cache_monitor.disclaimer") }}</div>

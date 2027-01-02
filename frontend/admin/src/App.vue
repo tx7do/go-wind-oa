@@ -17,9 +17,17 @@
 <script setup lang="ts">
 import { TanstackQueryDevtools } from "@/plugins/vue-query";
 import { APP_PREFIX } from "@/constants";
+import { useDirection } from "@/composables/use-direction";
 import { preferences, usePreferences } from "@/core/preferences";
 
 const { isDark, getElementPlusLocale } = usePreferences();
+const { direction } = useDirection();
+
+watchEffect(() => {
+  if (typeof document !== "undefined") {
+    document.documentElement.setAttribute("dir", direction.value);
+  }
+});
 
 const isDev = import.meta.env.DEV;
 

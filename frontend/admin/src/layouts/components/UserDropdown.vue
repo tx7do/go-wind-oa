@@ -277,7 +277,7 @@ onUnmounted(() => window.removeEventListener("keydown", onKeydown));
     margin: 0 4px;
     font-size: 14px;
     color: var(--el-text-color-regular);
-    text-align: left;
+    text-align: start;
     cursor: pointer;
     background: none;
     border: none;
@@ -296,7 +296,7 @@ onUnmounted(() => window.removeEventListener("keydown", onKeydown));
 
   &__label {
     flex: 1;
-    margin-left: 8px;
+    margin-inline-start: 8px;
   }
 
   &__shortcut {
@@ -336,7 +336,7 @@ onUnmounted(() => window.removeEventListener("keydown", onKeydown));
   &__submit {
     width: 100%;
     margin-top: 12px;
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 }
 </style>

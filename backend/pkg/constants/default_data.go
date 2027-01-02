@@ -284,6 +284,13 @@ var DefaultLanguages = []*dictV1.Language{
 	{LanguageCode: trans.Ptr("ko-KR"), LanguageName: trans.Ptr("韩语"), NativeName: trans.Ptr("한국어"), IsDefault: trans.Ptr(false), IsEnabled: trans.Ptr(true), SortOrder: trans.Uint32(100)},
 	{LanguageCode: trans.Ptr("es-ES"), LanguageName: trans.Ptr("西班牙语"), NativeName: trans.Ptr("Español"), IsDefault: trans.Ptr(false), IsEnabled: trans.Ptr(true), SortOrder: trans.Uint32(100)},
 	{LanguageCode: trans.Ptr("fr-FR"), LanguageName: trans.Ptr("法语"), NativeName: trans.Ptr("Français"), IsDefault: trans.Ptr(false), IsEnabled: trans.Ptr(true), SortOrder: trans.Uint32(100)},
+	{LanguageCode: trans.Ptr("ar-SA"), LanguageName: trans.Ptr("阿拉伯语"), NativeName: trans.Ptr("العربية"), IsDefault: trans.Ptr(false), IsEnabled: trans.Ptr(true), SortOrder: trans.Uint32(100)},
+	{LanguageCode: trans.Ptr("de-DE"), LanguageName: trans.Ptr("德语"), NativeName: trans.Ptr("Deutsch"), IsDefault: trans.Ptr(false), IsEnabled: trans.Ptr(true), SortOrder: trans.Uint32(100)},
+	{LanguageCode: trans.Ptr("pt-BR"), LanguageName: trans.Ptr("葡萄牙语"), NativeName: trans.Ptr("Português"), IsDefault: trans.Ptr(false), IsEnabled: trans.Ptr(true), SortOrder: trans.Uint32(100)},
+	{LanguageCode: trans.Ptr("ru-RU"), LanguageName: trans.Ptr("俄语"), NativeName: trans.Ptr("Русский"), IsDefault: trans.Ptr(false), IsEnabled: trans.Ptr(true), SortOrder: trans.Uint32(100)},
+	{LanguageCode: trans.Ptr("vi-VN"), LanguageName: trans.Ptr("越南语"), NativeName: trans.Ptr("Tiếng Việt"), IsDefault: trans.Ptr(false), IsEnabled: trans.Ptr(true), SortOrder: trans.Uint32(100)},
+	{LanguageCode: trans.Ptr("th-TH"), LanguageName: trans.Ptr("泰语"), NativeName: trans.Ptr("ไทย"), IsDefault: trans.Ptr(false), IsEnabled: trans.Ptr(true), SortOrder: trans.Uint32(100)},
+	{LanguageCode: trans.Ptr("id-ID"), LanguageName: trans.Ptr("印尼语"), NativeName: trans.Ptr("Bahasa Indonesia"), IsDefault: trans.Ptr(false), IsEnabled: trans.Ptr(true), SortOrder: trans.Uint32(100)},
 }
 
 // DefaultMenus 系统初始化默认菜单数据
@@ -819,9 +826,9 @@ func ComponentToModule(component string) identityV1.Module {
 		return identityV1.Module_TENANT
 	case len(component) >= 15 && component[:15] == "app/permission/":
 		return identityV1.Module_PERMISSION
-	case len(component) >= 9 && component[:9] == "app/log/":
+	case len(component) >= 8 && component[:8] == "app/log/":
 		return identityV1.Module_LOG
-	case len(component) >= 20 && component[:20] == "app/internal_message/":
+	case len(component) >= 21 && component[:21] == "app/internal_message/":
 		return identityV1.Module_INTERNAL_MESSAGE
 	case len(component) >= 9 && component[:9] == "app/file/":
 		return identityV1.Module_FILE

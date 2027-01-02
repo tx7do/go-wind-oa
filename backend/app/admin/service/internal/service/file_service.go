@@ -5,7 +5,6 @@ import (
 
 	"github.com/go-kratos/kratos/v2/log"
 	paginationV1 "github.com/tx7do/go-crud/api/gen/go/pagination/v1"
-	sliceutil "github.com/tx7do/go-utils/sliceutil"
 	"github.com/tx7do/go-utils/trans"
 	"github.com/tx7do/kratos-bootstrap/bootstrap"
 	"google.golang.org/protobuf/types/known/emptypb"
@@ -14,6 +13,7 @@ import (
 	storageV1 "go-wind-oa/api/gen/go/storage/service/v1"
 
 	"go-wind-oa/pkg/middleware/auth"
+	"go-wind-oa/pkg/utils"
 )
 
 type FileService struct {
@@ -87,7 +87,7 @@ func (s *FileService) Update(ctx context.Context, req *storageV1.UpdateFileReque
 	req.Data.TenantId = nil
 	req.Data.UpdatedBy = trans.Ptr(operator.GetUserId())
 	if req.UpdateMask != nil {
-		req.UpdateMask.Paths = sliceutil.FilterBlacklist(req.UpdateMask.Paths, []string{
+		req.UpdateMask.Paths = utils.FilterBlacklist(req.UpdateMask.Paths, []string{
 			"bucket_name", "bucketName",
 			"file_directory", "fileDirectory",
 			"save_file_name", "saveFileName",

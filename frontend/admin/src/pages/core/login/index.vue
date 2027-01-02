@@ -223,9 +223,9 @@ const formComponents = {
   }
 }
 
-// 右侧登录表单
+// 右侧登录表单（56:44 桌面比例）
 .login-form-wrapper {
-  width: 520px;
+  width: 44%;
   min-width: 480px;
   display: flex;
   flex-direction: column;

@@ -298,7 +298,7 @@ func (r *userRepo) List(ctx context.Context, req *paginationV1.PagingRequest) (*
 		return nil, identityV1.ErrorBadRequest("invalid parameter")
 	}
 
-	builder := r.entClient.Client().Debug().User.Query()
+	builder := r.entClient.Client().User.Query()
 
 	filterExpr, err := paginationFilter.ConvertFilterByPagingRequest(req)
 	if err != nil {
@@ -667,16 +667,18 @@ func (r *userRepo) Update(ctx context.Context, req *identityV1.UpdateUserRequest
 	}
 	positionIds = sliceutil.Unique(positionIds)
 
-	req.GetUpdateMask().Paths = utils.FilterBlacklist(req.GetUpdateMask().Paths, []string{
-		"role_ids",
-		"position_ids",
-		"org_unit_ids",
-		// 鉴权/会话/锁止状态为服务端管理字段，不可由客户端经 Update 设置
-		"last_login_at",
-		"last_login_ip",
-		"locked_until",
-		"status",
-	})
+	if req.UpdateMask != nil {
+		req.UpdateMask.Paths = utils.FilterBlacklist(req.UpdateMask.Paths, []string{
+			"role_ids",
+			"position_ids",
+			"org_unit_ids",
+			// 鉴权/会话/锁止状态为服务端管理字段，不可由客户端经 Update 设置
+			"last_login_at",
+			"last_login_ip",
+			"locked_until",
+			"status",
+		})
+	}
 
 	var entity *identityV1.User
 	builder := tx.User.UpdateOneID(req.GetId())

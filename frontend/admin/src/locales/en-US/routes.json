@@ -37,49 +37,49 @@
     "analytics": "Analytics"
   },
   "opm": {
-    "moduleName": "Organizational Personnel Management",
-    "orgUnit": "Organization Structure",
-    "position": "Position Management",
-    "user": "User Management",
-    "userDetail": "User Detail"
+    "moduleName": "Organization",
+    "orgUnit": "Org Units",
+    "position": "Positions",
+    "user": "Users",
+    "userDetail": "User Details"
   },
   "permission": {
-    "moduleName": "Permission Management",
-    "code": "Permission Point Management",
-    "role": "Role Management",
-    "menu": "Menu Management",
-    "api": "API Management"
+    "moduleName": "Permissions",
+    "code": "Permission Codes",
+    "role": "Roles",
+    "menu": "Menus",
+    "api": "APIs"
   },
   "internalMessage": {
-    "moduleName": "Messages & Announcements",
-    "internalMessage": "Message List",
-    "internalMessageCategory": "Message Category"
+    "moduleName": "Messages",
+    "internalMessage": "Messages",
+    "internalMessageCategory": "Categories"
   },
   "log": {
-    "moduleName": "Log Audit Management",
-    "loginAuditLog": "Login Audit Log",
-    "apiAuditLog": "API Audit Log",
-    "operationAuditLog": "Operation Audit Log",
-    "dataAccessAuditLog": "Data Access Audit Log",
-    "permissionAuditLog": "Permission Audit Log",
-    "policyEvaluationLog": "Policy Evaluation Log",
-    "redisCacheMonitor": "Redis Cache Monitor"
+    "moduleName": "Audit Logs",
+    "loginAuditLog": "Login Logs",
+    "apiAuditLog": "API Logs",
+    "operationAuditLog": "Operation Logs",
+    "dataAccessAuditLog": "Data Access Logs",
+    "permissionAuditLog": "Permission Logs",
+    "policyEvaluationLog": "Policy Eval Logs",
+    "redisCacheMonitor": "Redis Monitor"
   },
   "system": {
-    "moduleName": "System Management",
-    "dict": "Dictionary Management",
-    "file": "File Management",
-    "task": "Task Management",
+    "moduleName": "System",
+    "dict": "Dictionaries",
+    "file": "Files",
+    "task": "Tasks",
     "loginPolicy": "Login Policy",
-    "language": "Language Management"
+    "language": "Languages"
   },
   "tenant": {
-    "moduleName": "Tenant Management",
-    "member": "Tenant Member",
-    "plan": "Subscription Plans"
+    "moduleName": "Tenants",
+    "member": "Tenant List",
+    "plan": "Plans"
   },
   "profile": {
-    "settings": "Profile Center",
-    "internalMessage": "Internal Message"
+    "settings": "Profile",
+    "internalMessage": "Inbox"
   }
 }

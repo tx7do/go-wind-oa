@@ -176,6 +176,62 @@ func (s *AdminPortalService) fillRouteItem(menus []*permissionV1.Menu) []*permis
 	return routers
 }
 
+// expandMenuAncestorIDs expands bound menu IDs upward along parent links within
+// enabled menus so roles granted only child pages still see their parent directories.
+func (s *AdminPortalService) expandMenuAncestorIDs(ctx context.Context, boundIDs []int64) ([]int64, error) {
+	if len(boundIDs) == 0 {
+		return boundIDs, nil
+	}
+
+	rows, err := s.menuServiceClient.List(ctx, &paginationV1.PagingRequest{
+		NoPaging: trans.Ptr(true),
+		FilteringType: &paginationV1.PagingRequest_Query{
+			Query: `{"status":"ON"}`,
+		},
+	})
+	if err != nil {
+		s.log.Errorf("expand menu ancestors failed [%s]", err.Error())
+		return nil, adminV1.ErrorInternalServerError("expand menu ancestors failed")
+	}
+
+	parentByID := make(map[int64]*int64, len(rows.Items))
+	var collect func(items []*permissionV1.Menu)
+	collect = func(items []*permissionV1.Menu) {
+		for _, m := range items {
+			parentByID[m.GetId()] = m.ParentId
+			if len(m.Children) > 0 {
+				collect(m.Children)
+			}
+		}
+	}
+	collect(rows.Items)
+
+	keep := make(map[int64]struct{}, len(boundIDs))
+	for _, id := range boundIDs {
+		keep[id] = struct{}{}
+	}
+	for _, id := range boundIDs {
+		current := id
+		for {
+			parent, ok := parentByID[current]
+			if !ok || parent == nil || *parent == 0 {
+				break
+			}
+			if _, seen := keep[*parent]; seen {
+				break
+			}
+			keep[*parent] = struct{}{}
+			current = *parent
+		}
+	}
+
+	out := make([]int64, 0, len(keep))
+	for id := range keep {
+		out = append(out, id)
+	}
+	return out, nil
+}
+
 func (s *AdminPortalService) GetNavigation(ctx context.Context, _ *emptypb.Empty) (*adminV1.ListRouteResponse, error) {
 	// 获取操作人信息
 	operator, err := auth.FromContext(ctx)
@@ -195,6 +251,12 @@ func (s *AdminPortalService) GetNavigation(ctx context.Context, _ *emptypb.Empty
 
 	// 多角色的菜单
 	roleMenus, err := s.queryMultipleRolesMenusByRoleIds(ctx, user.GetRoleIds())
+	if err != nil {
+		return nil, err
+	}
+
+	// Expand ancestor directories so child pages granted alone are not dropped by BuildTree.
+	roleMenus, err = s.expandMenuAncestorIDs(ctx, roleMenus)
 	if err != nil {
 		return nil, err
 	}

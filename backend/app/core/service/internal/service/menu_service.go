@@ -2,6 +2,8 @@ package service
 
 import (
 	"context"
+	"errors"
+	"fmt"
 
 	"github.com/go-kratos/kratos/v2/log"
 	paginationV1 "github.com/tx7do/go-crud/api/gen/go/pagination/v1"
@@ -10,6 +12,7 @@ import (
 
 	"go-wind-oa/app/core/service/internal/data"
 
+	identityV1 "go-wind-oa/api/gen/go/identity/service/v1"
 	permissionV1 "go-wind-oa/api/gen/go/permission/service/v1"
 
 	"github.com/tx7do/go-utils/trans"
@@ -41,7 +44,9 @@ func NewMenuService(ctx *bootstrap.Context, menuRepo *data.MenuRepo) *MenuServic
 func (s *MenuService) init() {
 	ctx := appViewer.NewSystemViewerContext(context.Background())
 	if count, _ := s.menuRepo.Count(ctx, nil); count == 0 {
-		_ = s.createDefaultMenus(ctx)
+		if err := s.createDefaultMenus(ctx); err != nil {
+			s.log.Errorf("create default menus failed: %v", err)
+		}
 	}
 }
 
@@ -108,13 +113,46 @@ func (s *MenuService) Delete(ctx context.Context, req *permissionV1.DeleteMenuRe
 }
 
 func (s *MenuService) createDefaultMenus(ctx context.Context) error {
+	pending := make([]*permissionV1.Menu, 0, len(constants.DefaultMenus))
 	for _, m := range constants.DefaultMenus {
-		if err := s.menuRepo.Create(ctx, &permissionV1.CreateMenuRequest{Data: m}); err != nil {
-			s.log.Errorf("create default menu err: %v", err)
-			return err
+		if mod := constants.ComponentToModule(m.GetComponent()); mod != identityV1.Module_MODULE_UNSPECIFIED {
+			m.Module = trans.Ptr(mod)
+		} else {
+			m.Module = nil
 		}
+		pending = append(pending, m)
 	}
-	return nil
+
+	seeded := make(map[int64]bool, len(pending))
+	var failed []error
+	for len(pending) > 0 {
+		rest := pending[:0]
+		progressed := false
+		for _, m := range pending {
+			parentReady := m.GetParentId() == 0 || seeded[m.GetParentId()]
+			if !parentReady {
+				rest = append(rest, m)
+				continue
+			}
+			if err := s.menuRepo.Create(ctx, &permissionV1.CreateMenuRequest{Data: m}); err != nil {
+				s.log.Errorf("create default menu [%d %s] err: %v", m.GetId(), m.GetName(), err)
+				failed = append(failed, fmt.Errorf("menu [%d %s]: %w", m.GetId(), m.GetName(), err))
+				continue
+			}
+			seeded[m.GetId()] = true
+			progressed = true
+		}
+		if !progressed {
+			ids := make([]int64, 0, len(rest))
+			for _, m := range rest {
+				ids = append(ids, m.GetId())
+			}
+			failed = append(failed, fmt.Errorf("default menus stuck without parents: %v", ids))
+			break
+		}
+		pending = rest
+	}
+	return errors.Join(failed...)
 }
 
 // SyncMenus 同步菜单（将前端传入的树形菜单递归插入数据库，先清空后重建）
@@ -160,7 +198,11 @@ func (s *MenuService) syncMenuTree(ctx context.Context, menus []*permissionV1.Me
 		// 清除前端可能传入的 ID，由数据库自增生成
 		m.Id = nil
 		m.ParentId = parentId
-		m.Module = trans.Ptr(constants.ComponentToModule(m.GetComponent()))
+		if mod := constants.ComponentToModule(m.GetComponent()); mod != identityV1.Module_MODULE_UNSPECIFIED {
+			m.Module = trans.Ptr(mod)
+		} else {
+			m.Module = nil
+		}
 		m.CreatedBy = trans.Ptr(operatorId)
 		m.UpdatedBy = nil
 

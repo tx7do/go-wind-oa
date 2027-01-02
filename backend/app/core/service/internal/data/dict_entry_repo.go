@@ -230,7 +230,7 @@ func (r *DictEntryRepo) Create(ctx context.Context, req *dictV1.CreateDictEntryR
 		SetNillableCreatedBy(req.Data.CreatedBy).
 		SetCreatedAt(time.Now())
 
-	if req.Data.TypeId == nil {
+	if req.Data.TypeId != nil {
 		builder.SetDictTypeID(req.Data.GetTypeId())
 	}
 

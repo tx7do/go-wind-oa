@@ -288,6 +288,11 @@ onMounted(() => {
         color 0.2s ease;
     }
 
+    // Reserve space for the collapse arrow to prevent menu title overlap
+    .el-sub-menu__title {
+      padding-right: 40px !important;
+    }
+
     // ============================================
     // 多级菜单层级视觉（三级及以上分组菜单不再与一级菜单视觉混淆）
     // ============================================

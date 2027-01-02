@@ -421,6 +421,9 @@ func (s *AuthenticationService) RegisterUser(ctx context.Context, req *authentic
 	if req == nil {
 		return nil, authenticationV1.ErrorBadRequest("invalid request")
 	}
+	if strings.TrimSpace(req.GetUsername()) == "" || req.GetPassword() == "" {
+		return nil, authenticationV1.ErrorBadRequest("username and password are required")
+	}
 
 	var tenantId *int64
 	if constants.IsTenantModeEnabled {
@@ -433,7 +436,7 @@ func (s *AuthenticationService) RegisterUser(ctx context.Context, req *authentic
 			return nil, authenticationV1.ErrorServiceUnavailable("failed to get tenant information")
 		}
 
-		if tenant == nil || tenant.Id == nil {
+		if tenant == nil || tenant.Id == nil || tenant.GetStatus() != identityV1.Tenant_ON {
 			return nil, authenticationV1.ErrorBadRequest("invalid tenant")
 		}
 		tenantId = tenant.Id
