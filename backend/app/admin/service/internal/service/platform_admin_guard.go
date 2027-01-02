@@ -25,7 +25,7 @@ func requirePlatformAdmin(ctx context.Context, log *log.Helper, resource string)
 		return err
 	}
 
-	if operator.GetIsPlatformAdmin() {
+	if operator.GetIsPlatformAdmin() && operator.GetTenantId() == 0 {
 		return nil
 	}
 

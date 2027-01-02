@@ -58,7 +58,7 @@ func (s *MfaService) DisableMFA(ctx context.Context, req *authenticationV1.Disab
 		if err != nil {
 			return nil, err
 		}
-		if target != operator.GetUserId() && !operator.GetIsPlatformAdmin() {
+		if target != operator.GetUserId() && !(operator.GetIsPlatformAdmin() && operator.GetTenantId() == 0) {
 			return nil, authenticationV1.ErrorForbidden("only platform admin can reset mfa for others")
 		}
 	}

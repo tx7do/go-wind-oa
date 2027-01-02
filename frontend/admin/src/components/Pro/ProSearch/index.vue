@@ -404,7 +404,11 @@ defineExpose({
   font-size: 13px;
   user-select: none;
   white-space: nowrap;
-  margin-left: 12px;
+  margin-left: 4px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  height: 32px;
 
   &:hover {
     opacity: 0.85;
@@ -419,9 +423,16 @@ defineExpose({
 
 // === 按钮统一规范 ===
 :deep(.pro-search__actions) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+
   .el-button {
+    margin-left: 0;
     height: 32px;
-    border-radius: 6px;
+    border-radius: 8px;
     padding: 0 16px;
     font-size: 14px;
     line-height: normal;
@@ -461,12 +472,15 @@ defineExpose({
   }
 }
 
-// 表单项标签样式优化
+// Form item labels: align right with min-width on desktop so inputs align vertically
 :deep(.el-form-item__label) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 76px;
   max-width: 120px;
+  justify-content: flex-end;
+  text-align: right;
 }
 
 :deep(.el-input-number .el-input__inner) {
